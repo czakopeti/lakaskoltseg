@@ -1,7 +1,7 @@
 // Böngészős réteg: menü, űrlapok, élő elszámolás, megosztható link.
 // Szerverre csak az megy, amit a látogató a visszajelzés-dobozban maga elküld.
-import * as S from './szamitas.js?v=4f6e442c';
-import * as M from './megjelenites.js?v=4f6e442c';
+import * as S from './szamitas.js?v=8c7280ab';
+import * as M from './megjelenites.js?v=8c7280ab';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

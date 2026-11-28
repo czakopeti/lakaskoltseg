@@ -118,3 +118,18 @@ test('mérés: érkezés forrása', async () => {
   assert.equal(o.osszesen.erk_chatgpt, 1);
   assert.equal(o.osszesen.befejezesi_arany, null);
 });
+
+test('mérés: forráscsoportok', async () => {
+  const { forrasCsoport } = await import('../forras/js/megjelenites.mjs');
+  assert.equal(forrasCsoport('chatgpt'), 'ai');
+  assert.equal(forrasCsoport('gemini'), 'ai');
+  assert.equal(forrasCsoport('google'), 'kereso');
+  assert.equal(forrasCsoport('kozvetlen'), 'egyeb');
+  assert.equal(forrasCsoport(null), 'belso');
+  const env = { SZAVAZAT: kv() };
+  assert.equal((await onRequestPost({ request: keres({ ut: '/', esemeny: 'kesz_ai' }), env })).status, 200);
+  const { tabla } = await import('../functions/api/meres.js');
+  const o = await (await onRequestGet({ request: new Request(`https://ingatlanmerleg.pages.dev/api/meres?honap=${honap}`), env })).json();
+  assert.equal(o.osszesen.kesz_ai, 1);
+  assert.match(await tabla(o).text(), /AI-asszisztens/);
+});

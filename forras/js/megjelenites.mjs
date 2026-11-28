@@ -916,8 +916,19 @@ export function erkezes() {
   if (f) meres(`erk_${f}`);
 }
 
+/** A forrás fajtájának durva csoportja a kezdés és az eredmény összevetéséhez: ai, kereso, egyeb, vagy belso (az oldalon belülről jött). */
+export function forrasCsoport(f) {
+  if (f == null) return 'belso';
+  if (['chatgpt', 'perplexity', 'claude', 'gemini', 'copilot'].includes(f)) return 'ai';
+  if (['google', 'bing'].includes(f)) return 'kereso';
+  return 'egyeb';
+}
 export function meres(esemeny) {
   if (typeof location === 'undefined' || elkuldve.has(esemeny) || location.protocol !== 'https:') return;
   elkuldve.add(esemeny);
-  try { fetch('/api/meres', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ut: location.pathname, esemeny }) }).catch(() => {}); } catch { /* */ }
+  const kuld = (e) => { try { fetch('/api/meres', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ut: location.pathname, esemeny: e }) }).catch(() => {}); } catch { /* */ } };
+  kuld(esemeny);
+  // A kezdést és az eredményt a látogató forrásának csoportjával is számoljuk (sütit nem használunk, a böngészőben semmit nem tárolunk:
+  // a forrás a hivatkozó oldalból jön, ezért csak azon az oldalon ismert, ahová érkezett; ha továbbkattint, „belso”)
+  if (esemeny === 'indit' || esemeny === 'kesz') kuld(`${esemeny}_${forrasCsoport(erkezesForras(document.referrer, new URLSearchParams(location.search).get('utm_source'), location.hostname))}`);
 }
