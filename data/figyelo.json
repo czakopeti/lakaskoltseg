@@ -89,7 +89,7 @@
     },
     "https://biztosdontes.hu/cikkek/illetekmentesseg": {
       "v": 6,
-      "hossz": 12202,
+      "hossz": 12187,
       "tenyek": [
         "90f5292209",
         "f3c1011aec",
@@ -116,7 +116,7 @@
     },
     "https://tudastar.ingatlan.com/hirek/valtozott-2026-ban-a-lakasvasarlas-illeteke-trukkos-hataridok-a-cseret-potlo-vetelnel/": {
       "v": 6,
-      "hossz": 5554,
+      "hossz": 5530,
       "tenyek": [
         "52d7c786e7",
         "5225660377",
@@ -128,9 +128,7 @@
       "latva": "2026-11-19",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-11-29",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-11-28"
+      "utolsoGondNap": "2026-11-29"
     },
     "https://www.kh.hu/cikkek/allami-tamogatasok": {
       "v": 6,
@@ -588,12 +586,13 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7371,
+      "hossz": 7355,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
         "f5983ec751",
         "728257c08a",
+        "f4c6653207",
         "605451f42d",
         "741a544a37",
         "52284d8fb8",
@@ -797,9 +796,7 @@
       "latva": "2026-11-19",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-11-29",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-11-28"
+      "utolsoGondNap": "2026-11-29"
     },
     "https://privatbankar.hu/cikkek/ingatlan/lakas-koltsegek-324176.html": {
       "v": 6,
@@ -888,9 +885,7 @@
       "latva": "2026-11-19",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29",
-      "gond": "letoltes",
-      "gondOta": "2026-11-29"
+      "utolsoGondNap": "2026-11-29"
     },
     "https://www.allamkincstar.gov.hu/lakossagi-ugyfelek/allampapir_forgalmazas/Forgalmazott-allampapirok/dematerializalt-allampapirok/PMAP": {
       "v": 6,
@@ -927,11 +922,10 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 11023,
+      "hossz": 10892,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
-        "58417a0cb9",
         "84c085639a",
         "6242438253",
         "a11c2b905e",
@@ -945,7 +939,8 @@
         "637063211b",
         "0bf9928c16",
         "0997d0a45f",
-        "5569418c23"
+        "e8be5a080f",
+        "cdbe8b8b06"
       ],
       "latva": "2026-11-29",
       "ellenorizve": "2026-11-29"
@@ -1029,22 +1024,57 @@
       "ellenorizve": "2026-11-29"
     },
     "https://adozona.hu/illetek/Otthon_Start_ingatlan_illetek_kedvezmeny_WU0M65": {
-      "gond": "letoltes",
-      "gondOta": "2026-11-18",
+      "v": 6,
+      "hossz": 2595,
+      "tenyek": [
+        "0858288e08",
+        "41173bfa36",
+        "1b128042bc"
+      ],
+      "latva": "2026-11-29",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
     "https://adozona.hu/illetek/Uj_epitesu_lakas_vasarlasa_az_illetekmentes_9VA9X1": {
-      "gond": "letoltes",
-      "gondOta": "2026-11-18",
+      "v": 6,
+      "hossz": 2700,
+      "tenyek": [
+        "74d48d61d7",
+        "3a19f83e0c",
+        "d878a3b748",
+        "640fc9a0fe"
+      ],
+      "latva": "2026-11-29",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
     "https://adozona.hu/szja_ekho_kulonado/Ingatlan_eladasabol_szarmazo_jovedelem_es_a_637TLR": {
-      "gond": "letoltes",
-      "gondOta": "2026-11-18",
+      "v": 6,
+      "hossz": 11873,
+      "tenyek": [
+        "4e1dd873a1",
+        "66586ff0f2",
+        "2bd4bb5bd1",
+        "1baa286594",
+        "17b69f2c8f",
+        "900f6fb789",
+        "3fb31071b2",
+        "276401bc81",
+        "c6a6f10210",
+        "faa1d692d6",
+        "31f5889cd8",
+        "f3f245c6c9",
+        "050325c8c3",
+        "fe8a34552c",
+        "9de3665aba",
+        "c5d31fae5b",
+        "3f65d621ab",
+        "74611f87cd",
+        "5c00a46f50"
+      ],
+      "latva": "2026-11-29",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
@@ -1073,15 +1103,30 @@
       "gondOta": "2026-11-29"
     },
     "https://adozona.hu/afa/Maganszallashelyszolgaltatas_teteles_atalan_RE2ZGI": {
-      "gond": "letoltes",
-      "gondOta": "2026-11-18",
+      "v": 6,
+      "hossz": 2795,
+      "tenyek": [
+        "0b70cf9495",
+        "ce213feee5",
+        "3d81a4ece5"
+      ],
+      "latva": "2026-11-29",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
     "https://adozona.hu/szja_ekho_kulonado/szallashelyszolgaltatas_AFA_idegenforgalmi__44U47U": {
-      "gond": "letoltes",
-      "gondOta": "2026-11-18",
+      "v": 6,
+      "hossz": 4035,
+      "tenyek": [
+        "6d5981472f",
+        "3737aae511",
+        "212f0502a6",
+        "7cac1a289e",
+        "fe8a34552c",
+        "de8007079f"
+      ],
+      "latva": "2026-11-29",
       "ellenorizve": "2026-11-29",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
