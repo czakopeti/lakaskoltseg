@@ -469,6 +469,50 @@ export function lakastakarek(adat, b) {
     pmap: { szazalek: pmapSz, osszesen: P.osszesen }, kulonbseg: L.osszesen - P.osszesen, egyenerteku: (lo + hi) / 2, maxTam, t };
 }
 
+/* ---------------- Mennyiért adhatom ki a lakásom? ---------------- */
+/** Településnév keresése: kis- és nagybetű, a „Budapest” előtag és a pontok nélkül (XI. kerület = Budapest XI. kerület). */
+export function telepNevKeres(nevek, bevitt) {
+  const n = (x) => String(x || '').toLowerCase().replace(/^\s*(budapest|bp\.?)\s*,?\s*/, '').replace(/\.\s*ker(ület)?\.?$/, '. kerület').replace(/\s+/g, ' ').trim();
+  const c = n(bevitt);
+  if (!c) return null;
+  return nevek.find((x) => n(x) === c) || null;
+}
+/** b: { telepules, m2 }. adat.berlet: az építéskor számolt táblázat (forras/berlet.mjs). */
+export function berletBecsles(adat, b) {
+  const B = adat.berlet;
+  if (!B) return { hiba: 'A lakbéradat most nem érhető el.' };
+  if (!String(b.telepules || '').trim()) return { hiba: 'Add meg, melyik településen vagy kerületben van a lakás.' };
+  const nev = telepNevKeres(Object.keys(B.telep), b.telepules);
+  if (!nev) return { hiba: 'Ezt a települést nem találjuk. Ahol az utóbbi években kevés lakást adtak el, ott a mai lakásárat sem tudjuk becsülni, így a lakbért sem. Írd be a legközelebbi nagyobb települést.' };
+  const m2 = Number(b.m2);
+  if (!(m2 >= 10 && m2 <= 500)) return { hiba: 'Add meg az alapterületet (10 és 500 m² között).', nev };
+  const [ftm2, ar, kulcs, bpCs] = B.telep[nev], cs = B.csoportok[kulcs];
+  const havi = Math.round((ftm2 * m2) / 1000) * 1000;
+  const ertek = ar * 1000 * m2;
+  return { nev, m2, ftm2, havi, ar, ertek, hozam: ((havi * 12) / ertek) * 100,
+    cs, kulcs, tenyezo: ftm2 / cs.ftm2, bp: bpCs ? B.bpValt[bpCs] : null, cimke: B.cimke, felev: B.felev, beta: B.beta };
+}
+
+/* ---------------- Mennyibe kerül házat építeni? ---------------- */
+/** b: { megye, m2, tipus: 'csaladi' | 'bovites' }. adat.epk: forras/berlet.mjs epKoltsegAdat. */
+export function hazepites(adat, b) {
+  const E = adat.epk;
+  if (!E) return { hiba: 'Az építési költség adata most nem érhető el.' };
+  const m = E.megyek[b.megye];
+  if (!m) return { hiba: 'Válaszd ki, melyik vármegyében építkezel.' };
+  const m2 = Number(b.m2);
+  if (!(m2 >= 20 && m2 <= 1000)) return { hiba: 'Add meg, hány négyzetméteres lakást vagy házat építenél (20 és 1000 m² között).' };
+  const bov = b.tipus === 'bovites';
+  const alapM2 = (bov ? m.bovites : m.csaladi) ?? (bov ? null : E.orszagos.csaladi);
+  if (alapM2 == null) return { hiba: 'Ebben a vármegyében a legutóbbi évben túl kevés ilyen építkezés volt, nincs róla adat.' };
+  const orszagosHelyett = !bov && m.csaladi == null;
+  const szorzo = E.szorzo * (!bov && m.csaladiEv < E.ev && E.elozoEvSzorzo ? E.elozoEvSzorzo : 1);
+  const maM2 = alapM2 * 1000 * szorzo;
+  const osszes = Math.round((maM2 * m2) / 100000) * 100000;
+  return { megye: m.nev, m2, bov, alapM2: alapM2 * 1000, alapEv: bov ? E.ev : m.csaladiEv, szorzo, maM2: Math.round(maM2 / 1000) * 1000, osszes,
+    elozo: !bov && m.elozo ? (alapM2 / m.elozo - 1) * 100 : null, orszagosM2: E.orszagos.csaladi * 1000, orszagosHelyett, negyedev: E.negyedev, munkaeroValt: E.munkaeroValt, anyagValt: E.anyagValt };
+}
+
 /* ---------------- Bérleti díj emelése az inflációval ---------------- */
 /** b: { dij, ev (melyik év átlagos inflációjával), sajat (%) } */
 export function berletiEmeles(adat, b) {
@@ -951,6 +995,8 @@ export function kovetkezoLepesek(kalk, e) {
     case 'wekerle': return [{ cel: 'indulo', cim: 'Mennyi saját pénz kell összesen?', szoveg: 'Önerő, illeték és mellékköltségek, támogatott hitel díjaival.', q: { vetelar: e.vetelar, tamogatott: true } }, { cel: 'illetek', cim: 'Mennyi lesz az illeték, és jár-e kedvezmény?', szoveg: 'A Wekerle Plusz nem ad mentességet, de más kedvezmény járhat.', q: { ertek: e.vetelar } }];
     case 'lakasvaltas': return [{ cel: 'illetek', cim: 'Az illeték részletesen, minden kedvezménnyel', szoveg: 'Tulajdoni hányad, új lakás, 35 év alatti első lakás, rokontól vétel.', q: { ertek: e.vetelar, eladottErtek: e.eladasiAr, eladasMikor: e.sorrend === 'elobb_vesz' ? 'utana' : 'elotte' } }];
     case 'hitelkepesseg': return [{ cel: 'indulo', cim: 'Mennyi saját pénz kell a vételhez?', szoveg: 'Önerő, illeték és minden mellékköltség, időrendben.', q: { vetelar: e.ertek, elso: e.elsoLakas } }, { cel: 'wekerle', cim: 'Megkapod a Wekerle Plusz hitelt?', szoveg: 'Pontról pontra a rendelet szerint, 3 vagy 5%-os fix kamattal.', q: { vetelar: e.ertek } }];
+    case 'berlet': return [{ cel: 'kiadas', cim: 'Mennyi adót fizetsz utána?', szoveg: 'A bérleti díj után fizetendő szja, költséghányaddal vagy tételesen.', q: { havi: e._osszeg } }, { cel: 'rovidtav', cim: 'Airbnb vagy hosszú távú kiadás?', szoveg: 'Melyik hoz többet adózás után.', q: { hosszuHavi: e._osszeg } }];
+    case 'hazepites': return [{ cel: 'csok', cim: 'Mennyi CSOK Plusz hitel jár?', szoveg: 'Gyerekszám, futamidő, törlesztő.', q: {} }, { cel: 'hitelkepesseg', cim: 'Mennyi hitelt kaphatsz?', szoveg: 'A jövedelmedből, az MNB szabályai szerint.', q: {} }];
     case 'lakastakarek': return [{ cel: 'hitelkepesseg', cim: 'Mennyi hitelt kaphatsz mellé?', szoveg: 'A jövedelmedből és a lakás értékéből, az MNB adósságfék-szabályai szerint.', q: {} }, { cel: 'indulo', cim: 'Elég lesz az önerőnek?', szoveg: 'Önerő, illeték és minden mellékköltség, időrendben.', q: {} }];
     case 'hozam': return [{ cel: 'kiadas', cim: 'Az adó részletesen: 10% vagy tételes?', szoveg: 'A döntési pont és a negyedéves adóelőleg határidői.', q: { havi: e.havi, honap: e.honap, koltseg: e.koltseg } }];
     case 'emeles': return [{ cel: 'kiadas', cim: 'Mennyi adót fizetsz az új díj után?', szoveg: '10% költséghányaddal vagy tételesen.', q: { havi: e.dij } }];

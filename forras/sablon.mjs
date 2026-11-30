@@ -21,6 +21,7 @@ export const CSOPORTOK = [
   { id: 'veszel', cim: 'Lakást veszel', bevezeto: 'Mennyi saját pénz kell, mennyi illetéket fizetsz, és megéri-e venni bérlés helyett.', elemek: [
     ['lakasvasarlas-koltsegei-kalkulator/', 'Vásárlás költségei', 'Önerő, illeték és minden díj, időrendben', 'A lakásvásárlás költségei'],
     ['vagyonszerzesi-illetek-kalkulator/', 'Illeték', 'Mennyi, és melyik kedvezmény jár', 'Vagyonszerzési illeték'],
+    ['mennyibe-kerul-hazat-epiteni/', 'Házépítés költsége', 'Négyzetméterár vármegyénként, KSH', 'Mennyibe kerül házat építeni?'],
     ['alberlet-vagy-lakasvasarlas-kalkulator/', 'Bérlés vagy vétel', 'Melyikkel jársz jobban hosszú távon', 'Albérlet vagy lakásvásárlás'],
     ['lakasvasarlas-menete/', 'A vásárlás menete', 'Lépésről lépésre, díjakkal', 'A lakásvásárlás menete lépésről lépésre'],
     ['lakasarak/', 'Lakásárak térképe', 'Valódi eladási árak településenként', 'Lakásárak településenként'],
@@ -42,6 +43,7 @@ export const CSOPORTOK = [
     ['lakasvaltas-kalkulator/', 'Lakásváltás', 'Eladás és vétel együtt, hitelszükséglet', 'Lakásváltás'],
   ] },
   { id: 'kiadod', cim: 'Kiadod a lakásod', bevezeto: 'Mennyi adót kell fizetni a bérleti díj után, mennyit hoz a lakás, és mennyivel emelheted a díjat.', elemek: [
+    ['mennyiert-adhatom-ki-a-lakasom/', 'Mennyiért adhatom ki?', 'Átlagos lakbér a környéken, havonta frissül', 'Mennyiért adhatom ki a lakásom?'],
     ['lakaskiadas-ado-kalkulator/', 'Kiadás adója', '10% vagy tételes, határidőkkel', 'Lakáskiadás adója'],
     ['lakas-befektetes-hozam-kalkulator/', 'Megéri kiadásra venni?', 'Bruttó és nettó hozam', 'Megéri kiadásra venni?'],
     ['flipping-kalkulator/', 'Felújítás és eladás', 'Mennyi marad a flippelésen', 'Flipping kalkulátor'],
@@ -71,7 +73,7 @@ export const csoportja = (ut) => CSOPORTOK.find((cs) => cs.elemek.some(([u]) => 
 const HAMBURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
 /** A kalkulátorok címe a kalkulátor kulcsa szerint: a „Következő lépés” linkjeihez (app.mjs). */
-export const KALK_UTAK = { rovidtav: 'airbnb-vagy-hosszu-tavu-kiadas/', indulo: 'lakasvasarlas-koltsegei-kalkulator/', berlesvetel: 'alberlet-vagy-lakasvasarlas-kalkulator/', hitelkepesseg: 'mennyi-lakashitelt-kaphatok/', ingyenes: 'oroklesi-ajandekozasi-illetek-kalkulator/', haszonelvezet: 'haszonelvezeti-jog-erteke/', elotorlesztes: 'elotorlesztes-kalkulator/', emeles: 'berleti-dij-emeles-inflacio/', hozam: 'lakas-befektetes-hozam-kalkulator/', eladas: 'ingatlaneladas-szja-kalkulator/', illetek: 'vagyonszerzesi-illetek-kalkulator/', wekerle: 'wekerle-plusz-kalkulator/', csok: 'csok-plusz-kalkulator/', flip: 'flipping-kalkulator/', kiadas: 'lakaskiadas-ado-kalkulator/', lakastakarek: 'wekerle-plusz-lakastakarek-kalkulator/', lakasvaltas: 'lakasvaltas-kalkulator/' };
+export const KALK_UTAK = { rovidtav: 'airbnb-vagy-hosszu-tavu-kiadas/', indulo: 'lakasvasarlas-koltsegei-kalkulator/', berlesvetel: 'alberlet-vagy-lakasvasarlas-kalkulator/', hitelkepesseg: 'mennyi-lakashitelt-kaphatok/', ingyenes: 'oroklesi-ajandekozasi-illetek-kalkulator/', haszonelvezet: 'haszonelvezeti-jog-erteke/', elotorlesztes: 'elotorlesztes-kalkulator/', emeles: 'berleti-dij-emeles-inflacio/', hozam: 'lakas-befektetes-hozam-kalkulator/', eladas: 'ingatlaneladas-szja-kalkulator/', illetek: 'vagyonszerzesi-illetek-kalkulator/', wekerle: 'wekerle-plusz-kalkulator/', csok: 'csok-plusz-kalkulator/', flip: 'flipping-kalkulator/', kiadas: 'lakaskiadas-ado-kalkulator/', lakastakarek: 'wekerle-plusz-lakastakarek-kalkulator/', berlet: 'mennyiert-adhatom-ki-a-lakasom/', hazepites: 'mennyibe-kerul-hazat-epiteni/', lakasvaltas: 'lakasvaltas-kalkulator/' };
 
 /** Linkkészítő: élesben /ut/, előnézetben relatív útvonal index.html-lel. */
 export function linkelo(oldalUt, elonezet) {

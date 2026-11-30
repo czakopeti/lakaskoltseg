@@ -1,7 +1,7 @@
 // Böngészős réteg: menü, űrlapok, élő elszámolás, megosztható link.
 // Szerverre csak az megy, amit a látogató a visszajelzés-dobozban maga elküld.
-import * as S from './szamitas.js?v=2162ecb3';
-import * as M from './megjelenites.js?v=2162ecb3';
+import * as S from './szamitas.js?v=23113fac';
+import * as M from './megjelenites.js?v=23113fac';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -248,7 +248,8 @@ function indit() {
   $$('input[data-ezres]', form).forEach(ezresMezo);
   // A település-javaslatok (illetékkalkulátor): a beágyazott árlistából
   const tl = $('#telepules-lista');
-  if (tl && adat.telepAr) tl.innerHTML = Object.keys(adat.telepAr).sort((x, y) => x.localeCompare(y, 'hu')).map((n) => `<option value="${n.replace(/"/g, '&quot;')}">`).join('');
+  const tlNevek = adat.telepAr || adat.berlet?.telep;
+  if (tl && tlNevek) tl.innerHTML = Object.keys(tlNevek).sort((x, y) => x.localeCompare(y, 'hu')).map((n) => `<option value="${n.replace(/"/g, '&quot;')}">`).join('');
   const u = urlbol();
   if (u) {
     beallit(form, u);
@@ -256,7 +257,7 @@ function indit() {
   }
   const utak = (() => { try { return JSON.parse($('#utak')?.textContent || '{}'); } catch { return {}; } })();
   // Csak valódi eredmény után (nem minta, nem hiányzó adat), a már beírt adatokkal.
-  const kovetkezo = (html) => (mintaMutat || !html.includes('data-osszeg') ? '' : M.kovetkezoBlokk(S.kovetkezoLepesek(tipus, ertekek(form)), utak));
+  const kovetkezo = (html) => (mintaMutat || !html.includes('data-osszeg') ? '' : M.kovetkezoBlokk(S.kovetkezoLepesek(tipus, { ...ertekek(form), _osszeg: /data-osszeg="(\d+)"/.exec(html)?.[1] }), utak));
   panel?.addEventListener('click', (ev) => { if (ev.target.closest?.('[data-kovetkezo]')) meres('kovetkezo'); });
   const szamol = (valtozott) => {
     lathatosag(form);

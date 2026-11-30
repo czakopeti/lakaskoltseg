@@ -54,7 +54,7 @@ export function xlsxLap(buf, n) {
 }
 
 /**
- * A két lapból (Helységek, Településrészek): { kod5: [név, vármegye, járás, [irányítószámok]] }.
+ * A két lapból (Helységek, Településrészek): { kod5: [név, vármegye, járás, [irányítószámok], jogállás] }.
  * Budapestet kihagyjuk: a kerületeket a becslő a saját adataiból és az irányítószám 2–3. jegyéből ismeri.
  */
 export function hntFeldolgoz(helysegek, reszek) {
@@ -64,7 +64,7 @@ export function hntFeldolgoz(helysegek, reszek) {
   for (const r of helysegek.slice(fej + 1)) {
     const kod = String(r[1] || '').padStart(5, '0');
     if (!r[0] || !/^\d{5}$/.test(kod) || r[0] === 'Budapest') continue;
-    ki[kod] = [String(r[0]).trim(), String(r[3] || '').trim(), String(r[5] || '').trim(), []];
+    ki[kod] = [String(r[0]).trim(), String(r[3] || '').trim(), String(r[5] || '').trim(), [], String(r[2] || '').trim()];
   }
   const rf = reszek ? reszek.findIndex((r) => r[0] === 'Helység KSH kód') : -1;
   if (rf >= 0) {

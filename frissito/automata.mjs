@@ -10,6 +10,8 @@ import { IA, nevlista, tomorit, hiheto as iaHiheto, arindex, ARINDEX_URL, ARINDE
 import { ARJOV, arJovFeldolgoz, arJovHiheto } from './eurostat.mjs';
 import { HNT, xlsxLap, hntFeldolgoz, hntHiheto } from './hnt.mjs';
 import { KSHMON, jarasKeresetFeldolgoz, jarasKeresetHiheto } from './kshmonitor.mjs';
+import { LAKBER, lakberFeldolgoz, lakberHiheto, keresendoHonapok } from './lakber.mjs';
+import { EPKOLT, EPINDEX, epKoltsegFeldolgoz, epIndexFeldolgoz, epKoltsegHiheto, latin2 } from './epitesikoltseg.mjs';
 
 const szam = (s) => Number(String(s).replace(',', '.'));
 const hu = (n) => String(n).replace('.', ',');
@@ -304,6 +306,52 @@ export async function futtat({ leto = letolt, binLeto = binLetolt, ma = maBudape
       if (valtozott) j.atirt.push({ mi: `Járási bruttó átlagkereset, ${uj.idoszak} (Budakeszi járás, ezer Ft)`, regi: regi?.ertek?.['Budakeszi járás'] ?? null, uj: uj.ertek['Budakeszi járás'] ?? null, url: KSHMON.oldal });
     }
   } catch (e) { j.gond.push({ nev: jkNev, url: KSHMON.oldal, ok: String(e.message || e) }); }
+
+  // 10. KSH–ingatlan.com lakbérindex: a legutóbbi havi kiadvány Excel-melléklete (a bérleti díj kalkulátorhoz)
+  const lbNev = 'KSH–ingatlan.com lakbérindex';
+  if (binLeto) {
+    const lbRegi = existsSync(join(GYOKER, 'data/lakber.json')) ? olvas('data/lakber.json') : null;
+    try {
+      let talalt = null;
+      for (const [ev, ho] of keresendoHonapok(ma)) {
+        const h = `${ev}-${String(ho).padStart(2, '0')}`;
+        if (lbRegi && lbRegi.honap >= h) break; // ennél frissebb már megvan
+        const buf = await binLeto(LAKBER.url(ev, ho));
+        if (buf && buf.length > 1000 && buf[0] === 0x50 && buf[1] === 0x4b) { talalt = { ev, ho, h, buf }; break; }
+      }
+      if (talalt) {
+        const x = lakberFeldolgoz(talalt.buf);
+        const gond = lakberHiheto(x);
+        if (gond) j.gond.push({ nev: lbNev, url: LAKBER.oldal(talalt.ev, talalt.ho), ok: `${gond[0].toUpperCase()}${gond.slice(1)}. A régi adat marad.` });
+        else {
+          const tol = `${Number(talalt.h.slice(0, 4)) - 4}`;
+          const vag = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => k >= tol));
+          ir('data/lakber.json', { ...(lbRegi || {}), forras: { nev: LAKBER.nev, url: LAKBER.oldal(talalt.ev, talalt.ho), letoltes: LAKBER.url(talalt.ev, talalt.ho), kelt: ma }, ellenorizve: ma, honap: talalt.h, index: vag(x.index), bpIndex: vag(x.bpIndex), lakber: vag(x.lakber), meret: vag(x.meret) });
+          j.atirt.push({ mi: `Lakbérindex, ${talalt.h} (országos, 2021 = 100)`, regi: lbRegi ? lbRegi.index?.[lbRegi.honap]?.orszagos?.toFixed(1) : null, uj: x.index[talalt.h]?.orszagos?.toFixed(1) ?? null, url: LAKBER.oldal(talalt.ev, talalt.ho) });
+        }
+      }
+    } catch (e) { j.gond.push({ nev: lbNev, url: 'https://www.ksh.hu/s/en/experimental-statistics/publications/', ok: String(e.message || e) }); }
+  }
+
+  // 11. Fajlagos lakásépítési költség (évente) és lakásépítési költségindex (negyedévente), a házépítési kalkulátorhoz
+  const ekNev = 'KSH lakásépítési költség';
+  if (binLeto) {
+    try {
+      const [kb, ib] = [await binLeto(EPKOLT.url), await binLeto(EPINDEX.url)];
+      const k = kb && epKoltsegFeldolgoz(latin2(kb)), ix = ib && epIndexFeldolgoz(latin2(ib));
+      const gond = epKoltsegHiheto(k, ix);
+      if (gond) j.gond.push({ nev: ekNev, url: EPKOLT.oldal, ok: `${gond[0].toUpperCase()}${gond.slice(1)}. A régi adat marad.` });
+      else {
+        const regi = existsSync(join(GYOKER, 'data/epitesi_koltseg.json')) ? olvas('data/epitesi_koltseg.json') : null;
+        const evek = k.evek.slice(-8), n = k.evek.length - evek.length;
+        const tipusok = Object.fromEntries(Object.entries(k.tipusok).map(([t, o]) => [t, Object.fromEntries(Object.entries(o).map(([nev, v]) => [nev, v.slice(n)]))]));
+        const valtK = !regi || JSON.stringify(regi.tipusok) !== JSON.stringify(tipusok), valtI = !regi || JSON.stringify(regi.index) !== JSON.stringify(ix);
+        ir('data/epitesi_koltseg.json', { ...(regi || {}), forras: { nev: EPKOLT.nev, url: EPKOLT.oldal, letoltes: EPKOLT.url, kelt: valtK ? ma : regi.forras.kelt }, indexForras: { nev: EPINDEX.nev, url: EPINDEX.oldal, letoltes: EPINDEX.url, kelt: valtI ? ma : regi.indexForras.kelt }, ellenorizve: ma, evek, tipusok, index: ix });
+        if (valtK) j.atirt.push({ mi: `Fajlagos lakásépítési költség, új családi ház, országos, ${evek.at(-1)} (ezer Ft/m²)`, regi: regi?.tipusok?.csaladi?.['Ország összesen']?.at(-1) ?? null, uj: tipusok.csaladi['Ország összesen']?.at(-1) ?? null, url: EPKOLT.oldal });
+        if (valtI && regi) j.atirt.push({ mi: 'Lakásépítési költségindex, legutóbbi negyedév', regi: regi.index?.negyedevek?.at(-1)?.slice(0, 3).join(' ') ?? null, uj: ix.negyedevek.at(-1).slice(0, 3).join(' '), url: EPINDEX.oldal });
+      }
+    } catch (e) { j.gond.push({ nev: ekNev, url: EPKOLT.oldal, ok: String(e.message || e) }); }
+  }
 
   for (const a of j.atirt) naplo.bejegyzesek.unshift({ datum: ma, mi: a.mi, regi: a.regi, uj: a.uj, forras: a.url, gepi: true });
   if (j.atirt.length) ir('data/valtozasok.json', naplo);

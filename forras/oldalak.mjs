@@ -2,6 +2,7 @@
 // Most a váz van itt: főoldal (munkaverzió), források, rólunk, jogi oldalak. A kalkulátorok a tartalomterv szerint jönnek.
 import * as M from './js/megjelenites.mjs';
 import * as S from './js/szamitas.mjs';
+import { berletAdat, epKoltsegAdat } from './berlet.mjs';
 import { CSOPORTOK, beagyazottLap, oldal, oldalfej, ellenorzesKesik, morzsaLd, tovabb, esc, datumHu, forgalmi, elszamolas, sor, szamMezo, reszCim, negyzetek, jelolo, valaszto, gyik, gyikLd, alkalmazasLd, forrasLista } from './sablon.mjs';
 
 /* ======================= FŐOLDAL ======================= */
@@ -29,6 +30,8 @@ export const FOOLDAL_KARTYAK = {
   'lakasarak/metro/': [() => 'Mennyibe kerül egy négyzetméter a metró- és HÉV-megállók 500 méteres körzetében, megállónként.', 'Megnézem'],
   'lakasarak/jelentes/': [() => 'Hol drágult és hol olcsóbbodott a lakás, és hány évnyi fizetés egy 50 m²-es lakás, a legújabb valódi eladásokból.', 'Elolvasom'],
   'lakasarak/': [() => 'Mai lakásárak településenként és kerületenként, valódi eladásokból becsülve, térképen és utcánként.', 'Megnézem'],
+  'mennyiert-adhatom-ki-a-lakasom/': [() => 'Átlagos lakbér a településeden vagy a kerületedben, a lakás mérete szerint, a KSH havonta frissülő lakbérindexéből.', 'Kiszámolom'],
+  'mennyibe-kerul-hazat-epiteni/': [() => 'Mennyibe kerül egy négyzetméter új ház a vármegyédben a KSH szerint, mára hozva. Telek és közmű nélkül.', 'Kiszámolom'],
   'wekerle-plusz-lakastakarek-kalkulator/': [() => 'Mennyi állami támogatást kapsz a lakástakarékra, mennyi lesz a végén, és megéri-e állampapír helyett. Törvényjavaslat, 2027-től.', 'Kiszámolom'],
   'lakastamogatasok/': [() => 'A Wekerle Plusz és a CSOK Plusz egy táblázatban, és az illetékkedvezmények: melyik jár neked.', 'Megnézem'],
   'lakasvaltas-kalkulator/': [() => 'Mennyit kapsz kézhez a régiért, mennyibe kerül az új, és mennyi hitel kell még.', 'Kiszámolom'],
@@ -892,6 +895,91 @@ ${sor('', szamMezo({ id: 'evek', cim: 'Ennyi évig gyűjtenél', me: 'év', plac
       { k: 'Köthet lakástakarékot a társasház?', v: ['Wekerle Plusz szerződést nem. Állami támogatás nélküli lakástakarékot továbbra is köthet.'] },
     ],
     forrasKulcsok: ['lakastakarek.tamogatas', 'berles_vetel.allampapir'],
+  });
+}
+
+/* ======================= MENNYIÉRT ADHATOM KI A LAKÁSOM? ======================= */
+export const BERLET_UT = 'mennyiert-adhatom-ki-a-lakasom/';
+export function berletOldal(k) {
+  const { adat } = k;
+  const B = berletAdat(adat);
+  const bp = B.csoportok.budapest;
+  const pelda = S.berletBecsles({ berlet: B }, { telepules: 'Debrecen', m2: 55 });
+  const regiok = Object.entries(B.csoportok).sort(([, x], [, y]) => y.ftm2 - x.ftm2);
+  const lb = adat.lakber, src = lb.forras;
+  return kalkOldal(k, {
+    ut: BERLET_UT, tipus: 'berlet', nev: 'Mennyiért adhatom ki?', temak: [],
+    oldalCim: `Mennyiért adhatom ki a lakásom? Lakbér kalkulátor ${k.ev}`,
+    leiras: `Átlagos kínálati lakbér településenként és budapesti kerületenként, a KSH és az ingatlan.com lakbérindexéből (${B.cimke}), a lakás alapterületével, bruttó hozammal.`,
+    cim: 'Mennyiért adhatod ki a lakásod?',
+    valasz: `${B.cimke} Budapesten egy kiadó lakás átlagosan ${M.fmt(bp.ftm2)} Ft/m²-ért volt meghirdetve havonta, egy átlagos ${bp.meret} m²-es lakás tehát kb. ${M.fmt(Math.round((bp.ftm2 * bp.meret) / 1000) * 1000)} Ft-ért. Egy 55 m²-es debreceni lakást kb. ${M.fmt(pelda.havi)} Ft-ért adhatsz ki. A kerületekre és a településekre a KSH nem közöl lakbért, ott a mai lakásárakból igazítjuk a régió átlagát.`,
+    urlapCim: 'A lakásod', urlapAl: 'Hosszú távú kiadás, havi lakbér',
+    urlap: `
+<fieldset>${reszCim('', 'Hol van, és mekkora?')}
+${sor('', `<label for="telepules">Település vagy budapesti kerület</label><div class="beir szeles"><input id="telepules" name="telepules" type="text" list="telepules-lista" autocomplete="off" placeholder="pl. Debrecen vagy Budapest XI. kerület"></div><datalist id="telepules-lista"></datalist>`)}
+${sor('', szamMezo({ id: 'm2', cim: 'Alapterület', me: 'm²', placeholder: 'pl. 55', min: 10, max: 500 }))}
+</fieldset>`,
+    cikk: `<h2>Honnan jön ez a szám?</h2>
+<p>A KSH és az ingatlan.com havonta közöl lakbérindexet az ingatlan.com hirdetéseiből. Régiónként és a megyei jogú városokra félévente átlagos lakbért is közölnek: ${B.felev} ezek voltak a számok, egy négyzetméterre, a legutóbbi hónapra hozva.</p>
+<table class="tabla"><thead><tr><th>Terület</th><th class="szam">Átlagos lakbér</th><th class="szam">Átlagos méret</th><th class="szam">Ft/m², ${esc(B.cimke)}</th><th class="szam">Egy év alatt</th></tr></thead><tbody>
+${regiok.map(([, c]) => `<tr><td>${esc(c.nev)}</td><td class="szam">${M.fmt(c.lakber)} Ft</td><td class="szam">${c.meret} m²</td><td class="szam">${M.fmt(c.ftm2)}</td><td class="szam">${c.valt == null ? '–' : `${c.valt >= 0 ? '+' : ''}${M.tized(c.valt, 1)}%`}</td></tr>`).join('\n')}
+</tbody></table>
+<p>Egy régión belül nagy a különbség: egy siófoki lakás többet ér, és drágábban is adható ki, mint egy hasonló lakás egy somogyi faluban. Ezért a település mai becsült négyzetméterárát összevetjük a régió átlagával, és a lakbért ennek arányában igazítjuk. A lakbér lassabban követi az árat: ahol kétszer drágább a lakás, ott kb. másfélszer drágább a bérlet. Ezt Budapest kerületeire a hirdetési adatokkal is összevetettük.</p>
+<h2>Budapesten kerületenként</h2>
+<p>A KSH a fővárost öt kerületcsoportra bontja, és mindegyikre közli, mennyit változtak a lakbérek. Egy év alatt:</p>
+<ul>${Object.values(B.bpValt).map((c) => `<li>${esc(c.nev)}: ${c.valt == null ? 'nincs adat' : `${c.valt >= 0 ? '+' : ''}${M.tized(c.valt, 1)}%`}</li>`).join('')}</ul>
+<h2>Mit érdemes még figyelembe venni?</h2>
+<p>Ezek hirdetési árak. A szerződésben végül általában valamivel kevesebb szerepel, főleg ha a lakás sokáig nem kel el. Egy frissen felújított, bútorozott lakás erkéllyel és parkolóval többet kérhet, egy földszinti, felújítandó lakás kevesebbet.</p>
+<p>A bérleti díj után adót fizetsz. <a href="../${KIADAS_UT}">A kiadás adója kalkulátor</a> kiszámolja, mennyit, és megmutatja, mennyi marad. Ha lakást vennél kiadásra, <a href="../${HOZAM_UT}">a hozamkalkulátor</a> a vételárral és a költségekkel együtt számol.</p>`,
+    kerdesek: [
+      { k: 'Mennyire pontos ez a becslés?', v: ['A régiók és a megyei jogú városok átlagát a KSH közli, az pontos, de átlag. A településekre és a kerületekre a mai lakásárakból igazítunk, ez becslés. A lakás állapota, emelete, bútorozottsága és a parkolás sokszor többet számít, mint az, hogy melyik utcában van. Nézz meg néhány hasonló hirdetést is a környéken.'] },
+      { k: 'Milyen gyakran frissül?', v: [`Havonta. A KSH a lakbérindexet a hónap után kb. 40 nappal közli, az oldal magától frissül. Most ${B.cimke} a legfrissebb hónap.`] },
+      { k: 'Miért nincs itt a településem?', v: ['Ahol az utóbbi két évben nagyon kevés lakást adtak el, ott a mai árat sem tudjuk megbecsülni, így a lakbért sem. Írd be a legközelebbi nagyobb települést.'] },
+      { k: 'Mennyi a bruttó hozam?', v: ['Az éves lakbér osztva a lakás mai értékével. Ebből még le kell vonni az adót, a közös költséget, a felújítást, a biztosítást és az üresen álló hónapokat. Ami marad, a nettó hozam, ezt a hozamkalkulátor számolja ki.'] },
+      { k: 'Mennyivel emelhetem a lakbért?', v: ['Annyival, amennyit a szerződés megenged. A leggyakoribb kikötés az előző évi átlagos infláció, ezt a bérleti díj emelése kalkulátor számolja ki.'] },
+    ],
+    forrasKulcsok: [], forrasExtra: [{ nev: src.nev, url: src.url, d: datumHu(src.kelt) }, { nev: 'Mai becsült lakásárak: NAV Ingatlanadattár és KSH lakásárindex, Ingatlanmérleg', url: `../${ARAK_UT}`, d: '' }],
+    adatExtra: { berlet: B },
+  });
+}
+
+/* ======================= MENNYIBE KERÜL HÁZAT ÉPÍTENI? ======================= */
+export const HAZEPITES_UT = 'mennyibe-kerul-hazat-epiteni/';
+export function hazepitesOldal(k) {
+  const { adat } = k;
+  const E = epKoltsegAdat(adat);
+  const pelda = S.hazepites({ epk: E }, { megye: 'pest', m2: 110, tipus: 'csaladi' });
+  const sorok = S.MEGYEK.map(([kod]) => [kod, E.megyek[kod]]).filter(([, m]) => m.csaladi != null).sort(([, x], [, y]) => y.csaladi - x.csaladi);
+  return kalkOldal(k, {
+    ut: HAZEPITES_UT, tipus: 'hazepites', nev: 'Házépítés költsége', temak: [],
+    oldalCim: `Mennyibe kerül házat építeni ${k.ev}-ban? Négyzetméterár vármegyénként`,
+    leiras: `Új családi ház építési költsége négyzetméterenként, vármegyénként a KSH szerint (${E.ev}), a lakásépítési költségindexszel ${E.negyedev}re hozva.`,
+    cim: 'Mennyibe kerül ma házat építeni?',
+    valasz: `A KSH szerint ${M.evBan(E.ev)} egy új családi ház négyzetmétere országosan átlagosan ${M.fmt(E.orszagos.csaladi * 1000)} forintba került${E.orszagos.elozo ? `, ${M.tized((E.orszagos.csaladi / E.orszagos.elozo - 1) * 100, 0)}%-kal többe, mint egy évvel korábban` : ''}. Az építési költségek azóta további ${M.tized((E.szorzo - 1) * 100, 1)}%-kal nőttek. Egy 110 m²-es ház Pest vármegyében így ma kb. ${M.tized(pelda.osszes / 1e6, 0)} millió forint, telek, közművek és tervezés nélkül.`,
+    urlapCim: 'Az építkezés', urlapAl: 'Új ház vagy bővítés',
+    urlap: `
+<fieldset>${reszCim('', 'Mit és hol?')}
+${sor('', negyzetek('tipus', 'Mit építesz?', [['csaladi', 'Új családi házat'], ['bovites', 'Meglévő házat bővítek']], ''))}
+${sor('', valaszto('megye', 'Vármegye', [['', 'Válassz'], ...S.MEGYEK.map(([kk, n]) => [kk, n])], ''))}
+${sor('', szamMezo({ id: 'm2', cim: 'Hasznos alapterület', me: 'm²', placeholder: 'pl. 110', min: 20, max: 1000, sugo: 'Bővítésnél csak az új rész.' }))}
+</fieldset>`,
+    cikk: `<h2>Mennyibe kerül egy négyzetméter vármegyénként?</h2>
+<p>Új családi házak átlagos építési költsége ${M.evBan(E.ev)}, a KSH szerint, és mára hozva:</p>
+<table class="tabla"><thead><tr><th>Vármegye</th><th class="szam">${E.ev}, Ft/m²</th><th class="szam">Ma, Ft/m²</th></tr></thead><tbody>
+${sorok.map(([kod, m]) => `<tr><td>${esc(m.nev)}</td><td class="szam">${M.fmt(m.csaladi * 1000)}</td><td class="szam">${M.fmt(Math.round((m.csaladi * E.szorzo * (m.csaladiEv < E.ev ? E.elozoEvSzorzo || 1 : 1)) ) * 1000)}</td></tr>`).join('\n')}
+<tr><td><strong>Országos átlag</strong></td><td class="szam"><strong>${M.fmt(E.orszagos.csaladi * 1000)}</strong></td><td class="szam"><strong>${M.fmt(Math.round(E.orszagos.csaladi * E.szorzo) * 1000)}</strong></td></tr>
+</tbody></table>
+<h2>Honnan jön ez a szám?</h2>
+<p>Amikor egy új lakás vagy ház használatbavételét bejelentik, az építtető megadja, mennyibe került. A KSH ezekből számolja ki évente az egy négyzetméterre jutó átlagos költséget, vármegyénként. A következő évi adatig a KSH negyedéves lakásépítési költségindexével hozzuk mára: ${E.negyedev}ben az építés ${M.tized((E.szorzo - 1) * 100, 1)}%-kal drágább, mint ${M.evBan(E.ev)} átlagosan volt. A munkaerő ${M.tized(E.munkaeroValt, 1)}%-kal, az anyag ${M.tized(E.anyagValt, 1)}%-kal drágult.</p>
+<h2>Mi nincs benne?</h2>
+<p>A telek ára, a közművek bekötése, a tervezés, az engedélyezés és a műszaki ellenőr. A kerítés, a kert, a térkövezés és a garázs sokszor szintén nincs benne. A bejelentett költség az építtető saját adata, a saját munka és a kedvezményes anyag miatt gyakran alacsonyabb, mint amit egy kulcsrakész kivitelező kér.</p>
+<p>Új ház építésére jár a CSOK Plusz és a falusi CSOK. <a href="../${CSOK_UT}">A CSOK Plusz kalkulátor</a> megmutatja, mennyi hitel jár a gyerekek száma szerint, <a href="../${HITEL_UT}">a hitelkalkulátor</a> pedig, mennyit adhat a bank a jövedelmedre.</p>`,
+    kerdesek: [
+      { k: 'Mennyibe kerül egy kulcsrakész ház?', v: ['A kivitelezők ajánlatai általában a KSH átlagánál magasabbak, mert az átlagban a saját kivitelezésben, részben saját munkával épült házak is benne vannak. A KSH-szám jó kiindulópont, hogy egy ajánlat a szokásos sávban van-e.'] },
+      { k: 'Mikor frissül?', v: [`A vármegyei négyzetméterárat a KSH évente egyszer közli, a költségindexet negyedévente. Mindkettő magától frissül az oldalon. Most a ${E.ev}. évi adat és a ${E.negyedev} index a legfrissebb.`] },
+    ],
+    forrasKulcsok: [], forrasExtra: [{ nev: E.forras.nev, url: E.forras.url, d: datumHu(E.forras.kelt) }, { nev: E.indexForras.nev, url: E.indexForras.url, d: datumHu(E.indexForras.kelt) }],
+    adatExtra: { epk: E },
   });
 }
 

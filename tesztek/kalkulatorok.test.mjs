@@ -4,8 +4,11 @@ import assert from 'node:assert/strict';
 import { betoltAdat } from '../forras/adat.mjs';
 import * as S from '../forras/js/szamitas.mjs';
 import * as M from '../forras/js/megjelenites.mjs';
+import { berletAdat, epKoltsegAdat } from '../forras/berlet.mjs';
 
-const adat = { ...betoltAdat(), ev: 2026 };
+const nyers = betoltAdat();
+// A lakbér- és az építésiköltség-kalkulátor az oldalba ágyazott, előre számolt táblát kapja, mint az élő oldalon
+const adat = { ...nyers, ev: 2026, berlet: berletAdat(nyers), epk: epKoltsegAdat(nyers) };
 
 test('illeték: általános, cserét pótló, új lakás, 35 év alatti első lakás, hányad, nagy érték', () => {
   assert.equal(S.illetek(adat, { ertek: 50e6 }).ado, 2000000); // Bankmonitor: 50 milliónál 2 millió

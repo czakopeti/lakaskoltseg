@@ -547,6 +547,55 @@ export function elotorlesztesPanel(adat, r) {
   return h;
 }
 
+/* ---------- Mennyiért adhatom ki a lakásom? ---------- */
+export function berletPanel(adat, r) {
+  if (r.hiba) return hianyPanel(r.hiba);
+  const B = adat.berlet, cs = r.cs, src = B.forras?.url;
+  let h = vegosszeg(`Kb. ennyiért adhatod ki, havonta (${r.cimke})`, r.havi, `${r.nev}, ${fmt(r.m2)} m², a környék átlagos hirdetési ára alapján. Egy jó állapotú, bútorozott lakás többet, egy felújítandó kevesebbet kérhet.`);
+  h += '<ul class="tetelek">';
+  h += tetel(`Átlagos kínálati lakbér: ${esc(cs.nev)}, ${r.felev}`, `${ftx(cs.lakber)}/hó`, { forras: 'hivatalos', forrasUrl: src, al: `egy átlagosan ${cs.meret} m²-es kiadó lakásra, a KSH lakbérindexével ${r.cimke} hónapra hozva: ${fmt(cs.ftm2)} Ft/m²` });
+  h += tetel(`Igazítás ${esc(r.nev)} lakásáraihoz`, `× ${tized(r.tenyezo, 2)}`, { forras: 'becsles', al: `itt ma kb. ${fmt(r.ar * 1000)} Ft/m² egy lakás, a környék átlaga ${fmt(cs.refAr * 1000)} Ft/m²; a lakbér ennél lassabban követi az árat` });
+  h += tetel('Négyzetméterenként, havonta', `${fmt(r.ftm2)} Ft/m²`, {});
+  h += tetel(`A te lakásod: ${fmt(r.m2)} m²`, ftx(r.havi), { cls: 'vegso' });
+  h += '</ul>';
+  h += `<p class="panel-cim">Megéri kiadni?</p><ul class="tetelek">`;
+  h += tetel('A lakás becsült mai értéke', ftx(Math.round(r.ertek / 100000) * 100000), { forras: 'becsles', al: `${fmt(r.ar * 1000)} Ft/m², a valódi eladási árakból mára hozva` });
+  h += tetel('Bruttó hozam (éves lakbér ÷ érték)', `${tized(r.hozam, 1)}%`, { al: 'adó, közös költség, felújítás és üresen álló hónapok előtt' });
+  h += '</ul>';
+  const valt = r.bp?.valt ?? cs.valt;
+  if (valt != null) h += megjegyzes(`A lakbérek változása egy év alatt, ${esc(r.bp ? r.bp.nev : cs.nev)}: ${valt >= 0 ? '+' : ''}${tized(valt, 1)}%.`, 'halk');
+  h += levezetes([
+    ['Csoportátlag', `${fmt(cs.lakber)} Ft ÷ ${cs.meret} m² × ${tized(cs.indexSzorzo, 3)} (lakbérindex ${r.felev} → ${r.cimke}) = ${fmt(cs.ftm2)} Ft/m²`, 'KSH–ingatlan.com lakbérindex'],
+    ['Igazítás', `(${fmt(r.ar)} ÷ ${fmt(cs.refAr)})^${tized(r.beta, 1)} = ${tized(r.tenyezo, 3)}`, 'mai becsült négyzetméterár, Ingatlanmérleg'],
+    ['Havi lakbér', `${fmt(r.ftm2)} Ft/m² × ${fmt(r.m2)} m² ≈ ${fmt(r.havi)} Ft`, ''],
+  ]);
+  h = jelekkel(h);
+  h += megjegyzes('Ez hirdetési (kínálati) ár: a szerződéses lakbér általában valamivel alacsonyabb. A KSH településenként nem közöl lakbért, csak régiónként és a megyei jogú városokra, ezért a település szerinti értéket a mai lakásárakból igazítjuk. Az állapot, a bútorozottság, az emelet és a parkolás sokat számít.', 'halk');
+  return h;
+}
+
+/* ---------- Mennyibe kerül házat építeni? ---------- */
+export function hazepitesPanel(adat, r) {
+  if (r.hiba) return hianyPanel(r.hiba);
+  const E = adat.epk;
+  let h = vegosszeg(`Kb. ennyibe kerül ma az építkezés (${r.negyedev})`, r.osszes, `${fmt(r.m2)} m², ${r.bov ? 'meglévő ház bővítése' : 'új családi ház'}, ${esc(r.megye)}${r.megye === 'Budapest' ? '' : ' vármegye'}. Telek, közművek, tervezés és engedély nélkül.`);
+  h += '<ul class="tetelek">';
+  h += tetel(`${r.bov ? 'Bővítéssel épített lakás' : 'Új családi ház'}: átlagos építési költség, ${r.orszagosHelyett ? 'országos átlag' : esc(r.megye)}, ${r.alapEv}`, `${fmt(r.alapM2)} Ft/m²`, { forras: 'hivatalos', forrasUrl: E.forras?.url, al: r.orszagosHelyett ? 'a vármegyében túl kevés építkezés volt, ezért az országos átlaggal számolunk' : r.elozo != null ? `${r.alapEv - 1}-hez képest ${r.elozo >= 0 ? '+' : ''}${tized(r.elozo, 1)}%` : '' });
+  h += tetel(`Mára hozva a lakásépítési költségindexszel (${r.negyedev})`, `× ${tized(r.szorzo, 3)}`, { forras: 'hivatalos', forrasUrl: E.indexForras?.url, al: `a munkaerő ${r.munkaeroValt >= 0 ? '+' : ''}${tized(r.munkaeroValt, 1)}%, az anyag ${r.anyagValt >= 0 ? '+' : ''}${tized(r.anyagValt, 1)}% a ${E.ev}. évi átlaghoz képest` });
+  h += tetel('Ma négyzetméterenként', `${fmt(r.maM2)} Ft/m²`, {});
+  h += tetel(`${fmt(r.m2)} m²`, ftx(r.osszes), { cls: 'vegso' });
+  h += '</ul>';
+  h += megjegyzes(`Összevetésül: az új családi házak országos átlaga ${E.ev}-ban ${fmt(r.orszagosM2)} Ft/m² volt.`, 'halk');
+  h += levezetes([
+    ['Alap', `${fmt(r.alapM2)} Ft/m² (${r.alapEv}, KSH fajlagos lakásépítési költség)`, 'KSH STADAT 18.1.2.7.'],
+    ['Mára hozva', `× ${tized(r.szorzo, 3)} = ${fmt(r.maM2)} Ft/m²`, 'KSH STADAT 18.2.1.7.'],
+    ['Összesen', `${fmt(r.maM2)} × ${fmt(r.m2)} m² ≈ ${fmt(r.osszes)} Ft`, ''],
+  ]);
+  h = jelekkel(h);
+  h += megjegyzes('A KSH az építtetők által a használatbavételkor bejelentett költségekből számol, vármegyei átlagot. A valódi ár a ház minőségétől, a technológiától és attól függ, mennyit csinálsz meg magad. Ez nem árajánlat, de jó kiindulópont, hogy reális-e egy ajánlat.', 'halk');
+  return h;
+}
+
 /* ---------- Wekerle Plusz lakástakarék ---------- */
 export function lakastakarekPanel(adat, r) {
   if (r.hiba) return hianyPanel(r.hiba);
@@ -830,6 +879,16 @@ export const KALKULATOROK = {
     kulcs: ['toke', 'osszeg'],
     minta: () => ({ adat: { toke: '20000000', kamat: '6', ev: '20', osszeg: '3000000' }, leiras: '20 millió forint tartozás 6% kamattal, még 20 év, és 3 millió forint előtörlesztés' }),
     panel: (adat, e) => elotorlesztesPanel(adat, S.elotorlesztes(adat, { toke: sz(e.toke), kamat: e.kamat === '' || e.kamat == null ? '' : sz(e.kamat), honap: sz(e.ev) * 12, osszeg: sz(e.osszeg), dij: e.dij === '' || e.dij == null ? '' : sz(e.dij) })),
+  },
+  berlet: {
+    kulcs: ['telepules', 'm2'],
+    minta: () => ({ adat: { telepules: 'Debrecen', m2: '55' }, leiras: 'egy 55 m²-es debreceni lakás' }),
+    panel: (adat, e) => berletPanel(adat, S.berletBecsles(adat, { telepules: e.telepules, m2: sz(e.m2) })),
+  },
+  hazepites: {
+    kulcs: ['megye', 'm2'],
+    minta: () => ({ adat: { megye: 'pest', m2: '110', tipus: 'csaladi' }, leiras: 'egy 110 m²-es új családi ház Pest vármegyében' }),
+    panel: (adat, e) => hazepitesPanel(adat, S.hazepites(adat, { megye: e.megye, m2: sz(e.m2), tipus: e.tipus || 'csaladi' })),
   },
   lakastakarek: {
     kulcs: ['havi', 'evek'],

@@ -223,3 +223,35 @@ test('Wekerle Plusz lakástakarék: támogatás, plafon, öt év', async () => {
   assert.match(S.lakastakarek(adat, { havi: 50000, evek: 4 }).hiba, /Legalább 5 évig/);
   assert.equal(S.lakastakarek(adat, { havi: 50000, evek: 15 }).evek, 10);
 });
+
+test('lakbér: csoportátlag, igazítás a lakásárhoz, névkeresés, hibák', async () => {
+  const { berletAdat } = await import('../forras/berlet.mjs');
+  const nyers = (await import('../forras/adat.mjs')).betoltAdat();
+  const B = berletAdat(nyers), a = { berlet: B };
+  const bp = B.csoportok.budapest;
+  // A csoportátlag a KSH félévi lakbére egy m²-re, a lakbérindexszel a legutóbbi hónapra hozva
+  assert.ok(bp.ftm2 > 3000 && bp.ftm2 < 10000, String(bp.ftm2));
+  assert.equal(Math.round((bp.lakber / bp.meret) * bp.indexSzorzo), bp.ftm2);
+  // Drágább kerületben drágább, de kisebb arányban, mint a lakásár
+  const ii = B.telep['Budapest II. kerület'], xxiii = B.telep['Budapest XXIII. kerület'];
+  assert.ok(ii[0] > xxiii[0] && ii[0] / xxiii[0] < ii[1] / xxiii[1]);
+  assert.equal(S.telepNevKeres(Object.keys(B.telep), 'xi. ker'), 'Budapest XI. kerület');
+  assert.equal(S.telepNevKeres(Object.keys(B.telep), 'debrecen'), 'Debrecen');
+  const r = S.berletBecsles(a, { telepules: 'Debrecen', m2: 50 });
+  assert.equal(r.havi, Math.round((B.telep.Debrecen[0] * 50) / 1000) * 1000);
+  assert.ok(r.hozam > 2 && r.hozam < 10, String(r.hozam));
+  assert.match(S.berletBecsles(a, { telepules: 'Nincsilyen', m2: 50 }).hiba, /nem találjuk/);
+  assert.match(S.berletBecsles(a, { telepules: 'Debrecen' }).hiba, /alapterület/);
+});
+
+test('házépítés: vármegyei m²-ár × költségindex, bővítés, hibák', async () => {
+  const { epKoltsegAdat } = await import('../forras/berlet.mjs');
+  const E = epKoltsegAdat((await import('../forras/adat.mjs')).betoltAdat()), a = { epk: E };
+  const r = S.hazepites(a, { megye: 'pest', m2: 100, tipus: 'csaladi' });
+  assert.equal(r.alapM2, E.megyek.pest.csaladi * 1000);
+  assert.equal(r.osszes, Math.round((E.megyek.pest.csaladi * 1000 * E.szorzo * 100) / 100000) * 100000);
+  const b = S.hazepites(a, { megye: 'pest', m2: 100, tipus: 'bovites' });
+  assert.ok(b.bov && b.alapM2 === E.megyek.pest.bovites * 1000);
+  assert.match(S.hazepites(a, { m2: 100 }).hiba, /vármegyében/);
+  assert.match(S.hazepites(a, { megye: 'pest' }).hiba, /négyzetméteres/);
+});
