@@ -171,9 +171,10 @@
     },
     "https://bank360.hu/ingatlan-eladas-adozas": {
       "v": 6,
-      "hossz": 15286,
+      "hossz": 15477,
       "tenyek": [
         "5ee0453207",
+        "19c47c2a37",
         "0b99005f94",
         "581e15cda7",
         "95e8e12545",
@@ -187,7 +188,7 @@
         "ede86171a1",
         "f6b86c677a"
       ],
-      "latva": "2026-11-28",
+      "latva": "2026-11-30",
       "ellenorizve": "2026-11-30"
     },
     "https://mkogy.jogtar.hu/jogszabaly?docid=99500117.TV": {
@@ -326,9 +327,9 @@
       ],
       "latva": "2026-11-20",
       "ellenorizve": "2026-11-30",
-      "gond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
-      "gondOta": "2026-11-20",
-      "utolsoGond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
+      "gond": "a korábbi 6 ténymondatból 6 eltűnt (átszervezett vagy hibás oldal)",
+      "gondOta": "2026-11-30",
+      "utolsoGond": "a korábbi 6 ténymondatból 6 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/2026-298-20-22": {
@@ -586,7 +587,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7275,
+      "hossz": 7384,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -600,6 +601,7 @@
         "44ea595377",
         "61fa50719f"
       ],
+      "hiany": "44ea595377",
       "latva": "2026-11-30",
       "ellenorizve": "2026-11-30"
     },
@@ -944,7 +946,11 @@
         "0997d0a45f"
       ],
       "latva": "2026-11-30",
-      "ellenorizve": "2026-11-30"
+      "ellenorizve": "2026-11-30",
+      "gond": "a korábbi 15 ténymondatból 15 eltűnt (átszervezett vagy hibás oldal)",
+      "gondOta": "2026-11-30",
+      "utolsoGond": "a korábbi 15 ténymondatból 15 eltűnt (átszervezett vagy hibás oldal)",
+      "utolsoGondNap": "2026-11-30"
     },
     "https://www.economx.hu/ingatlan/2026/07/20/ingatlankozvetites-jutalekok-korkep/": {
       "v": 6,
@@ -1012,7 +1018,7 @@
     },
     "https://www.penzcentrum.hu/otthon/20260519/vegleges-tiltas-lep-eletbe-a-fovaros-sziveben-rengeteg-ingatlantulajdonos-bukja-el-emiatt-a-biztos-bevetelt-1198922/amp": {
       "v": 6,
-      "hossz": 3705,
+      "hossz": 3722,
       "tenyek": [
         "2d9ffbf48e",
         "603b0bfc49",
@@ -1022,6 +1028,7 @@
         "57e6a6a08f",
         "abf1f60388"
       ],
+      "hiany": "40b1513618",
       "latva": "2026-11-30",
       "ellenorizve": "2026-11-30"
     },
@@ -1106,7 +1113,9 @@
       "latva": "2026-11-20",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-30"
+      "utolsoGondNap": "2026-11-30",
+      "gond": "letoltes",
+      "gondOta": "2026-11-30"
     },
     "https://adozona.hu/afa/Maganszallashelyszolgaltatas_teteles_atalan_RE2ZGI": {
       "v": 6,
