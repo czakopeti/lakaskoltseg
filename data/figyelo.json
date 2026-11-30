@@ -701,7 +701,9 @@
       "latva": "2026-11-20",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-28"
+      "utolsoGondNap": "2026-11-30",
+      "gond": "letoltes",
+      "gondOta": "2026-11-30"
     },
     "https://ingatlan5.hu/haszonelvezeti-jog-erteke-es-annak-pontos-kiszamitasa": {
       "v": 6,
@@ -923,7 +925,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 10345,
+      "hossz": 11052,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
@@ -939,12 +941,9 @@
         "dde97dee25",
         "637063211b",
         "0bf9928c16",
-        "0997d0a45f",
-        "e8be5a080f",
-        "cdbe8b8b06"
+        "0997d0a45f"
       ],
-      "hiany": "cdbe8b8b06,e8be5a080f",
-      "latva": "2026-11-29",
+      "latva": "2026-11-30",
       "ellenorizve": "2026-11-30"
     },
     "https://www.economx.hu/ingatlan/2026/07/20/ingatlankozvetites-jutalekok-korkep/": {
@@ -1013,16 +1012,17 @@
     },
     "https://www.penzcentrum.hu/otthon/20260519/vegleges-tiltas-lep-eletbe-a-fovaros-sziveben-rengeteg-ingatlantulajdonos-bukja-el-emiatt-a-biztos-bevetelt-1198922/amp": {
       "v": 6,
-      "hossz": 3722,
+      "hossz": 3705,
       "tenyek": [
         "2d9ffbf48e",
         "603b0bfc49",
         "415ecfb672",
         "1f365e5a3c",
+        "40b1513618",
         "57e6a6a08f",
         "abf1f60388"
       ],
-      "latva": "2026-11-29",
+      "latva": "2026-11-30",
       "ellenorizve": "2026-11-30"
     },
     "https://adozona.hu/illetek/Otthon_Start_ingatlan_illetek_kedvezmeny_WU0M65": {
@@ -1036,7 +1036,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30",
+      "gond": "letoltes",
+      "gondOta": "2026-11-30"
     },
     "https://adozona.hu/illetek/Uj_epitesu_lakas_vasarlasa_az_illetekmentes_9VA9X1": {
       "v": 6,
@@ -1050,7 +1052,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30",
+      "gond": "letoltes",
+      "gondOta": "2026-11-30"
     },
     "https://adozona.hu/szja_ekho_kulonado/Ingatlan_eladasabol_szarmazo_jovedelem_es_a_637TLR": {
       "v": 6,
@@ -1079,7 +1083,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30",
+      "gond": "letoltes",
+      "gondOta": "2026-11-30"
     },
     "https://tudastar.money.hu/fogalom/hitelezhetosegi-limit/": {
       "gond": "letoltes",
@@ -1100,9 +1106,7 @@
       "latva": "2026-11-20",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-30",
-      "gond": "letoltes",
-      "gondOta": "2026-11-29"
+      "utolsoGondNap": "2026-11-30"
     },
     "https://adozona.hu/afa/Maganszallashelyszolgaltatas_teteles_atalan_RE2ZGI": {
       "v": 6,
@@ -1115,7 +1119,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30",
+      "gond": "letoltes",
+      "gondOta": "2026-11-30"
     },
     "https://adozona.hu/szja_ekho_kulonado/szallashelyszolgaltatas_AFA_idegenforgalmi__44U47U": {
       "v": 6,
@@ -1131,7 +1137,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30",
+      "gond": "letoltes",
+      "gondOta": "2026-11-30"
     },
     "https://tudatosadozo.hu/airbnb-adozas-2026-igy-adozz-maganszemelykent-okosan/": {
       "gond": "letoltes",
