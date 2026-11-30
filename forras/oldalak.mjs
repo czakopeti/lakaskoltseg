@@ -31,7 +31,7 @@ export const FOOLDAL_KARTYAK = {
   'lakasarak/jelentes/': [() => 'Hol drágult és hol olcsóbbodott a lakás, és hány évnyi fizetés egy 50 m²-es lakás, a legújabb valódi eladásokból.', 'Elolvasom'],
   'lakasarak/': [() => 'Mai lakásárak településenként és kerületenként, valódi eladásokból becsülve, térképen és utcánként.', 'Megnézem'],
   'mennyiert-adhatom-ki-a-lakasom/': [() => 'Átlagos lakbér a településeden vagy a kerületedben, a lakás mérete szerint, a KSH havonta frissülő lakbérindexéből.', 'Kiszámolom'],
-  'mennyibe-kerul-hazat-epiteni/': [() => 'Mennyibe kerül egy négyzetméter új ház a vármegyédben a KSH szerint, mára hozva. Telek és közmű nélkül.', 'Kiszámolom'],
+  'mennyibe-kerul-hazat-epiteni/': [() => 'Mennyibe kerül ma egy négyzetméter új ház a vármegyédben, a KSH adataiból. Telek és közmű nélkül.', 'Kiszámolom'],
   'wekerle-plusz-lakastakarek-kalkulator/': [() => 'Mennyi állami támogatást kapsz a lakástakarékra, mennyi lesz a végén, és megéri-e állampapír helyett. Törvényjavaslat, 2027-től.', 'Kiszámolom'],
   'lakastamogatasok/': [() => 'A Wekerle Plusz és a CSOK Plusz egy táblázatban, és az illetékkedvezmények: melyik jár neked.', 'Megnézem'],
   'lakasvaltas-kalkulator/': [() => 'Mennyit kapsz kézhez a régiért, mennyibe kerül az új, és mennyi hitel kell még.', 'Kiszámolom'],
@@ -953,7 +953,7 @@ export function hazepitesOldal(k) {
   return kalkOldal(k, {
     ut: HAZEPITES_UT, tipus: 'hazepites', nev: 'Házépítés költsége', temak: [],
     oldalCim: `Mennyibe kerül házat építeni ${k.ev}-ban? Négyzetméterár vármegyénként`,
-    leiras: `Új családi ház építési költsége négyzetméterenként, vármegyénként a KSH szerint (${E.ev}), a lakásépítési költségindexszel ${E.negyedev}re hozva.`,
+    leiras: `Új családi ház építési költsége négyzetméterenként, vármegyénként a KSH szerint (${E.ev}), az azóta mért drágulással együtt (${E.negyedev}).`,
     cim: 'Mennyibe kerül ma házat építeni?',
     valasz: `A KSH szerint ${M.evBan(E.ev)} egy új családi ház négyzetmétere országosan átlagosan ${M.fmt(E.orszagos.csaladi * 1000)} forintba került${E.orszagos.elozo ? `, ${M.tized((E.orszagos.csaladi / E.orszagos.elozo - 1) * 100, 0)}%-kal többe, mint egy évvel korábban` : ''}. Az építési költségek azóta további ${M.tized((E.szorzo - 1) * 100, 1)}%-kal nőttek. Egy 110 m²-es ház Pest vármegyében így ma kb. ${M.tized(pelda.osszes / 1e6, 0)} millió forint, telek, közművek és tervezés nélkül.`,
     urlapCim: 'Az építkezés', urlapAl: 'Új ház vagy bővítés',
@@ -964,13 +964,13 @@ ${sor('', valaszto('megye', 'Vármegye', [['', 'Válassz'], ...S.MEGYEK.map(([kk
 ${sor('', szamMezo({ id: 'm2', cim: 'Hasznos alapterület', me: 'm²', placeholder: 'pl. 110', min: 20, max: 1000, sugo: 'Bővítésnél csak az új rész.' }))}
 </fieldset>`,
     cikk: `<h2>Mennyibe kerül egy négyzetméter vármegyénként?</h2>
-<p>Új családi házak átlagos építési költsége ${M.evBan(E.ev)}, a KSH szerint, és mára hozva:</p>
+<p>Ennyibe került egy négyzetméter új családi ház ${M.evBan(E.ev)} a KSH szerint, és ennyibe kerül ma, az azóta mért drágulással:</p>
 <table class="tabla"><thead><tr><th>Vármegye</th><th class="szam">${E.ev}, Ft/m²</th><th class="szam">Ma, Ft/m²</th></tr></thead><tbody>
 ${sorok.map(([kod, m]) => `<tr><td>${esc(m.nev)}</td><td class="szam">${M.fmt(m.csaladi * 1000)}</td><td class="szam">${M.fmt(Math.round((m.csaladi * E.szorzo * (m.csaladiEv < E.ev ? E.elozoEvSzorzo || 1 : 1)) ) * 1000)}</td></tr>`).join('\n')}
 <tr><td><strong>Országos átlag</strong></td><td class="szam"><strong>${M.fmt(E.orszagos.csaladi * 1000)}</strong></td><td class="szam"><strong>${M.fmt(Math.round(E.orszagos.csaladi * E.szorzo) * 1000)}</strong></td></tr>
 </tbody></table>
 <h2>Honnan jön ez a szám?</h2>
-<p>Amikor egy új lakás vagy ház használatbavételét bejelentik, az építtető megadja, mennyibe került. A KSH ezekből számolja ki évente az egy négyzetméterre jutó átlagos költséget, vármegyénként. A következő évi adatig a KSH negyedéves lakásépítési költségindexével hozzuk mára: ${E.negyedev}ben az építés ${M.tized((E.szorzo - 1) * 100, 1)}%-kal drágább, mint ${M.evBan(E.ev)} átlagosan volt. A munkaerő ${M.tized(E.munkaeroValt, 1)}%-kal, az anyag ${M.tized(E.anyagValt, 1)}%-kal drágult.</p>
+<p>Amikor egy új lakás vagy ház használatbavételét bejelentik, az építtető megadja, mennyibe került. A KSH ezekből számolja ki évente az egy négyzetméterre jutó átlagos költséget, vármegyénként. Hogy azóta mennyit drágult az építkezés, azt a KSH negyedévente méri, a lakásépítési költségindexszel: ${E.negyedev}ben ${M.tized((E.szorzo - 1) * 100, 1)}%-kal került többe, mint ${M.evBan(E.ev)} átlagosan. A munkadíjak ${M.tized(E.munkaeroValt, 1)}%-kal, az anyagok ${M.tized(E.anyagValt, 1)}%-kal drágultak.</p>
 <h2>Mi nincs benne?</h2>
 <p>A telek ára, a közművek bekötése, a tervezés, az engedélyezés és a műszaki ellenőr. A kerítés, a kert, a térkövezés és a garázs sokszor szintén nincs benne. A bejelentett költség az építtető saját adata, a saját munka és a kedvezményes anyag miatt gyakran alacsonyabb, mint amit egy kulcsrakész kivitelező kér.</p>
 <p>Új ház építésére jár a CSOK Plusz és a falusi CSOK. <a href="../${CSOK_UT}">A CSOK Plusz kalkulátor</a> megmutatja, mennyi hitel jár a gyerekek száma szerint, <a href="../${HITEL_UT}">a hitelkalkulátor</a> pedig, mennyit adhat a bank a jövedelmedre.</p>`,
