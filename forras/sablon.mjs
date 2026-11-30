@@ -21,7 +21,7 @@ export const CSOPORTOK = [
   { id: 'veszel', cim: 'Lakást veszel', bevezeto: 'Mennyi saját pénz kell, mennyi illetéket fizetsz, és megéri-e venni bérlés helyett.', elemek: [
     ['lakasvasarlas-koltsegei-kalkulator/', 'Vásárlás költségei', 'Önerő, illeték és minden díj, időrendben', 'A lakásvásárlás költségei'],
     ['vagyonszerzesi-illetek-kalkulator/', 'Illeték', 'Mennyi, és melyik kedvezmény jár', 'Vagyonszerzési illeték'],
-    ['mennyibe-kerul-hazat-epiteni/', 'Házépítés költsége', 'Négyzetméterár vármegyénként, KSH', 'Mennyibe kerül házat építeni?'],
+    ['mennyibe-kerul-hazat-epiteni/', 'Házépítés költsége', 'Négyzetméterár megyénként, KSH', 'Mennyibe kerül házat építeni?'],
     ['alberlet-vagy-lakasvasarlas-kalkulator/', 'Bérlés vagy vétel', 'Melyikkel jársz jobban hosszú távon', 'Albérlet vagy lakásvásárlás'],
     ['lakasvasarlas-menete/', 'A vásárlás menete', 'Lépésről lépésre, díjakkal', 'A lakásvásárlás menete lépésről lépésre'],
     ['lakasarak/', 'Lakásárak térképe', 'Valódi eladási árak településenként', 'Lakásárak településenként'],

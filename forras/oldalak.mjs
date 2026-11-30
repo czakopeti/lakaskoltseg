@@ -31,7 +31,7 @@ export const FOOLDAL_KARTYAK = {
   'lakasarak/jelentes/': [() => 'Hol drágult és hol olcsóbbodott a lakás, és hány évnyi fizetés egy 50 m²-es lakás, a legújabb valódi eladásokból.', 'Elolvasom'],
   'lakasarak/': [() => 'Mai lakásárak településenként és kerületenként, valódi eladásokból becsülve, térképen és utcánként.', 'Megnézem'],
   'mennyiert-adhatom-ki-a-lakasom/': [() => 'Átlagos lakbér a településeden vagy a kerületedben, a lakás mérete szerint, a KSH havonta frissülő lakbérindexéből.', 'Kiszámolom'],
-  'mennyibe-kerul-hazat-epiteni/': [() => 'Mennyibe kerül ma egy négyzetméter új ház a vármegyédben, a KSH adataiból. Telek és közmű nélkül.', 'Kiszámolom'],
+  'mennyibe-kerul-hazat-epiteni/': [() => 'Mennyibe kerül ma egy négyzetméter új ház a megyédben, a KSH adataiból. Telek és közmű nélkül.', 'Kiszámolom'],
   'wekerle-plusz-lakastakarek-kalkulator/': [() => 'Mennyi állami támogatást kapsz a lakástakarékra, mennyi lesz a végén, és megéri-e állampapír helyett. Törvényjavaslat, 2027-től.', 'Kiszámolom'],
   'lakastamogatasok/': [() => 'A Wekerle Plusz és a CSOK Plusz egy táblázatban, és az illetékkedvezmények: melyik jár neked.', 'Megnézem'],
   'lakasvaltas-kalkulator/': [() => 'Mennyit kapsz kézhez a régiért, mennyibe kerül az új, és mennyi hitel kell még.', 'Kiszámolom'],
@@ -462,9 +462,9 @@ ${sor('', jelolo('telek', 'Telket veszel, és 4 éven belül lakóházat építe
 <fieldset>${reszCim('', 'Elfogadja a NAV a vételárat?')}
 <p class="fieldset-megj">Ha megadod, összevetjük a vételár négyzetméterárát a településen ténylegesen eladott lakások átlagával (KSH Ingatlanadattár). Ha jóval kisebb, a NAV magasabb forgalmi értékkel számolhat.</p>
 ${sor('', szamMezo({ id: 'terulet', cim: 'Alapterület', me: 'm²', placeholder: 'pl. 55', min: 1, max: 2000 }))}
-${sor('', `<label for="telepules">Település vagy budapesti kerület</label><div class="beir szeles"><input id="telepules" name="telepules" type="text" list="telepules-lista" autocomplete="off" placeholder="pl. Debrecen vagy Budapest XI. kerület"></div><datalist id="telepules-lista"></datalist><span class="sugo">Ha nincs a listában, add meg lent a vármegyét és a településtípust.</span>`)}
+${sor('', `<label for="telepules">Település vagy budapesti kerület</label><div class="beir szeles"><input id="telepules" name="telepules" type="text" list="telepules-lista" autocomplete="off" placeholder="pl. Debrecen vagy Budapest XI. kerület"></div><datalist id="telepules-lista"></datalist><span class="sugo">Ha nincs a listában, add meg lent a megyét és a településtípust.</span>`)}
 ${sor('', negyzetek('ingTipus', 'Milyen ingatlan?', [['tarsas', 'Társasházi lakás'], ['panel', 'Panellakás'], ['haz', 'Családi ház']], ''))}
-${sor('', valaszto('megye', 'Vármegye', [['', 'Válassz'], ...S.MEGYEK.map(([k, n]) => [k, n])], ''))}
+${sor('', valaszto('megye', 'Megye', [['', 'Válassz'], ...S.MEGYEK.map(([k, n]) => [k, n])], ''))}
 ${sor('', negyzetek('telepTipus', 'Milyen településen?', [['megyeszekhely', 'Megyeszékhely'], ['varos', 'Más város'], ['kozseg', 'Község']], '', 'tt-'), ` data-mutat="${S.MEGYEK.filter(([k]) => k !== 'budapest').map(([k]) => `megye=${k}`).join('|')}" hidden`)}
 </fieldset>
 <fieldset>${reszCim('III.', 'Haszonélvezet')}
@@ -952,31 +952,31 @@ export function hazepitesOldal(k) {
   const sorok = S.MEGYEK.map(([kod]) => [kod, E.megyek[kod]]).filter(([, m]) => m.csaladi != null).sort(([, x], [, y]) => y.csaladi - x.csaladi);
   return kalkOldal(k, {
     ut: HAZEPITES_UT, tipus: 'hazepites', nev: 'Házépítés költsége', temak: [],
-    oldalCim: `Mennyibe kerül házat építeni ${k.ev}-ban? Négyzetméterár vármegyénként`,
-    leiras: `Új családi ház építési költsége négyzetméterenként, vármegyénként a KSH szerint (${E.ev}), az azóta mért drágulással együtt (${E.negyedev}).`,
+    oldalCim: `Mennyibe kerül házat építeni ${k.ev}-ban? Négyzetméterár megyénként`,
+    leiras: `Új családi ház építési költsége négyzetméterenként, megyénként a KSH szerint (${E.ev}), az azóta mért drágulással együtt (${E.negyedev}).`,
     cim: 'Mennyibe kerül ma házat építeni?',
-    valasz: `A KSH szerint ${M.evBan(E.ev)} egy új családi ház négyzetmétere országosan átlagosan ${M.fmt(E.orszagos.csaladi * 1000)} forintba került${E.orszagos.elozo ? `, ${M.tized((E.orszagos.csaladi / E.orszagos.elozo - 1) * 100, 0)}%-kal többe, mint egy évvel korábban` : ''}. Az építési költségek azóta további ${M.tized((E.szorzo - 1) * 100, 1)}%-kal nőttek. Egy 110 m²-es ház Pest vármegyében így ma kb. ${M.tized(pelda.osszes / 1e6, 0)} millió forint, telek, közművek és tervezés nélkül.`,
+    valasz: `A KSH szerint ${M.evBan(E.ev)} egy új családi ház négyzetmétere országosan átlagosan ${M.fmt(E.orszagos.csaladi * 1000)} forintba került${E.orszagos.elozo ? `, ${M.tized((E.orszagos.csaladi / E.orszagos.elozo - 1) * 100, 0)}%-kal többe, mint egy évvel korábban` : ''}. Az építési költségek azóta további ${M.tized((E.szorzo - 1) * 100, 1)}%-kal nőttek. Egy 110 m²-es ház Pest megyében így ma kb. ${M.tized(pelda.osszes / 1e6, 0)} millió forint, telek, közművek és tervezés nélkül.`,
     urlapCim: 'Az építkezés', urlapAl: 'Új ház vagy bővítés',
     urlap: `
 <fieldset>${reszCim('', 'Mit és hol?')}
 ${sor('', negyzetek('tipus', 'Mit építesz?', [['csaladi', 'Új családi házat'], ['bovites', 'Meglévő házat bővítek']], ''))}
-${sor('', valaszto('megye', 'Vármegye', [['', 'Válassz'], ...S.MEGYEK.map(([kk, n]) => [kk, n])], ''))}
+${sor('', valaszto('megye', 'Megye', [['', 'Válassz'], ...S.MEGYEK.map(([kk, n]) => [kk, n])], ''))}
 ${sor('', szamMezo({ id: 'm2', cim: 'Hasznos alapterület', me: 'm²', placeholder: 'pl. 110', min: 20, max: 1000, sugo: 'Bővítésnél csak az új rész.' }))}
 </fieldset>`,
-    cikk: `<h2>Mennyibe kerül egy négyzetméter vármegyénként?</h2>
+    cikk: `<h2>Mennyibe kerül egy négyzetméter megyénként?</h2>
 <p>Ennyibe került egy négyzetméter új családi ház ${M.evBan(E.ev)} a KSH szerint, és ennyibe kerül ma, az azóta mért drágulással:</p>
-<table class="tabla"><thead><tr><th>Vármegye</th><th class="szam">${E.ev}, Ft/m²</th><th class="szam">Ma, Ft/m²</th></tr></thead><tbody>
+<table class="tabla"><thead><tr><th>Megye</th><th class="szam">${E.ev}, Ft/m²</th><th class="szam">Ma, Ft/m²</th></tr></thead><tbody>
 ${sorok.map(([kod, m]) => `<tr><td>${esc(m.nev)}</td><td class="szam">${M.fmt(m.csaladi * 1000)}</td><td class="szam">${M.fmt(Math.round((m.csaladi * E.szorzo * (m.csaladiEv < E.ev ? E.elozoEvSzorzo || 1 : 1)) ) * 1000)}</td></tr>`).join('\n')}
 <tr><td><strong>Országos átlag</strong></td><td class="szam"><strong>${M.fmt(E.orszagos.csaladi * 1000)}</strong></td><td class="szam"><strong>${M.fmt(Math.round(E.orszagos.csaladi * E.szorzo) * 1000)}</strong></td></tr>
 </tbody></table>
 <h2>Honnan jön ez a szám?</h2>
-<p>Amikor egy új lakás vagy ház használatbavételét bejelentik, az építtető megadja, mennyibe került. A KSH ezekből számolja ki évente az egy négyzetméterre jutó átlagos költséget, vármegyénként. Hogy azóta mennyit drágult az építkezés, azt a KSH negyedévente méri, a lakásépítési költségindexszel: ${E.negyedev}ben ${M.tized((E.szorzo - 1) * 100, 1)}%-kal került többe, mint ${M.evBan(E.ev)} átlagosan. A munkadíjak ${M.tized(E.munkaeroValt, 1)}%-kal, az anyagok ${M.tized(E.anyagValt, 1)}%-kal drágultak.</p>
+<p>Amikor egy új lakás vagy ház használatbavételét bejelentik, az építtető megadja, mennyibe került. A KSH ezekből számolja ki évente az egy négyzetméterre jutó átlagos költséget, megyénként. Hogy azóta mennyit drágult az építkezés, azt a KSH negyedévente méri, a lakásépítési költségindexszel: ${E.negyedev}ben ${M.tized((E.szorzo - 1) * 100, 1)}%-kal került többe, mint ${M.evBan(E.ev)} átlagosan. A munkadíjak ${M.tized(E.munkaeroValt, 1)}%-kal, az anyagok ${M.tized(E.anyagValt, 1)}%-kal drágultak.</p>
 <h2>Mi nincs benne?</h2>
 <p>A telek ára, a közművek bekötése, a tervezés, az engedélyezés és a műszaki ellenőr. A kerítés, a kert, a térkövezés és a garázs sokszor szintén nincs benne. A bejelentett költség az építtető saját adata, a saját munka és a kedvezményes anyag miatt gyakran alacsonyabb, mint amit egy kulcsrakész kivitelező kér.</p>
 <p>Új ház építésére jár a CSOK Plusz és a falusi CSOK. <a href="../${CSOK_UT}">A CSOK Plusz kalkulátor</a> megmutatja, mennyi hitel jár a gyerekek száma szerint, <a href="../${HITEL_UT}">a hitelkalkulátor</a> pedig, mennyit adhat a bank a jövedelmedre.</p>`,
     kerdesek: [
       { k: 'Mennyibe kerül egy kulcsrakész ház?', v: ['A kivitelezők ajánlatai általában a KSH átlagánál magasabbak, mert az átlagban a saját kivitelezésben, részben saját munkával épült házak is benne vannak. A KSH-szám jó kiindulópont, hogy egy ajánlat a szokásos sávban van-e.'] },
-      { k: 'Mikor frissül?', v: [`A vármegyei négyzetméterárat a KSH évente egyszer közli, a költségindexet negyedévente. Mindkettő magától frissül az oldalon. Most a ${E.ev}. évi adat és a ${E.negyedev} index a legfrissebb.`] },
+      { k: 'Mikor frissül?', v: [`A megyei négyzetméterárat a KSH évente egyszer közli, a költségindexet negyedévente. Mindkettő magától frissül az oldalon. Most a ${E.ev}. évi adat és a ${E.negyedev} index a legfrissebb.`] },
     ],
     forrasKulcsok: [], forrasExtra: [{ nev: E.forras.nev, url: E.forras.url, d: datumHu(E.forras.kelt) }, { nev: E.indexForras.nev, url: E.indexForras.url, d: datumHu(E.indexForras.kelt) }],
     adatExtra: { epk: E },
@@ -1461,8 +1461,8 @@ ${oldalfej(L, { morzsa: ['Lakásárak'], cim, valasz: `Ma (${st.cimke}, becslés
 <h2>Budapest kerületei</h2>
 <p>Ma a legdrágább és a legolcsóbb kerület között kb. ${M.tized(kDraga.ma / kOlcso.ma, 1)}-szeres a különbség. ${ev0} óta a budapesti átlagár mára kb. ${szaz(st.bp.valt15).replace('+', '')}-kal nőtt.</p>
 ${tabla(st.kerulet, 'Kerület', nevRovid, L)}
-<h2>Vármegyék</h2>
-${tabla(st.megyek, 'Vármegye', undefined, L)}
+<h2>Megyék</h2>
+${tabla(st.megyek, 'Megye', undefined, L)}
 <h2>Megyei jogú városok</h2>
 ${tabla(st.mjv, 'Város', undefined, L)}
 <h2>A legdrágább települések Budapesten kívül</h2>

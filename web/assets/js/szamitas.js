@@ -499,12 +499,12 @@ export function hazepites(adat, b) {
   const E = adat.epk;
   if (!E) return { hiba: 'Az építési költség adata most nem érhető el.' };
   const m = E.megyek[b.megye];
-  if (!m) return { hiba: 'Válaszd ki, melyik vármegyében építkezel.' };
+  if (!m) return { hiba: 'Válaszd ki, melyik megyében építkezel.' };
   const m2 = Number(b.m2);
   if (!(m2 >= 20 && m2 <= 1000)) return { hiba: 'Add meg, hány négyzetméteres lakást vagy házat építenél (20 és 1000 m² között).' };
   const bov = b.tipus === 'bovites';
   const alapM2 = (bov ? m.bovites : m.csaladi) ?? (bov ? null : E.orszagos.csaladi);
-  if (alapM2 == null) return { hiba: 'Ebben a vármegyében a legutóbbi évben túl kevés ilyen építkezés volt, nincs róla adat.' };
+  if (alapM2 == null) return { hiba: 'Ebben a megyében a legutóbbi évben túl kevés ilyen építkezés volt, nincs róla adat.' };
   const orszagosHelyett = !bov && m.csaladi == null;
   const szorzo = E.szorzo * (!bov && m.csaladiEv < E.ev && E.elozoEvSzorzo ? E.elozoEvSzorzo : 1);
   const maM2 = alapM2 * 1000 * szorzo;
@@ -785,7 +785,7 @@ export function lakasarTrend(adat, tipus) {
   return { tipus, nev: TELEPULESTIPUS[tipus][0], hol: TELEPULESTIPUS[tipus][1], tol, ig, hosszu: atlagNo(sor[0], sor[n], ig - tol), tiz: atlagNo(sor[t10], sor[n], ig - la.evek[t10]), tizTol: la.evek[t10], arM2: sor[n] * 1000, forras: la.forras };
 }
 
-/** Vármegye → KSH-régió (a STADAT lakásár-táblájának régiói). */
+/** Megye → KSH-régió (a STADAT lakásár-táblájának régiói). */
 export const MEGYEK = [['budapest', 'Budapest', 'budapest'], ['bacs', 'Bács-Kiskun', 'del_alfold'], ['baranya', 'Baranya', 'del_dunantul'], ['bekes', 'Békés', 'del_alfold'], ['borsod', 'Borsod-Abaúj-Zemplén', 'eszak_magyarorszag'], ['csongrad', 'Csongrád-Csanád', 'del_alfold'], ['fejer', 'Fejér', 'kozep_dunantul'], ['gyor', 'Győr-Moson-Sopron', 'nyugat_dunantul'], ['hajdu', 'Hajdú-Bihar', 'eszak_alfold'], ['heves', 'Heves', 'eszak_magyarorszag'], ['jasz', 'Jász-Nagykun-Szolnok', 'eszak_alfold'], ['komarom', 'Komárom-Esztergom', 'kozep_dunantul'], ['nograd', 'Nógrád', 'eszak_magyarorszag'], ['pest', 'Pest', 'pest'], ['somogy', 'Somogy', 'del_dunantul'], ['szabolcs', 'Szabolcs-Szatmár-Bereg', 'eszak_alfold'], ['tolna', 'Tolna', 'del_dunantul'], ['vas', 'Vas', 'nyugat_dunantul'], ['veszprem', 'Veszprém', 'kozep_dunantul'], ['zala', 'Zala', 'nyugat_dunantul']];
 // A KSH „megyeszékhely” településtípusa (Budapest nélkül)
 export const MEGYESZEKHELYEK = ['Békéscsaba', 'Debrecen', 'Eger', 'Győr', 'Kaposvár', 'Kecskemét', 'Miskolc', 'Nyíregyháza', 'Pécs', 'Salgótarján', 'Szeged', 'Szekszárd', 'Székesfehérvár', 'Szolnok', 'Szombathely', 'Tatabánya', 'Veszprém', 'Zalaegerszeg'];
@@ -844,7 +844,7 @@ export function arBecsles(adat, u, tipus = 'o', { visszaEv = 0 } = {}) {
     if (u.m === '01') { sor = la.hasznalt.fovaros; hol = 'Budapesten'; }
     else if (MEGYESZEKHELYEK.includes(u.n)) { sor = la.hasznalt.megyeszekhely; hol = 'a megyeszékhelyeken'; }
     else {
-      const megyeNev = (ia.megyek[u.m]?.n || '').replace(/ vármegye$/, '');
+      const megyeNev = (ia.megyek[u.m]?.n || '').replace(/ (?:vár)?megye$/, '');
       const reg = MEGYEK.find((x) => x[1] === megyeNev)?.[2];
       const tip = u.t === 4 ? 'kozseg' : 'varos';
       sor = la.hasznaltRegio?.[reg]?.[tip] || la.hasznalt[tip];
@@ -876,7 +876,7 @@ const TIPUS_HOL = { megyeszekhely: 'a megyeszékhelyeken', varos: 'a városokban
  */
 /**
  * A települések legutóbbi valódi eladási ára (KSH Ingatlanadattár) a kalkulátoroldalba ágyazva:
- * név → [vármegyekód, év, a mai árra görgető szorzó, összes, társasház, panel, családi ház, oldal útja]
+ * név → [megyekód, év, a mai árra görgető szorzó, összes, társasház, panel, családi ház, oldal útja]
  */
 export function telepArak(adat, oldalak = new Map()) {
   const a = adat.arak, out = {};

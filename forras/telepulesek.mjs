@@ -1,6 +1,6 @@
-// Település-, kerület- és vármegyeoldalak a KSH Ingatlanadattár valódi eladási áraiból.
+// Település-, kerület- és megyeoldalak a KSH Ingatlanadattár valódi eladási áraiból.
 // Csak ott van saját oldal, ahol az utolsó három évben együtt legalább OLDAL_MIN_DB adásvétel volt (a kerületeknek mindig),
-// hogy minden oldalon legyen érdemi adat. A kisebb települések a vármegyeoldal táblázatában szerepelnek.
+// hogy minden oldalon legyen érdemi adat. A kisebb települések a megyeoldal táblázatában szerepelnek.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as M from './js/megjelenites.mjs';
@@ -13,7 +13,7 @@ export const OLDAL_MIN_DB = 90;
 const TIPUS = { o: 'Összesen', t: 'Társasházi lakás', p: 'Panellakás', h: 'Családi ház' };
 
 export const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const megyeRovid = (n) => n.replace(/ vármegye$/, '');
+const megyeRovid = (n) => n.replace(/ (?:vár)?megye$/, '');
 // „az 1.”, „az 5.”, „az 50.”, „a 6.”: a névelő a szám kiejtésétől függ (egy, öt, ezer)
 const azSzam = (n) => { const t = String(n); return `${t[0] === '5' || (t[0] === '1' && (t.length === 1 || t.length === 4)) ? 'az' : 'a'} ${t}.`; };
 const helyezes = (n) => (n === 1 ? 'a legdrágább' : `${azSzam(n)} legdrágább`);
@@ -27,7 +27,7 @@ function utcak(m) {
   return utcaCache[m];
 }
 
-/** Melyik egységnek és vármegyének van oldala: { egysegek: Map(kód → út), megyek: Map(kód → út) } */
+/** Melyik egységnek és megyének van oldala: { egysegek: Map(kód → út), megyek: Map(kód → út) } */
 export function oldalLista(adat) {
   const a = adat.arak, n = a.evek.length - 1;
   const egysegek = new Map(), megyek = new Map();
@@ -51,7 +51,7 @@ function becslesMagyarazat(be, nev) {
 }
 const valt = (s, i, j) => (s?.[i] != null && s?.[j] != null ? (s[i] / s[j] - 1) * 100 : null);
 
-/** Kis térkép: a vármegye (vagy Budapest) települései az átlagár szerint színezve, a kiemelt egységgel. */
+/** Kis térkép: a megye (vagy Budapest) települései az átlagár szerint színezve, a kiemelt egységgel. */
 function miniTerkep(adat, megyeKod, kiemelt, L, lista) {
   const a = adat.arak, n = a.evek.length - 1;
   // A minitérkép is a mai becslést mutatja, ha van; különben a legutóbbi valódi árat
@@ -71,10 +71,10 @@ function miniTerkep(adat, megyeKod, kiemelt, L, lista) {
   const xs = sz.filter((_, i) => i % 2 === 0), ys = sz.filter((_, i) => i % 2 === 1);
   const [x0, y0, x1, y1] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   const p = 3, bent = ([, , bb]) => bb[0] >= x0 - 0.5 && bb[2] <= x1 + 0.5 && bb[1] >= y0 - 0.5 && bb[3] <= y1 + 0.5;
-  // A vármegye befoglaló téglalapjába eső települések közül csak a saját vármegyéjéé színes (a szomszédos megyéké halvány)
+  // A megye befoglaló téglalapjába eső települések közül csak a saját megyéjéé színes (a szomszédos megyéké halvány)
   const sajat = (k) => a.egysegek[k]?.m === megyeKod;
   const utak = G.u.filter(bent).map(([k, d]) => (sajat(k) ? ut(k, d) : `<path d="${d}" class="mt-szomszed"/>`)).join('');
-  return `<svg class="mini-terkep" viewBox="${x0 - p} ${y0 - p} ${x1 - x0 + 2 * p} ${y1 - y0 + 2 * p}" role="img" aria-label="${esc(mNev)} vármegye települései az átlagos négyzetméterár szerint"><clipPath id="mt-vagas"><path d="${mUt}"/></clipPath><g clip-path="url(#mt-vagas)">${utak}</g><path d="${mUt}" class="mt-megye"/></svg>`;
+  return `<svg class="mini-terkep" viewBox="${x0 - p} ${y0 - p} ${x1 - x0 + 2 * p} ${y1 - y0 + 2 * p}" role="img" aria-label="${esc(mNev)} megye települései az átlagos négyzetméterár szerint"><clipPath id="mt-vagas"><path d="${mUt}"/></clipPath><g clip-path="url(#mt-vagas)">${utak}</g><path d="${mUt}" class="mt-megye"/></svg>`;
 }
 const skala = () => `<div class="mini-skala" aria-hidden="true"><span>${M.fmt(M.AR_HATAR.ar[0])} ezer Ft/m² alatt</span><i>${M.AR_SZINEK.map((c) => `<b style="background:${c}"></b>`).join('')}</i><span>${M.tized(M.AR_HATAR.ar.at(-1) / 1000, 2)} millió felett</span></div>`;
 
@@ -149,7 +149,7 @@ export function telepulesOldal(k, kod, lista) {
   const elsoEv = evek[s.o.findIndex((x) => x != null)];
   const megyeAr = (be && S.arBecsles(adat, { ...megye, m: u.m })?.ar) || megye?.s.o?.[n];
   const kozel = [...lista.egysegek.keys()].filter((x) => x !== kod && (kerulet ? a.egysegek[x].t === 5 : a.egysegek[x].m === u.m)).sort((x, y) => Math.abs(a.egysegek[x].s.o[n] - ar) - Math.abs(a.egysegek[y].s.o[n] - ar)).slice(0, 6).sort((x, y) => maAr(a.egysegek[y]) - maAr(a.egysegek[x]));
-  const csoport = kerulet ? 'Budapest' : `${megyeRovid(megye.n)} vármegye`;
+  const csoport = kerulet ? 'Budapest' : `${megyeRovid(megye.n)} megye`;
   const tipSorok = ['t', 'p', 'h'].filter((t) => s[t]?.[n] != null);
   const legdragabbUtca = lista2.length ? lista2.map(([nv, arr]) => [nv, arr[n]]).filter(([, x]) => x != null).sort((x, y) => y[1] - x[1])[0] : null;
   const cim = `${u.n}: mennyiért kelnek el a lakások?`;
@@ -161,7 +161,7 @@ export function telepulesOldal(k, kod, lista) {
     ...(legdragabbUtca ? [{ k: 'Melyik utcában a legdrágábbak a lakások?', v: [`${esc(u.n)}: ${M.evBan(ev)} ${az(esc(legdragabbUtca[0]))} volt a legdrágább, ${ft(legdragabbUtca[1])}/m². Az összes utcát lent, a táblázatban találod.`] }] : []),
   ];
   const tartalom = (L) => `
-${oldalfej(L, { morzsa: [['Lakásárak', ARAK_UT], ...(mUt && !kerulet ? [[csoport, mUt]] : kerulet ? [['Budapest', mUt]] : []), u.n], cim, valasz: `${be ? `Ma (${be.cimke}, becslés) kb. ${ft(be.ar)} egy négyzetméter. A legutóbbi valódi eladási adat szerint ${M.evBan(ev)} ${ft(ar)} volt, ${M.fmt(db)} adásvétel alapján. ${elsoEv} óta mára kb. ${szaz(vMa).replace('+', '')}-kal drágultak a lakások.` : `${M.evBan(ev)} átlagosan ${ft(ar)} volt egy négyzetméter, ${M.fmt(db)} adásvétel alapján. ${elsoEv} óta ${szaz(v15).replace('+', '')}-kal drágultak a lakások${v1 != null ? `, az utolsó évben ${szaz(v1)}` : ''}.`} ${megyeAr != null && !kerulet ? `A vármegyei átlag ${be ? 'ma kb. ' : ''}${ft(Math.round(megyeAr))}, ` : kerulet ? `A budapesti átlag ${be ? 'ma kb. ' : ''}${ft(Math.round(megyeAr))}, ` : ''}${kerulet ? `a 23 kerület közül ez ${helyezes(hely)}.` : `${csoport} ${tars.length} települése közül ez ${helyezes(hely)}.`}${mfMa ? ` Egy ${S.MEGFIZ_M2} m²-es lakás ára ma kb. ${M.tized(mfMa.evek, 1)} évnyi ${keresetHol} nettó átlagkereset.` : mf ? ` Egy ${S.MEGFIZ_M2} m²-es lakás ára ${M.tized(mf.evek, 1)} évnyi ${keresetHol} nettó átlagkereset.` : ''}`, friss: M.datumNapon(a.ellenorizve || k.ma) })}
+${oldalfej(L, { morzsa: [['Lakásárak', ARAK_UT], ...(mUt && !kerulet ? [[csoport, mUt]] : kerulet ? [['Budapest', mUt]] : []), u.n], cim, valasz: `${be ? `Ma (${be.cimke}, becslés) kb. ${ft(be.ar)} egy négyzetméter. A legutóbbi valódi eladási adat szerint ${M.evBan(ev)} ${ft(ar)} volt, ${M.fmt(db)} adásvétel alapján. ${elsoEv} óta mára kb. ${szaz(vMa).replace('+', '')}-kal drágultak a lakások.` : `${M.evBan(ev)} átlagosan ${ft(ar)} volt egy négyzetméter, ${M.fmt(db)} adásvétel alapján. ${elsoEv} óta ${szaz(v15).replace('+', '')}-kal drágultak a lakások${v1 != null ? `, az utolsó évben ${szaz(v1)}` : ''}.`} ${megyeAr != null && !kerulet ? `A megyei átlag ${be ? 'ma kb. ' : ''}${ft(Math.round(megyeAr))}, ` : kerulet ? `A budapesti átlag ${be ? 'ma kb. ' : ''}${ft(Math.round(megyeAr))}, ` : ''}${kerulet ? `a 23 kerület közül ez ${helyezes(hely)}.` : `${csoport} ${tars.length} települése közül ez ${helyezes(hely)}.`}${mfMa ? ` Egy ${S.MEGFIZ_M2} m²-es lakás ára ma kb. ${M.tized(mfMa.evek, 1)} évnyi ${keresetHol} nettó átlagkereset.` : mf ? ` Egy ${S.MEGFIZ_M2} m²-es lakás ára ${M.tized(mf.evek, 1)} évnyi ${keresetHol} nettó átlagkereset.` : ''}`, friss: M.datumNapon(a.ellenorizve || k.ma) })}
 <div class="keret"><article class="cikk telepules">
 <div class="telepules-fej">
 <figure class="tmini">${miniTerkep(adat, u.m, kod, L, lista)}${skala()}<figcaption>${esc(csoport)}, ${be ? 'ma (becslés)' : ev}. <a href="${L.l(ARAK_UT)}#${encodeURIComponent(u.n)}">Megnyitás a nagy térképen</a></figcaption></figure>
@@ -179,7 +179,7 @@ ${tipSorok.length ? `<h2>Típusonként</h2><div class="tabla-tarto"><table class
 ${grafikon(s.o, evek)}
 ${evTabla(s, evek)}
 ${lista2.length ? `<h2>Utcánként</h2>\n${utcaTabla(lista2, evek, n)}` : ''}
-${kozel.length ? `<h2>${kerulet ? 'Hasonló árú kerületek' : 'Hasonló árú települések a vármegyében'}</h2><ul class="kozeli">${kozel.map((x) => `<li><a href="${L.l(lista.egysegek.get(x))}">${esc(a.egysegek[x].n.replace(/^Budapest /, ''))}</a><span>${be ? 'kb. ' : ''}${ft(Math.round(maAr(a.egysegek[x])))}/m²</span></li>`).join('')}</ul>${mUt ? `<p><a href="${L.l(mUt)}">${kerulet ? 'Mind a 23 kerület' : `${esc(csoport)} összes települése`}</a></p>` : ''}` : ''}
+${kozel.length ? `<h2>${kerulet ? 'Hasonló árú kerületek' : 'Hasonló árú települések a megyében'}</h2><ul class="kozeli">${kozel.map((x) => `<li><a href="${L.l(lista.egysegek.get(x))}">${esc(a.egysegek[x].n.replace(/^Budapest /, ''))}</a><span>${be ? 'kb. ' : ''}${ft(Math.round(maAr(a.egysegek[x])))}/m²</span></li>`).join('')}</ul>${mUt ? `<p><a href="${L.l(mUt)}">${kerulet ? 'Mind a 23 kerület' : `${esc(csoport)} összes települése`}</a></p>` : ''}` : ''}
 <h2>Számolj tovább</h2>
 <ul>
 <li><a href="${L.l(ILLETEK_UT)}">Mennyi illetéket fizetsz</a>, és elfogadja-e a NAV a vételárat?</li>
@@ -195,7 +195,7 @@ ${tovabb(L, ARAK_UT)}
   return oldal(k, { cim: be ? `${u.n} lakásárai ${be.ev}: mai becslés és valódi eladások ${elsoEv}–${ev}${lista2.length ? ', utcánként' : ''}` : `${u.n} lakásárai ${ev}: négyzetméterár ${lista2.length ? 'utcánként' : 'típusonként'}, valódi eladásokból`, leiras, ut, tartalom, jsonld: [morzsaLd(k.cfg, [{ nev: 'Lakásárak', ut: ARAK_UT }, ...(mUt ? [{ nev: kerulet ? 'Budapest' : csoport, ut: mUt }] : []), { nev: u.n, ut }]), gyikLd(kerdesek)] });
 }
 
-/** Egy vármegye (vagy Budapest) oldala: minden település, amelyről van adat */
+/** Egy megye (vagy Budapest) oldala: minden település, amelyről van adat */
 export function megyeOldal(k, mkod, lista) {
   const { adat } = k;
   const a = adat.arak, evek = a.evek, n = evek.length - 1, ev = evek[n];
@@ -215,7 +215,7 @@ export function megyeOldal(k, mkod, lista) {
   const cim = `${nev}: mennyiért kelnek el a lakások?`;
   const leiras = be ? `${nev} lakásárai ma (${be.cimke}, becslés) ${bp ? 'kerületenként' : 'településenként'}: átlagosan kb. ${ft(Math.round(be.ar))}/m², ${sorok.length} ${bp ? 'kerület' : 'település'} valódi eladási áraiból (KSH Ingatlanadattár, ${evek[0]}–${ev}), ${evek[0]} óta mára ${szaz(vMa)}.` : `${nev} lakásárai ${M.evBan(ev)} ${bp ? 'kerületenként' : 'településenként'}: átlagosan ${ft(ar)}/m², ${sorok.length} ${bp ? 'kerület' : 'település'} valódi eladási áraival (KSH Ingatlanadattár), ${evek[0]} óta ${szaz(v15)}.`;
   const tartalom = (L) => `
-${oldalfej(L, { morzsa: [['Lakásárak', ARAK_UT], nev], cim, valasz: be ? `Ma (${be.cimke}, becslés) átlagosan kb. ${ft(Math.round(be.ar))} egy négyzetméter. A legutóbbi valódi eladási adat szerint ${M.evBan(ev)} ${ft(ar)} volt, ${M.fmt(db)} adásvétel alapján. ${bp ? '' : `A 20 vármegye közül ez ${helyezes(hely)}. `}A legdrágább ${bp ? 'kerület' : 'település'}${bp ? '' : ' (legalább 10 adásvétellel)'} ${bp ? az(rovid(d.n)) : esc(rovid(d.n))} (ma kb. ${ft(Math.round(maAr(d)))}), a legolcsóbb ${bp ? az(rovid(o.n)) : esc(rovid(o.n))} (ma kb. ${ft(Math.round(maAr(o)))}).` : `${M.evBan(ev)} átlagosan ${ft(ar)} volt egy négyzetméter, ${M.fmt(db)} adásvétel alapján, ${evek[0]} óta ${szaz(v15).replace('+', '')}-kal több. ${bp ? '' : `A 20 vármegye közül ez ${helyezes(hely)}. `}A legdrágább ${bp ? 'kerület' : 'település'}${bp ? '' : ' (legalább 10 adásvétellel)'} ${bp ? az(rovid(d.n)) : esc(rovid(d.n))} (${ft(d.s.o[n])}), a legolcsóbb ${bp ? az(rovid(o.n)) : esc(rovid(o.n))} (${ft(o.s.o[n])}).`, friss: M.datumNapon(a.ellenorizve || k.ma) })}
+${oldalfej(L, { morzsa: [['Lakásárak', ARAK_UT], nev], cim, valasz: be ? `Ma (${be.cimke}, becslés) átlagosan kb. ${ft(Math.round(be.ar))} egy négyzetméter. A legutóbbi valódi eladási adat szerint ${M.evBan(ev)} ${ft(ar)} volt, ${M.fmt(db)} adásvétel alapján. ${bp ? '' : `A 20 megye közül ez ${helyezes(hely)}. `}A legdrágább ${bp ? 'kerület' : 'település'}${bp ? '' : ' (legalább 10 adásvétellel)'} ${bp ? az(rovid(d.n)) : esc(rovid(d.n))} (ma kb. ${ft(Math.round(maAr(d)))}), a legolcsóbb ${bp ? az(rovid(o.n)) : esc(rovid(o.n))} (ma kb. ${ft(Math.round(maAr(o)))}).` : `${M.evBan(ev)} átlagosan ${ft(ar)} volt egy négyzetméter, ${M.fmt(db)} adásvétel alapján, ${evek[0]} óta ${szaz(v15).replace('+', '')}-kal több. ${bp ? '' : `A 20 megye közül ez ${helyezes(hely)}. `}A legdrágább ${bp ? 'kerület' : 'település'}${bp ? '' : ' (legalább 10 adásvétellel)'} ${bp ? az(rovid(d.n)) : esc(rovid(d.n))} (${ft(d.s.o[n])}), a legolcsóbb ${bp ? az(rovid(o.n)) : esc(rovid(o.n))} (${ft(o.s.o[n])}).`, friss: M.datumNapon(a.ellenorizve || k.ma) })}
 <div class="keret"><article class="cikk telepules">
 <figure class="tmini tmini-nagy">${miniTerkep(adat, mkod, null, L, lista)}${skala()}<figcaption>${esc(nev)}, ${be ? 'ma (becslés)' : ev}. Kattints egy ${bp ? 'kerületre' : 'településre'} az oldaláért.</figcaption></figure>
 <h2>${bp ? 'A kerületek' : 'A települések'}</h2>
@@ -331,7 +331,7 @@ export function jelentesOldal(k, lista) {
   const cim = `Éves lakásár-jelentés: a ${ev}-es év valódi eladásai`;
   const tiz = (v) => v.toFixed(1).replace('.', ',');
   const evFelirat = (s) => `${tiz(s.evek)} év${s.evekMa ? `, ma kb. ${tiz(s.evekMa)}` : ''}`;
-  // A mai szint becslése: Budapest és az ország (a vármegyék becsült árának adásvétellel súlyozott átlaga)
+  // A mai szint becslése: Budapest és az ország (a megyék becsült árának adásvétellel súlyozott átlaga)
   const megyeBecs = Object.entries(a.megyek).map(([m, mu]) => ({ m, db: mu.s.od?.[n] || 0, be: S.arBecsles(adat, { ...mu, m }) })).filter((x) => x.be);
   const maCimke = megyeBecs[0]?.be.cimke;
   const bpMa = megyeBecs.find((x) => x.m === '01')?.be.ar;
@@ -341,7 +341,7 @@ export function jelentesOldal(k, lista) {
   const leiras = `Éves jelentés a ${ev}. évi valódi lakáseladásokból (KSH Ingatlanadattár): hol drágult és hol olcsóbbodott a lakás, kvadráns a kerületekről és városokról, és hány évnyi fizetés egy ${S.MEGFIZ_M2} m²-es lakás.`;
   const csvNev = `lakasarak-${ev}.csv`;
   const allitasok = [
-    `Az országban átlagosan ${ft(Math.round(orsz.ar))} volt egy lakás négyzetmétere, ${szaz(orsz.valt).replace('+', '')}-kal ${orsz.valt >= 0 ? 'több' : 'kevesebb'}, mint egy évvel korábban (${M.fmt(orsz.db)} adásvétel, a vármegyék súlyozott átlaga).`,
+    `Az országban átlagosan ${ft(Math.round(orsz.ar))} volt egy lakás négyzetmétere, ${szaz(orsz.valt).replace('+', '')}-kal ${orsz.valt >= 0 ? 'több' : 'kevesebb'}, mint egy évvel korábban (${M.fmt(orsz.db)} adásvétel, a megyék súlyozott átlaga).`,
     `Budapesten ${ft(bp.s.o[n])} volt egy négyzetméter, ${szaz(bpValt)} egy év alatt. A legdrágább kerület ${az(ker.sort((x, y) => y.ar - x.ar)[0].n.replace(/^Budapest /, ''))} (${ft(ker[0].ar)}), a legolcsóbb ${az(ker.at(-1).n.replace(/^Budapest /, ''))} (${ft(ker.at(-1).ar)}).`,
     `Azok közül, ahol legalább ${JELENTES_MIN_DB} adásvétel volt, ${fel[0].n} drágult a legjobban (${szaz(fel[0].valt1)}), ${le[0].valt1 < 0 ? `${le[0].n} olcsóbbodott a legtöbbet (${szaz(le[0].valt1)})` : `${le[0].n} drágult a legkevésbé (${szaz(le[0].valt1)})`}.`,
     mfEleg.length ? `A legkevésbé megfizethető település ${mfEleg[0].n}: ott egy ${S.MEGFIZ_M2} m²-es lakás ára ${M.tized(mfEleg[0].evek, 1)} évnyi helyi nettó átlagkereset. Budapesten ez kerülettől függően ${M.tized(kerMf.at(-1).evek, 1)} és ${M.tized(kerMf[0].evek, 1)} év között van, a legjobban megfizethető település ${mfEleg.at(-1).n} (${M.tized(mfEleg.at(-1).evek, 1)} év).` : '',
@@ -524,12 +524,12 @@ ${tovabb(L, ut)}
 }
 
 /* ======================= LAKÁSÁR ÉS JÖVEDELEM ======================= */
-// Országosan: Eurostat tipsho60 (2000-től, évente). Helyben: hány év nettó kereset egy 50 m²-es lakás, vármegyénként.
+// Országosan: Eurostat tipsho60 (2000-től, évente). Helyben: hány év nettó kereset egy 50 m²-es lakás, megyénként.
 export const ARJOV_UT = `${ARAK_UT}ar-jovedelem/`;
 const tiz1 = (v) => (v == null ? '–' : v.toFixed(1).replace('.', ','));
 const elojel = (v) => (v == null ? '–' : `${v >= 0 ? '+' : '−'}${tiz1(Math.abs(v))}%`);
 
-/** Vármegyék és Budapest: évenként hány év nettó átlagkereset egy MEGFIZ_M2-es lakás (ár és kereset ugyanarra az évre), plusz mára. */
+/** Megyék és Budapest: évenként hány év nettó átlagkereset egy MEGFIZ_M2-es lakás (ár és kereset ugyanarra az évre), plusz mára. */
 /** Bruttóból nettó: 15% szja és 18,5% társadalombiztosítási járulék, kedvezmények nélkül. */
 export const NETTO_ARANY = 0.665;
 const ROMAI_KER = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII'];
@@ -576,7 +576,7 @@ export function megyeMegfiz(adat) {
   if (!ke) return null;
   const evek = a.evek.filter((e) => ke.evek.includes(e));
   const sorok = Object.entries(a.megyek).map(([m, mu]) => {
-    const nev = mu.n.replace(/ vármegye$/, '');
+    const nev = mu.n.replace(/ (?:vár)?megye$/, '');
     const k = ke.megye[nev];
     const ertek = evek.map((e) => { const ar = mu.s.o?.[a.evek.indexOf(e)]; const kk = k?.[ke.evek.indexOf(e)]; return ar && kk ? (ar * 1000 * S.MEGFIZ_M2) / (kk * 12) : null; });
     const be = S.arBecsles(adat, { ...mu, m });
@@ -625,20 +625,20 @@ export function arJovOldal(k) {
   const mm = megyeMegfiz(adat);
   const cim = 'Lakásár és jövedelem: mennyivel nehezebb ma lakást venni?';
   const valasz = `${M.evBan(utEv)} a lakásárak és a háztartási jövedelmek aránya ${allapot}${elo ? ' (előzetes adat)' : ''}. Tíz év alatt ${tiz1(Math.abs(tiz))}%-kal ${tiz >= 0 ? 'romlott' : 'javult'}, de ${M.evBan(ev[iMax])} még rosszabb volt a helyzet, mint ma.`;
-  const leiras = `Hogyan változott a lakásárak és a jövedelmek aránya Magyarországon ${ev[0]} óta (Eurostat), és hány év nettó keresetbe kerül egy ${S.MEGFIZ_M2} m²-es lakás vármegyénként és Budapesten (KSH).`;
+  const leiras = `Hogyan változott a lakásárak és a jövedelmek aránya Magyarországon ${ev[0]} óta (Eurostat), és hány év nettó keresetbe kerül egy ${S.MEGFIZ_M2} m²-es lakás megyénként és Budapesten (KSH).`;
   const kerdesek = [
-    { k: 'Mit mutat ez a szám?', v: [`Azt, hogy a lakásárak a háztartások egy főre jutó, rendelkezésre álló jövedelméhez képest drágábbak vagy olcsóbbak-e, mint általában. A 100 a ${ev[0]} óta mért átlag. 110 azt jelenti, hogy a lakás a jövedelemhez képest 10%-kal drágább, mint átlagosan. Nem azt mutatja, hány év fizetésébe kerül egy lakás, arra lent a vármegyei táblázat felel.`] },
+    { k: 'Mit mutat ez a szám?', v: [`Azt, hogy a lakásárak a háztartások egy főre jutó, rendelkezésre álló jövedelméhez képest drágábbak vagy olcsóbbak-e, mint általában. A 100 a ${ev[0]} óta mért átlag. 110 azt jelenti, hogy a lakás a jövedelemhez képest 10%-kal drágább, mint átlagosan. Nem azt mutatja, hány év fizetésébe kerül egy lakás, arra lent a megyei táblázat felel.`] },
     { k: 'Mennyit romlott a helyzet tíz év alatt?', v: [`A ${utEv - 10}-es évhez mérve ${elojel(tiz)} a változás. Ez igaz, de a kiinduló év erősen befolyásolja: ${ev[iMin]} körül volt a legjobb a helyzet az egész időszakban (${tiz1(v[iMin])}), így onnan nézve minden emelkedés nagynak látszik. A ${ev[0]} óta mért átlaghoz képest most ${allapot}.`] },
     { k: 'Miért javult 2023-ban?', v: ['Mert a magas infláció idején a bérek és a jövedelmek gyorsabban nőttek, mint a lakásárak. Így a lakás a jövedelemhez képest olcsóbb lett.'] },
-    { k: 'Miért nem egyezik a vármegyei táblával?', v: [`Mert mást mér. Az Eurostat a háztartások egy főre jutó jövedelmével számol, a vármegyei tábla a teljes munkaidős alkalmazottak nettó átlagkeresetével (KSH), és egy konkrét, ${S.MEGFIZ_M2} m²-es lakás árával. Az irányuk általában ugyanaz.`] },
+    { k: 'Miért nem egyezik a megyei táblával?', v: [`Mert mást mér. Az Eurostat a háztartások egy főre jutó jövedelmével számol, a megyei tábla a teljes munkaidős alkalmazottak nettó átlagkeresetével (KSH), és egy konkrét, ${S.MEGFIZ_M2} m²-es lakás árával. Az irányuk általában ugyanaz.`] },
   ];
   const tabla = `<div class="tabla-tarto"><table class="tabla kicsi-tabla"><thead><tr><th scope="col">Év</th><th scope="col">Arány (átlag = 100)</th><th scope="col">Előző évhez</th></tr></thead><tbody>${ev.map((e, i) => [e, i]).reverse().map(([e, i]) => `<tr><th scope="row">${e}${aj.becsult?.[e] === 'p' ? ' <span class="halk">(előzetes)</span>' : aj.becsult?.[e] === 'e' ? ' <span class="halk">(becsült)</span>' : ''}</th><td>${tiz1(v[i])}</td><td>${i ? szaz((v[i] / v[i - 1] - 1) * 100) : '–'}</td></tr>`).join('')}</tbody></table></div>`;
   const megyeTabla = mm ? `<div class="tabla-tarto"><table class="tabla kicsi-tabla"><thead><tr><th scope="col">Hol?</th>${mm.evek.map((e) => `<th scope="col">${e}</th>`).join('')}<th scope="col">Ma kb.</th></tr></thead><tbody>${mm.sorok.map((s) => `<tr><th scope="row">${esc(s.nev)}</th>${s.ertek.map((q) => `<td${q == null ? '' : ` data-ev="${q.toFixed(4)}"`}>${tiz1(q)}</td>`).join('')}<td><b${s.ma == null ? '' : ` data-ev="${s.ma.toFixed(4)}"`}>${tiz1(s.ma)}</b></td></tr>`).join('')}</tbody></table></div>` : '';
   const bp = mm?.sorok.find((s) => s.m === '01');
   // Járásonként, az idei KSH-monitor bérekkel
   const jm = jarasMegfiz(adat);
-  const jSor = (x, i) => `<tr><td>${i + 1}.</td><th scope="row">${esc(x.nev)}</th><td>${esc((x.varmegye || '').replace(/ vármegye$/, ''))}</td><td>${M.fmt(Math.round(x.ar))} ezer</td><td>${M.fmt(Math.round(x.netto / 1000))} ezer</td><td><b data-ev="${x.evek.toFixed(4)}">${tiz1(x.evek)}</b></td></tr>`;
-  const jFej = `<thead><tr><th scope="col">#</th><th scope="col">Járás, kerület</th><th scope="col">Vármegye</th><th scope="col">Ma kb., Ft/m²</th><th scope="col">Nettó kereset/hó</th><th scope="col">Hány év</th></tr></thead>`;
+  const jSor = (x, i) => `<tr><td>${i + 1}.</td><th scope="row">${esc(x.nev)}</th><td>${esc((x.varmegye || '').replace(/ (?:vár)?megye$/, ''))}</td><td>${M.fmt(Math.round(x.ar))} ezer</td><td>${M.fmt(Math.round(x.netto / 1000))} ezer</td><td><b data-ev="${x.evek.toFixed(4)}">${tiz1(x.evek)}</b></td></tr>`;
+  const jFej = `<thead><tr><th scope="col">#</th><th scope="col">Járás, kerület</th><th scope="col">Megye</th><th scope="col">Ma kb., Ft/m²</th><th scope="col">Nettó kereset/hó</th><th scope="col">Hány év</th></tr></thead>`;
   const jarasResz = (L) => jm?.sorok.length ? `<h2>Járásonként és kerületenként, ${esc(jm.idoszak || '')}</h2>
 <p>A KSH már az idei, ${esc(jm.idoszak || '')}i béreket is közli járásonként, a munkavállalók lakóhelye szerint. Ezekkel és a mai becsült lakásárakkal (${esc(jm.cimke || '')}) a ${jm.sorok.length} járás és budapesti kerület közül egy <span data-aj-m2>${S.MEGFIZ_M2}</span> m²-es lakás:</p>
 <ul class="allitasok">
@@ -674,7 +674,7 @@ ${tabla}
 <h2>Gyakori kérdések</h2>
 ${gyik(kerdesek)}
 <h2>Források</h2>
-${forrasLista([{ nev: esc(aj.forras.nev), url: aj.forras.url, d: `frissítve: ${datumHu(aj.frissitve || aj.forras.kelt)}` }, { nev: esc(adat.arak.forras.nev), url: adat.arak.forras.url, d: 'a vármegyei árakhoz' }, ...(adat.kereset ? [{ nev: esc(adat.kereset.forras.nev), url: adat.kereset.forras.url, d: 'a keresetekhez' }] : [])])}
+${forrasLista([{ nev: esc(aj.forras.nev), url: aj.forras.url, d: `frissítve: ${datumHu(aj.frissitve || aj.forras.kelt)}` }, { nev: esc(adat.arak.forras.nev), url: adat.arak.forras.url, d: 'a megyei árakhoz' }, ...(adat.kereset ? [{ nev: esc(adat.kereset.forras.nev), url: adat.kereset.forras.url, d: 'a keresetekhez' }] : [])])}
 ${tovabb(L, ut)}
 </article></div>`;
   return oldal(k, { cim: `Lakásár és jövedelem aránya ${ev[0]}–${utEv}: mennyivel nehezebb ma lakást venni?`, leiras, ut, tartalom, jsonld: [morzsaLd(k.cfg, [{ nev: 'Lakásárak', ut: ARAK_UT }, { nev: 'Lakásár és jövedelem', ut }]), gyikLd(kerdesek), { '@context': 'https://schema.org', '@type': 'Dataset', name: `Lakásár és jövedelem aránya Magyarországon, ${ev[0]}–${utEv}`, description: leiras, url: `${k.cfg.domain}/${ut}`, inLanguage: 'hu', isAccessibleForFree: true, temporalCoverage: `${ev[0]}/${utEv}`, isBasedOn: [aj.forras.url, adat.arak.forras.url], distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${k.cfg.domain}/${ARAK_ADAT_JEL}ar-jovedelem.csv` }] }] });

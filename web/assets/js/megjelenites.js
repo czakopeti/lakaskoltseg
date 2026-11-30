@@ -1,6 +1,6 @@
 // Az elszámolás (eredmény) HTML-je. Ugyanezt használja az építő (a HTML-ben már benne van a szám)
 // és a böngésző (élő számolás), így a kettő nem térhet el.
-import * as S from './szamitas.js?v=fe0050b6';
+import * as S from './szamitas.js?v=6b85d7f9';
 
 const nf = new Intl.NumberFormat('hu-HU', { useGrouping: 'always' });
 export const fmt = (n) => nf.format(Math.round(n));
@@ -578,10 +578,10 @@ export function berletPanel(adat, r) {
 export function hazepitesPanel(adat, r) {
   if (r.hiba) return hianyPanel(r.hiba);
   const E = adat.epk;
-  const hol = r.orszagosHelyett ? 'országosan' : r.megye === 'Budapest' ? 'Budapesten' : `${esc(r.megye)} vármegyében`;
-  let h = vegosszeg(`Kb. ennyibe kerül ma az építkezés (${r.negyedev})`, r.osszes, `${fmt(r.m2)} m², ${r.bov ? 'meglévő ház bővítése' : 'új családi ház'}, ${esc(r.megye)}${r.megye === 'Budapest' ? '' : ' vármegye'}. Telek, közművek, tervezés és engedély nélkül.`);
+  const hol = r.orszagosHelyett ? 'országosan' : r.megye === 'Budapest' ? 'Budapesten' : `${esc(r.megye)} megyében`;
+  let h = vegosszeg(`Kb. ennyibe kerül ma az építkezés (${r.negyedev})`, r.osszes, `${fmt(r.m2)} m², ${r.bov ? 'meglévő ház bővítése' : 'új családi ház'}, ${esc(r.megye)}${r.megye === 'Budapest' ? '' : ' megye'}. Telek, közművek, tervezés és engedély nélkül.`);
   h += '<ul class="tetelek">';
-  h += tetel(`${r.bov ? 'Egy négyzetméter bővítés' : 'Egy négyzetméter új családi ház'} átlagosan ennyibe került ${hol} ${evBan(r.alapEv)}`, `${fmt(r.alapM2)} Ft/m²`, { forras: 'hivatalos', forrasUrl: E.forras?.url, al: r.orszagosHelyett ? `${esc(r.megye)} vármegyében túl kevés ilyen építkezés volt, ezért az országos átlaggal számolunk` : r.elozo != null ? `${r.alapEv - 1}-hez képest ${r.elozo >= 0 ? '+' : ''}${tized(r.elozo, 1)}%` : '' });
+  h += tetel(`${r.bov ? 'Egy négyzetméter bővítés' : 'Egy négyzetméter új családi ház'} átlagosan ennyibe került ${hol} ${evBan(r.alapEv)}`, `${fmt(r.alapM2)} Ft/m²`, { forras: 'hivatalos', forrasUrl: E.forras?.url, al: r.orszagosHelyett ? `${esc(r.megye)} megyében túl kevés ilyen építkezés volt, ezért az országos átlaggal számolunk` : r.elozo != null ? `${r.alapEv - 1}-hez képest ${r.elozo >= 0 ? '+' : ''}${tized(r.elozo, 1)}%` : '' });
   h += tetel(`Ennyivel drágult azóta az építkezés (${r.negyedev})`, `${r.szorzo >= 1 ? '+' : ''}${tized((r.szorzo - 1) * 100, 1)}%`, { forras: 'hivatalos', forrasUrl: E.indexForras?.url, al: `a KSH lakásépítési költségindexe szerint: a munkadíjak ${r.munkaeroValt >= 0 ? '+' : ''}${tized(r.munkaeroValt, 1)}%, az anyagok ${r.anyagValt >= 0 ? '+' : ''}${tized(r.anyagValt, 1)}% a ${E.ev}. évi átlaghoz képest` });
   h += tetel('Ma négyzetméterenként', `${fmt(r.maM2)} Ft/m²`, {});
   h += tetel(`${fmt(r.m2)} m²`, ftx(r.osszes), { cls: 'vegso' });
@@ -593,7 +593,7 @@ export function hazepitesPanel(adat, r) {
     ['Összesen', `${fmt(r.maM2)} × ${fmt(r.m2)} m² ≈ ${fmt(r.osszes)} Ft`, ''],
   ]);
   h = jelekkel(h);
-  h += megjegyzes('A KSH az építtetők által a használatbavételkor bejelentett költségekből számol, vármegyei átlagot. A valódi ár a ház minőségétől, a technológiától és attól függ, mennyit csinálsz meg magad. Ez nem árajánlat, de jó kiindulópont, hogy reális-e egy ajánlat.', 'halk');
+  h += megjegyzes('A KSH az építtetők által a használatbavételkor bejelentett költségekből számol, megyei átlagot. A valódi ár a ház minőségétől, a technológiától és attól függ, mennyit csinálsz meg magad. Ez nem árajánlat, de jó kiindulópont, hogy reális-e egy ajánlat.', 'halk');
   return h;
 }
 
@@ -888,7 +888,7 @@ export const KALKULATOROK = {
   },
   hazepites: {
     kulcs: ['megye', 'm2'],
-    minta: () => ({ adat: { megye: 'pest', m2: '110', tipus: 'csaladi' }, leiras: 'egy 110 m²-es új családi ház Pest vármegyében' }),
+    minta: () => ({ adat: { megye: 'pest', m2: '110', tipus: 'csaladi' }, leiras: 'egy 110 m²-es új családi ház Pest megyében' }),
     panel: (adat, e) => hazepitesPanel(adat, S.hazepites(adat, { megye: e.megye, m2: sz(e.m2), tipus: e.tipus || 'csaladi' })),
   },
   lakastakarek: {

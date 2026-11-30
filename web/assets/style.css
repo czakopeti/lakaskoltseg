@@ -640,7 +640,7 @@ body.beagyazott .mini, body.beagyazott .vj, body.beagyazott .kovetkezo { display
   .tk-svg path[data-k], .tk-lap.tk-uj, .tk-uj .tk-grafikon .tk-vonal, .tk-ev.tk-villan { transition: none !important; animation: none !important; }
 }
 
-/* ---------- Település- és vármegyeoldalak ---------- */
+/* ---------- Település- és megyeoldalak ---------- */
 .telepules-fej { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; margin: 8px 0 24px; }
 .tmini { margin: 0; background: var(--felulet); border-radius: var(--r-nagy); padding: 18px; display: grid; gap: 10px; }
 .tmini-nagy { margin: 8px 0 28px; }

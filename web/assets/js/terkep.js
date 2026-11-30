@@ -1,6 +1,6 @@
 // A lakásár-térkép: valódi eladási árak (KSH Ingatlanadattár) településenként és budapesti kerületenként.
 // SVG-térkép külső könyvtár nélkül; az adat és a határok a /adatok/lakasarak/ alól jönnek.
-import { fmt, tized, evBan, AR_SZINEK as SZINEK, AR_HATAR as HATAR, arOsztaly as osztaly, meres } from './megjelenites.js?v=fe0050b6';
+import { fmt, tized, evBan, AR_SZINEK as SZINEK, AR_HATAR as HATAR, arOsztaly as osztaly, meres } from './megjelenites.js?v=6b85d7f9';
 
 const doboz = document.querySelector('[data-terkep]');
 if (doboz) indit(doboz).catch((e) => {
@@ -167,7 +167,7 @@ ${kornyekAktiv() ? '<p class="tk-skala-nincs tk-skala-csik"><i></i>Csíkozva: k�
   function kornyekLap(k, uj) {
     const [ar, nev, szomszedok] = KR[k];
     const u = A.egysegek[k];
-    const hol = u ? `${A.megyek[u.m]?.n || ''}${/vármegye$/.test(A.megyek[u.m]?.n || '') ? '' : ' vármegye'}` : '';
+    const hol = u ? `${A.megyek[u.m]?.n || ''}${/(?:vár)?megye$/.test(A.megyek[u.m]?.n || '') ? '' : ' megye'}` : '';
     const maAr = (j) => { const x = ertek(j); return x == null ? '' : `kb. ${ft(x)}/m²`; };
     adatlap.innerHTML = `<div class="tk-lap${uj && !LASSU ? ' tk-uj' : ''}">
 <button type="button" class="tk-bezar" data-bezar aria-label="Bezárás">×</button>
@@ -189,7 +189,7 @@ ${u?.s.o?.some((x) => x != null) ? `<p class="tk-valt">Régebbi valódi adat: ${
     const tip = u.s[S.tipus] ? S.tipus : 'o';
     const s = u.s[tip] || [], ar = s[S.ix], db = u.s[`${tip}d`]?.[S.ix];
     const elozo = s[S.ix - 1], kezd = s[0];
-    const hol = u.t === 5 ? 'Budapest' : u.t === 1 ? '' : `${A.megyek[u.m]?.n || ''}${/vármegye$/.test(A.megyek[u.m]?.n || '') ? '' : ' vármegye'}`;
+    const hol = u.t === 5 ? 'Budapest' : u.t === 1 ? '' : `${A.megyek[u.m]?.n || ''}${/(?:vár)?megye$/.test(A.megyek[u.m]?.n || '') ? '' : ' megye'}`;
     const sorok = ['t', 'p', 'h'].filter((t) => u.s[t]?.[S.ix] != null).map((t) => `<tr><th scope="row">${TIPUS[t]}</th><td>${ft(u.s[t][S.ix])}/m²</td><td>${S.ix === MA ? 'becslés' : `${fmt(u.s[`${t}d`]?.[S.ix] || 0)} db`}</td></tr>`).join('');
     adatlap.innerHTML = `<div class="tk-lap${uj && !LASSU ? ' tk-uj' : ''}">
 <button type="button" class="tk-bezar" data-bezar aria-label="Bezárás">×</button>

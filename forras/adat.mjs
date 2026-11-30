@@ -12,8 +12,20 @@ export function ir(rel, obj) {
   writeFileSync(join(GYOKER, rel), s + '\n');
 }
 
+/**
+ * 2026. október 1-jétől a hivatalos név ismét megye (Alaptörvény 17. módosítása, 2026. évi XLIX. törvény). A forrásadatokban
+ * (NAV, KSH, HNT) még a régi „vármegye” szerepelhet, ezért betöltéskor mindenhol átírjuk; a kulcsokban is.
+ */
+export function megyeNev(x) {
+  // A közterületnevek (Vármegye utca, Vármegyeháza utca) maradnak
+  if (typeof x === 'string') return x.replace(/vármegy(?!eház)/g, 'megy');
+  if (Array.isArray(x)) return x.map(megyeNev);
+  if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, v]) => [megyeNev(k), megyeNev(v)]));
+  return x;
+}
+
 export function betoltAdat() {
-  return {
+  return megyeNev({
     szabalyok: olvas('data/szabalyok.json'),
     inflacio: olvas('data/inflacio.json'),
     allapot: olvas('data/allapot.json'),
@@ -27,7 +39,7 @@ export function betoltAdat() {
     hnt: existsSync(join(GYOKER, 'data/hnt.json')) ? olvas('data/hnt.json').telepulesek : null,
     lakber: existsSync(join(GYOKER, 'data/lakber.json')) ? olvas('data/lakber.json') : null,
     epKoltseg: existsSync(join(GYOKER, 'data/epitesi_koltseg.json')) ? olvas('data/epitesi_koltseg.json') : null,
-  };
+  });
 }
 
 /** A mai nap Budapesten, YYYY-MM-DD; az EPIT_DATUM környezeti változóval felülírható (teszthez). */

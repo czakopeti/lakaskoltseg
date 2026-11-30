@@ -244,7 +244,7 @@ test('lakbér: csoportátlag, igazítás a lakásárhoz, névkeresés, hibák', 
   assert.match(S.berletBecsles(a, { telepules: 'Debrecen' }).hiba, /alapterület/);
 });
 
-test('házépítés: vármegyei m²-ár × költségindex, bővítés, hibák', async () => {
+test('házépítés: megyei m²-ár × költségindex, bővítés, hibák', async () => {
   const { epKoltsegAdat } = await import('../forras/berlet.mjs');
   const E = epKoltsegAdat((await import('../forras/adat.mjs')).betoltAdat()), a = { epk: E };
   const r = S.hazepites(a, { megye: 'pest', m2: 100, tipus: 'csaladi' });
@@ -252,6 +252,12 @@ test('házépítés: vármegyei m²-ár × költségindex, bővítés, hibák', 
   assert.equal(r.osszes, Math.round((E.megyek.pest.csaladi * 1000 * E.szorzo * 100) / 100000) * 100000);
   const b = S.hazepites(a, { megye: 'pest', m2: 100, tipus: 'bovites' });
   assert.ok(b.bov && b.alapM2 === E.megyek.pest.bovites * 1000);
-  assert.match(S.hazepites(a, { m2: 100 }).hiba, /vármegyében/);
+  assert.match(S.hazepites(a, { m2: 100 }).hiba, /megyében/);
   assert.match(S.hazepites(a, { megye: 'pest' }).hiba, /négyzetméteres/);
+});
+
+test('2026 októberétől megye: a betöltött adatokban nincs „vármegye”, a közterületnevek maradnak', async () => {
+  const { megyeNev, betoltAdat } = await import('../forras/adat.mjs');
+  assert.equal(megyeNev({ 'Pest vármegye': ['Hajdú-Bihar vármegyei', 'Vármegye utca', 'Vármegyeháza utca'] })['Pest megye'].join('|'), 'Hajdú-Bihar megyei|Vármegye utca|Vármegyeháza utca');
+  assert.ok(!/vármegye(?!ház)/.test(JSON.stringify(betoltAdat().arak.megyek)));
 });

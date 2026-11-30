@@ -11,7 +11,7 @@ export const BERLET_BETA = 0.6;
 const ROMAI = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII'];
 const HONAP = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
 export const honapCimke = (h) => `${h.slice(0, 4)}. ${HONAP[Number(h.slice(5, 7)) - 1]}`;
-const megyeRegio = (nev) => S.MEGYEK.find(([, n]) => n === String(nev || '').replace(/ vármegye$/, ''))?.[2] || null;
+const megyeRegio = (nev) => S.MEGYEK.find(([, n]) => n === String(nev || '').replace(/ (?:vár)?megye$/, ''))?.[2] || null;
 
 /** A félév hónapjai: '2026-I.' → ['2026-01', … '2026-06'] */
 const felevHonapok = (fe) => { const ev = fe.slice(0, 4), masodik = fe.endsWith('II.'); return Array.from({ length: 6 }, (_, i) => `${ev}-${String(i + 1 + (masodik ? 6 : 0)).padStart(2, '0')}`); };
@@ -75,7 +75,7 @@ export function berletAdat(adat) {
 }
 
 /**
- * Házépítés: vármegyénként az új családi házak fajlagos költsége a legutóbbi évben (ezer Ft/m²), és a lakásépítési
+ * Házépítés: megyénként az új családi házak fajlagos költsége a legutóbbi évben (ezer Ft/m²), és a lakásépítési
  * költségindex szorzója a legutóbbi negyedévre. { ev, negyedev, szorzo, megyek: { kód: [név, ezer Ft/m² (ev), régió?] }, orszagos, munkaero, anyag, forras, indexForras }
  */
 export function epKoltsegAdat(adat) {
@@ -89,7 +89,7 @@ export function epKoltsegAdat(adat) {
   const megyek = {};
   for (const [kod, n] of S.MEGYEK) {
     const kulcs = kod === 'budapest' ? 'Budapest' : n;
-    const sor = e.tipusok.csaladi[kulcs] || e.tipusok.csaladi[`${n} vármegye`];
+    const sor = e.tipusok.csaladi[kulcs] || e.tipusok.csaladi[`${n} megye`] || e.tipusok.csaladi[`${n} vármegye`];
     const tobb = e.tipusok.tobblakasos?.[kulcs], bov = e.tipusok.bovites?.[kulcs];
     // Ha a legutóbbi évben nincs adat (kevés építkezés), az előző év, a költségindexszel ugyanarra a negyedévre hozva
     let v = sor?.[i], evV = ev;

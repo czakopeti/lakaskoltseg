@@ -62,10 +62,10 @@ const verzio = createHash('sha1').update(css + jsOssz).digest('hex').slice(0, 8)
 const utcakOssz = Object.fromEntries(readdirSync(join(GYOKER, 'data/utcak')).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(join(GYOKER, 'data/utcak', f), 'utf8'))]));
 adat.arSzoras = S.arSzoras(adat.arak, utcakOssz);
 const kerek = (o) => JSON.parse(JSON.stringify(o, (key, v) => (typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 10000) / 10000 : v)));
-// A település- és vármegyeoldalak listája (melyiknek van saját oldala)
+// A település- és megyeoldalak listája (melyiknek van saját oldala)
 const arLista = T.oldalLista(adat);
 let adatV = '';
-// A lakásár-térkép adatai: árak, határok, utcák vármegyénként (tömör JSON, a böngésző tölti be)
+// A lakásár-térkép adatai: árak, határok, utcák megyénként (tömör JSON, a böngésző tölti be)
 {
   const ki = join(KI, O.ARAK_ADAT);
   mkdirSync(join(ki, 'utcak'), { recursive: true });
@@ -112,16 +112,16 @@ let adatV = '';
   }
   // Az éves jelentés letölthető táblázata
   const jsor = T.jelentesSorok(adat);
-  writeFileSync(join(ki, `lakasarak-${evek.at(-1)}.csv`), csv([['Település vagy kerület', 'Vármegye', 'KSH-kód', `Átlagár ${evek.at(-1)} (Ft/m²)`, `Adásvétel ${evek.at(-1)}`, 'Változás egy év alatt (%)', 'Évi átlagos változás 3 év alatt (%)', 'Változás az első év óta (%)', 'Első év', `Nettó átlagkereset ${evek.at(-1)} (Ft/hó)`, `${S.MEGFIZ_M2} m² ára évnyi nettó keresetben`, 'Becsült mai ár (Ft/m²)', 'Becslés időpontja'],
+  writeFileSync(join(ki, `lakasarak-${evek.at(-1)}.csv`), csv([['Település vagy kerület', 'Megye', 'KSH-kód', `Átlagár ${evek.at(-1)} (Ft/m²)`, `Adásvétel ${evek.at(-1)}`, 'Változás egy év alatt (%)', 'Évi átlagos változás 3 év alatt (%)', 'Változás az első év óta (%)', 'Első év', `Nettó átlagkereset ${evek.at(-1)} (Ft/hó)`, `${S.MEGFIZ_M2} m² ára évnyi nettó keresetben`, 'Becsült mai ár (Ft/m²)', 'Becslés időpontja'],
     ...jsor.map((x) => [x.n, x.megye, x.kod, x.ar * 1000, x.db, x.valt1 == null ? null : Math.round(x.valt1 * 10) / 10, x.valt3 == null ? null : Math.round(x.valt3 * 10) / 10, x.valtKezd == null ? null : Math.round(x.valtKezd), x.kezdEv, x.kereset, x.evek == null ? null : Math.round(x.evek * 10) / 10, x.becsles == null ? null : x.becsles * 1000, x.becslesCimke])]));
   const arakSzoveg = JSON.stringify({ forras, ellenorizve, evek, megyek, egysegek, oldalak: Object.fromEntries(arLista.egysegek), becsles, megfiz, szoras: kerek(adat.arSzoras) });
   writeFileSync(join(ki, 'arak.json'), arakSzoveg);
-  // Lakásár és jövedelem: az országos sor és a vármegyei megfizethetőség egy fájlban
+  // Lakásár és jövedelem: az országos sor és a megyei megfizethetőség egy fájlban
   if (adat.arjov) {
     const aj = adat.arjov, mm = T.megyeMegfiz(adat);
     const jm = T.jarasMegfiz(adat);
-    if (jm) writeFileSync(join(ki, 'jarasok-ar-jovedelem.csv'), csv([['Járás, kerület', 'Vármegye', `Becsült mai ár, ezer Ft/m² (${jm.cimke})`, `Bruttó átlagkereset, ezer Ft/hó (KSH-monitor, ${jm.idoszak}, lakóhely szerint)`, 'Nettó, Ft/hó (15% szja és 18,5% járulék levonása után, kedvezmények nélkül)', `Hány év nettó kereset egy ${S.MEGFIZ_M2} m²-es lakás`],
-      ...jm.sorok.map((x) => [x.nev, (x.varmegye || '').replace(/ vármegye$/, ''), x.ar, x.brutto, x.netto, Math.round(x.evek * 10) / 10])]));
+    if (jm) writeFileSync(join(ki, 'jarasok-ar-jovedelem.csv'), csv([['Járás, kerület', 'Megye', `Becsült mai ár, ezer Ft/m² (${jm.cimke})`, `Bruttó átlagkereset, ezer Ft/hó (KSH-monitor, ${jm.idoszak}, lakóhely szerint)`, 'Nettó, Ft/hó (15% szja és 18,5% járulék levonása után, kedvezmények nélkül)', `Hány év nettó kereset egy ${S.MEGFIZ_M2} m²-es lakás`],
+      ...jm.sorok.map((x) => [x.nev, (x.varmegye || '').replace(/ (?:vár)?megye$/, ''), x.ar, x.brutto, x.netto, Math.round(x.evek * 10) / 10])]));
     writeFileSync(join(ki, 'ar-jovedelem.csv'), csv([['Terület', 'Mutató', ...aj.evek.map(String)],
       ['Magyarország', 'Lakásár és háztartási jövedelem aránya (Eurostat tipsho60, hosszú távú átlag = 100)', ...aj.lt],
       ...(mm ? mm.sorok.map((s) => [s.nev, `Hány év nettó átlagkereset egy ${S.MEGFIZ_M2} m²-es lakás (KSH)`, ...aj.evek.map((e) => { const i = mm.evek.indexOf(e); return i < 0 || s.ertek[i] == null ? null : Math.round(s.ertek[i] * 10) / 10; })]) : [])]));
@@ -238,6 +238,9 @@ if (!elonezet) {
   mkdirSync(join(KI, O.JSON_UT), { recursive: true });
   for (const [f, o] of Object.entries(O.adatJsonok(adat, cfg))) writeFileSync(join(KI, O.JSON_UT, f), `${JSON.stringify(o, null, 2)}\n`);
   if (cfg.eles) writeFileSync(join(KI, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlek}\n</urlset>\n`);
+  // 2026 októberétől a vármegyék neve ismét megye: a régi megyeoldal-címek végleges átirányítással az újakra mutatnak
+  writeFileSync(join(KI, '_redirects'), oldalak.map(([ut]) => ut).filter((ut) => /^lakasarak\/[a-z-]+-megye\/$/.test(ut))
+    .map((ut) => `/${ut.replace(/-megye\/$/, '-varmegye/')} /${ut} 301\n/${ut.replace(/-megye\/$/, '-varmegye')} /${ut} 301`).join('\n') + '\n');
   writeFileSync(join(KI, '_headers'), `# Biztonsági fejlécek minden oldalra
 /*
   X-Content-Type-Options: nosniff
@@ -302,7 +305,7 @@ https://:version.:project.pages.dev/*
     'lakasvasarlas-koltsegei-kalkulator/': `mennyi saját pénz kell egy lakás megvételéhez: önerő (HFM 80%, első lakásnál 90%), illeték a kedvezményekkel, ügyvédi díj, földhivatal (10 600 Ft, jelzálog 20 000 Ft), értékbecslés, közjegyzői díj a díjszabás sávjai szerint, folyósítási díj; időrendben, a megtakarításból hiányzó összeggel`,
     'alberlet-vagy-lakasvasarlas-kalkulator/': `albérlet vagy hitelből vétel: a vagyon N év múlva havi modellel, illetékkel és mellékköltségekkel, karbantartással, a bérlő pénze Prémium Magyar Állampapírban; három forgatókönyv a lakásárakra (infláció ±3 százalékpont), és melyik évben kerül előre a vétel`,
     'mennyiert-adhatom-ki-a-lakasom/': `átlagos kínálati lakbér településenként és budapesti kerületenként, havonta frissül: a KSH–ingatlan.com lakbérindex régiós és megyei jogú városi átlaga (Ft/m²), a település mai becsült lakásárához igazítva (rugalmasság 0,6), bruttó hozam`,
-    'mennyibe-kerul-hazat-epiteni/': `új családi ház és bővítés építési költsége négyzetméterenként vármegyénként (KSH STADAT 18.1.2.7., évente), a negyedéves lakásépítési költségindexszel (18.2.1.7.) mára hozva; telek, közmű, tervezés nélkül`,
+    'mennyibe-kerul-hazat-epiteni/': `új családi ház és bővítés építési költsége négyzetméterenként megyénként (KSH STADAT 18.1.2.7., évente), a negyedéves lakásépítési költségindexszel (18.2.1.7.) mára hozva; telek, közmű, tervezés nélkül`,
     'wekerle-plusz-lakastakarek-kalkulator/': `Wekerle Plusz lakástakarék a T/1114. törvényjavaslat szerint (2027. január 1-jétől, még nincs elfogadva): állami támogatás az első 5 évben a befizetés 10%-a, legfeljebb 120 000 Ft/év, a 6. évtől 20%, legfeljebb 240 000 Ft/év, legalább 3% kamat az első 10 évben évi 1,2 millió Ft befizetésig, legalább 5 év, csak lakáscélra (vásárlás, építés, energetikai korszerűsítés, akadálymentesítés); összevetés Prémium Magyar Állampapírral`,
     'elotorlesztes-kalkulator/': `lakáshitel előtörlesztése: kamatmegtakarítás rövidebb futamidővel vagy kisebb törlesztővel, az előtörlesztési díj után`,
     'lakas-befektetes-hozam-kalkulator/': `kiadásra vett lakás bruttó és nettó hozama illetékkel, felújítással, üres hónapokkal, költségekkel és szja-val`,
@@ -318,7 +321,7 @@ https://:version.:project.pages.dev/*
     'lakasvasarlas-menete/': `a lakásvásárlás lépései sorrendben (foglaló és adásvételi szerződés, hitelkérelem, értékbecslés, közjegyző, földhivatal, birtokba adás, illeték), minden lépésnél a díjjal és a határidővel, egy 50 millió forintos minta számaival`,
     'flipping-kalkulator/': `lakás vétele, felújítása és eladása: illeték, ügyvéd, hitel díjai és kamata, rezsi, közvetítő és az ingatlaneladás szja-ja (Szja tv. 62. §, a nyereség adóköteles része évenként), a nullszaldós eladási ár, és mennyi lenne az adó, ha később adnád el`,
     'mennyit-er-a-lakasom/': `becsült mai érték egy lakásra vagy házra sávval (a hasonló lakások fele és tízből nyolc milyen áron kel el), az utca vagy a település valódi eladási áraiból (KSH Ingatlanadattár), a KSH negyedéves árindexével a legfrissebb negyedévre hozva`,
-    'lakasarak/ar-jovedelem/': `a lakásárak és a háztartási jövedelmek aránya Magyarországon 2000-től (Eurostat, hosszú távú átlag = 100), magyarázattal, és hány év nettó átlagkereset egy 50 m²-es lakás vármegyénként és Budapesten évenként és ma (KSH)`,
+    'lakasarak/ar-jovedelem/': `a lakásárak és a háztartási jövedelmek aránya Magyarországon 2000-től (Eurostat, hosszú távú átlag = 100), magyarázattal, és hány év nettó átlagkereset egy 50 m²-es lakás megyénként és Budapesten évenként és ma (KSH)`,
     'lakasarak/metro/': `a budapesti metró- és HÉV-megállók 500 méteres körzetének átlagos négyzetméterára megállónként, vonalanként ábrán, a kerületi átlaghoz mért különbséggel (KSH utcai eladási árak, OpenStreetMap megállók)`,
     'lakasarak/jelentes/': `éves jelentés a legutóbbi év valódi lakáseladásaiból: fő megállapítások, kvadráns (árszint és egyéves drágulás) Budapest kerületeiről és a városokról, megfizethetőség (hány évnyi nettó átlagkereset egy 50 m²-es lakás), legnagyobb drágulások és csökkenések, letölthető CSV`,
     'lakasarak/': `mai lakásárak becsléssel (a legutóbbi valódi eladási árak a KSH lakásárindexeivel a legfrissebb negyedévre hozva) és valódi lakáseladási árak (KSH Ingatlanadattár, NAV-illetékadatok) településenként, budapesti kerületenként és utcánként, ${adat.arak.evek[0]}–${adat.arak.evek.at(-1)}: átlagos négyzetméterár típusonként (társasház, panel, családi ház), adásvételek száma, drágulás, térképen évenkénti animációval; letölthető JSON`,
