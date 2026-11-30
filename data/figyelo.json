@@ -83,13 +83,13 @@
         "28caa01fda"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-24"
     },
     "https://biztosdontes.hu/cikkek/illetekmentesseg": {
       "v": 6,
-      "hossz": 12187,
+      "hossz": 12202,
       "tenyek": [
         "90f5292209",
         "f3c1011aec",
@@ -112,7 +112,7 @@
         "80cb6b0121"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://tudastar.ingatlan.com/hirek/valtozott-2026-ban-a-lakasvasarlas-illeteke-trukkos-hataridok-a-cseret-potlo-vetelnel/": {
       "v": 6,
@@ -126,7 +126,7 @@
         "b972654ba9"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "az oldal szövege túl rövid",
       "utolsoGondNap": "2026-11-29"
     },
@@ -167,7 +167,7 @@
         "0545046710"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://bank360.hu/ingatlan-eladas-adozas": {
       "v": 6,
@@ -188,7 +188,7 @@
         "f6b86c677a"
       ],
       "latva": "2026-11-28",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://mkogy.jogtar.hu/jogszabaly?docid=99500117.TV": {
       "v": 6,
@@ -295,7 +295,7 @@
         "cc50fe1993"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://nav.gov.hu/Elethelyzetek-adozasa/vagyonugyek/Lakaskiadas": {
       "v": 6,
@@ -309,7 +309,7 @@
         "adcb1b3a3c"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-24"
     },
@@ -325,11 +325,11 @@
         "5326b79513"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "gond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
       "gondOta": "2026-11-20",
       "utolsoGond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/2026-298-20-22": {
       "v": 6,
@@ -472,7 +472,7 @@
         "e6b20de313"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://www.kh.hu/hitel/lakashitel/wekerle-plusz": {
       "v": 6,
@@ -495,7 +495,7 @@
         "b27dc3adf4"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://bankmonitor.hu/wekerle-plusz-hitel/": {
       "v": 6,
@@ -543,14 +543,14 @@
         "75887e6296"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://fundamenta.hu/documents/tajekoztato-a-tulzott-eladosodottsag-kockazatairol/": {
       "v": 6,
       "hossz": 28829,
       "tenyek": [],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://www.bdo.hu/hu-hu/aktualitasok-blog/blog/ingatlan-es-vagyonszerzes-adozasa-2026-illetekmentesseg-es-az-ingatlaneladas-szja-ja": {
       "v": 6,
@@ -582,25 +582,26 @@
         "5f1dac6b16"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7355,
+      "hossz": 7275,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
         "f5983ec751",
         "728257c08a",
-        "f4c6653207",
         "605451f42d",
         "741a544a37",
         "52284d8fb8",
         "702783bbc7",
+        "e9b054b0f5",
+        "44ea595377",
         "61fa50719f"
       ],
-      "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29"
+      "latva": "2026-11-30",
+      "ellenorizve": "2026-11-30"
     },
     "https://berkalkulator.com/blog/2026/orokosodesi-illetek-2026-teljes-utmutato": {
       "v": 6,
@@ -636,11 +637,11 @@
         "974a10c799"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://jogaszvilag.hu/szakma/vagyoni-erteku-jogok-haszonelvezeti-jog-es-illetek/": {
       "v": 6,
-      "hossz": 22226,
+      "hossz": 21937,
       "tenyek": [
         "eaa2afb7b6",
         "a1355780c3",
@@ -686,7 +687,7 @@
         "09f20e4dec"
       ],
       "latva": "2026-11-28",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://ugyved.ingatlan.hu/2025/10/17/haszonelvezeti-jog-alapitasanak-illetekvonzata/": {
       "v": 6,
@@ -698,7 +699,7 @@
         "2aad8e95b1"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-28"
     },
@@ -716,7 +717,7 @@
         "b071304449"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://e-ingatlanugyvedek.hu/blog/haszonelvezeti-jog-torlese-illetek-ado": {
       "v": 6,
@@ -734,7 +735,7 @@
         "09062a4269"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
@@ -769,7 +770,7 @@
         "03b041b248"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://tudastar.ingatlan.com/tippek/foldhivatali-dijak-valtozasa-2024/": {
       "v": 6,
@@ -794,7 +795,7 @@
         "47ca9cd467"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "az oldal szövege túl rövid",
       "utolsoGondNap": "2026-11-29"
     },
@@ -814,7 +815,7 @@
         "490abaa447"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://www.economx.hu/gazdasag/lakashitel-kamatok-jelzalog-bankok.810266.html": {
       "v": 6,
@@ -831,7 +832,7 @@
         "d01175fa5b"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://e-ingatlanugyvedek.hu/az-adasveteli-szerzodeshez-kapcsolodo-koltsegek": {
       "v": 6,
@@ -857,7 +858,7 @@
         "c496d820e4"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://tudastar.money.hu/ismerteto/mennyi-ido-alatt-kuldi-a-nav-a-vagyonszerzesi-illeteket-es-hogyan-kell-megfizetni/": {
       "v": 6,
@@ -883,7 +884,7 @@
         "a563302fa6"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
@@ -900,7 +901,7 @@
         "67d05b97d3"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://bankmonitor.hu/cikk/az-orszag-fele-osregi-lakasokban-el-hogyan-ujitsd-fel-a-lakasod": {
       "v": 6,
@@ -918,11 +919,11 @@
         "998ce59f4c"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 10892,
+      "hossz": 10345,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
@@ -942,8 +943,9 @@
         "e8be5a080f",
         "cdbe8b8b06"
       ],
+      "hiany": "cdbe8b8b06,e8be5a080f",
       "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://www.economx.hu/ingatlan/2026/07/20/ingatlankozvetites-jutalekok-korkep/": {
       "v": 6,
@@ -969,7 +971,7 @@
         "a8ee4c18f8"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://nav.gov.hu/ado/vendegejszakak-szama": {
       "v": 6,
@@ -981,7 +983,7 @@
         "5ed8fecaa6"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://nav.gov.hu/print/ado/afa/Emelkedik_az_alanyi_adomentesseg_ertekhatara": {
       "v": 6,
@@ -995,7 +997,7 @@
         "b34c1d25bc"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://nav.gov.hu/sajtoszoba/hirek/kozeleg-a-hatarido-de-segit-a-nav": {
       "v": 6,
@@ -1007,11 +1009,11 @@
         "6d4e893bde"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://www.penzcentrum.hu/otthon/20260519/vegleges-tiltas-lep-eletbe-a-fovaros-sziveben-rengeteg-ingatlantulajdonos-bukja-el-emiatt-a-biztos-bevetelt-1198922/amp": {
       "v": 6,
-      "hossz": 3806,
+      "hossz": 3722,
       "tenyek": [
         "2d9ffbf48e",
         "603b0bfc49",
@@ -1021,7 +1023,7 @@
         "abf1f60388"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://adozona.hu/illetek/Otthon_Start_ingatlan_illetek_kedvezmeny_WU0M65": {
       "v": 6,
@@ -1032,7 +1034,7 @@
         "1b128042bc"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
@@ -1046,7 +1048,7 @@
         "640fc9a0fe"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
@@ -1075,16 +1077,16 @@
         "5c00a46f50"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
     "https://tudastar.money.hu/fogalom/hitelezhetosegi-limit/": {
       "gond": "letoltes",
       "gondOta": "2026-11-18",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30"
     },
     "https://tudastar.money.hu/hir/20260522/mit-hozhat-a-kozjegyzoi-rendszer-atalakitasa-a-hitelfelvevoknek/": {
       "v": 6,
@@ -1096,9 +1098,9 @@
         "d8eb4fe7ed"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29",
+      "utolsoGondNap": "2026-11-30",
       "gond": "letoltes",
       "gondOta": "2026-11-29"
     },
@@ -1111,7 +1113,7 @@
         "3d81a4ece5"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
@@ -1127,23 +1129,23 @@
         "de8007079f"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-29"
     },
     "https://tudatosadozo.hu/airbnb-adozas-2026-igy-adozz-maganszemelykent-okosan/": {
       "gond": "letoltes",
       "gondOta": "2026-11-18",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30"
     },
     "https://www.airbnb.com/help/article/1857": {
       "gond": "az oldal szövege túl rövid",
       "gondOta": "2026-11-18",
-      "ellenorizve": "2026-11-29",
+      "ellenorizve": "2026-11-30",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-11-29"
+      "utolsoGondNap": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/1990-93-00-00": {
       "v": 6,
@@ -2197,7 +2199,7 @@
         "5460014dae"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/2014-32-20-2C": {
       "v": 6,
@@ -2336,7 +2338,7 @@
         "63a31892c2"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/2007-127-00-00": {
       "v": 6,
@@ -3594,7 +3596,7 @@
         "8251145992"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/1990-100-00-00": {
       "v": 6,
@@ -4183,7 +4185,7 @@
         "b7c944d76a"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/2018-52-00-00": {
       "v": 6,
@@ -4450,7 +4452,7 @@
         "3703be5bef"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/2007-33-20-53": {
       "v": 6,
@@ -4531,11 +4533,11 @@
         "2e29c80473"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/2023-518-20-22": {
       "v": 6,
-      "hossz": 189108,
+      "hossz": 189486,
       "tenyek": [
         "f52b7165b9",
         "7467f140fb",
@@ -4544,12 +4546,12 @@
         "07dc406c28",
         "554a05d2e2",
         "11f5e2050c",
-        "508b8923c8",
-        "e39b85a2b5",
-        "5fe1f67fe2",
-        "b76eacebb1",
-        "6e0741a150",
-        "0d49b278c4",
+        "ddecb99b99",
+        "eb2d20563b",
+        "d27b92e85d",
+        "6ff32a689d",
+        "0dc5fbc132",
+        "d0e7d744e7",
         "03d4bf0145",
         "13112429fb",
         "860ec60c63",
@@ -4565,12 +4567,12 @@
         "6dd8d716a5",
         "3e64c1b78a",
         "d3019bf13b",
-        "94a8b207a5",
-        "b305cace69",
-        "421e3b0277",
-        "f172cadcac",
-        "6906075ce8",
-        "fbf330c354",
+        "fe73863b0a",
+        "152f5315f4",
+        "9eef6b37de",
+        "adc8265535",
+        "699062148d",
+        "c0ffdebf29",
         "620986e2bb",
         "fc560b37d8",
         "c6a32b15ee",
@@ -4584,12 +4586,12 @@
         "001d0f8e78",
         "0709c2541d",
         "e927213aee",
-        "327383e791",
-        "1a50bbaf3a",
-        "0adc6199dd",
-        "c8840b49a9",
-        "7777d988e7",
-        "b2f84ec214",
+        "95b27a59d9",
+        "ab2a4a43fa",
+        "4cbbbc475c",
+        "ef0933a23d",
+        "920a8fd621",
+        "2f97295106",
         "c3328fc778",
         "73a5c42496",
         "901d320d97",
@@ -4598,49 +4600,49 @@
         "2fa0e5f28e",
         "a825b2db15",
         "e2b37db8cb",
-        "40191eaaeb",
-        "11980cf993",
-        "6341da5c4a",
-        "f93701b962",
+        "a7e02e689a",
+        "088dbab0e3",
+        "aa0698c869",
+        "6b4096fe99",
         "398f49025d",
         "bb456d5b79",
         "bbc50cea38",
         "cac73cecb1",
         "cf8de800bb",
-        "e04afd47dc",
-        "3e28ee1cc6",
+        "804cb7a1c1",
+        "f7a804be19",
         "e9eb206388",
         "fde51a548f",
         "37acfa3d70",
         "3d3204b128",
         "efada0f5b3",
         "40d9789794",
-        "f2cf26646b",
+        "4b7e403b09",
         "0f09ebccda",
         "cbe67d9864",
         "917656f343",
-        "e0f43df740",
-        "51cfad5b31",
+        "8a4ad8dba7",
+        "8ed5ddf04f",
         "fff2f55f53",
         "540492a197",
         "b526546db9",
         "14a7e889cb",
         "d4b9be223d",
         "5581f0dd2b",
-        "b4fcee6331",
+        "c5984f5852",
         "431a34a1d5",
         "29cd150055",
-        "8dadaf20c9",
-        "482173a04a",
-        "5785d1cc8d",
-        "bd80091f2b",
-        "38d7c8d0e4",
-        "66b1809084",
-        "e8e25f1f5c",
-        "a7f52992e3",
-        "158b6a403b",
-        "cce833a3c6",
-        "4bed55d176",
+        "9e8d7594b0",
+        "bbc818157d",
+        "d556fa7249",
+        "e44763ca16",
+        "51221a2267",
+        "953a0b921c",
+        "ba854ca18f",
+        "722e8a063f",
+        "bcd15f2be8",
+        "4fed4731ab",
+        "101f44865a",
         "9e7d137857",
         "1e0dbdce1d",
         "faac0caf5a",
@@ -4670,11 +4672,11 @@
         "38ea379b86",
         "dcb753cf61",
         "1c5f87ff80",
-        "0de38fad4a",
+        "b3a14bd644",
         "57641f63d1",
         "3e26f888f6",
         "697a33695b",
-        "48303f8568",
+        "52180b55b3",
         "813363ae74",
         "51a834852a",
         "5d06c60361",
@@ -4714,87 +4716,90 @@
         "72bb657812",
         "16d2351ab8",
         "38389e1787",
-        "e1f4b695ce",
-        "f4a38bd91c",
-        "c00d7e2216",
-        "1ea57e0996",
-        "88c801f26e",
-        "3cd8d32319",
-        "2bcea57bd3",
-        "29d5017c84",
-        "986595f5f1",
-        "7c3c7b5621",
-        "e31a71ff7b",
+        "584f805f6b",
+        "de84988a01",
+        "a024a861dc",
+        "b06ec44a37",
+        "4ef7158d81",
+        "e32f91113d",
+        "07cecaabc1",
+        "0925b89fc5",
+        "8b1ecd2133",
+        "ca8319c59e",
+        "c491090bb8",
         "f5161bb5e9",
         "bbc697eeeb",
         "0cb3e6ca15",
-        "710103fd7b",
-        "ec56544e10",
-        "0b9012a24a",
-        "572e8e2420",
-        "a8a9c2c112",
-        "37f7b84fac",
-        "cf0e30f8f7",
-        "94addde949",
-        "c2f2082bf4",
-        "674f7772f1",
-        "e127b2c7c1",
-        "cce95c2b2e",
-        "ccf57b070f",
-        "ee7ea3f139",
-        "b14fe19bc4",
-        "34c526a9bc",
-        "5b1d0aebf7",
-        "bf00f04344",
-        "794894e1d4",
-        "bd4b57784c",
-        "a90accd936",
-        "661dcad116",
+        "b03cae2c3b",
+        "5505be7838",
+        "ed525d0ba4",
+        "7e5d4aaf47",
+        "3ef50f5dfa",
+        "bb5719fa2b",
+        "eb0dcf0272",
+        "9631195279",
+        "9b0bf666d9",
+        "c302e08046",
+        "7db4cf5e67",
+        "ca360385f3",
+        "b11412aa4f",
+        "1b34bb9dda",
+        "166142da94",
+        "ec96705771",
+        "be11e72652",
+        "e4a192c665",
+        "c0fa4a5ce2",
+        "0d615ea004",
+        "2f400492ce",
+        "5c37845548",
         "0bf30cb840",
         "d68c1424c1",
-        "7c971f7abf",
-        "7f5d34b291",
-        "b6e59da401",
-        "a518d0ea8b",
-        "b768a9e8f7",
-        "43a783385e",
-        "7ccd3a4db1",
-        "f2f482ae0f",
-        "a19d997899",
-        "700ed3b2ab",
-        "10418c8705",
-        "16caf81891",
-        "c01b414587",
-        "543211dc94",
-        "eadb1f95f4",
-        "07faafe862",
-        "669676858d",
-        "e875d6ac53",
-        "969e0d061d",
+        "576f2c963c",
+        "0d84d19d61",
+        "2a5fb02335",
+        "1b2cc0df82",
+        "1b906598e7",
+        "8755e4ca55",
+        "c5151ba3dd",
+        "a6517bebcb",
+        "86f80a73aa",
+        "9ef2688322",
+        "155cdf4cb3",
+        "d5bd5646be",
+        "fea87500d4",
+        "0a9815ae14",
+        "4f30398046",
+        "0d8896c4cd",
+        "86a54d870c",
+        "92e98e9ddb",
+        "6c730a9b6c",
+        "8e03758239",
+        "134b946356",
+        "51894dde42",
         "2d6abf6cea",
         "0e3f8214d9",
         "523d165458",
         "36e6a58487",
         "a488c13a5c",
-        "ca51257e66",
-        "b4075d2515",
+        "1e1bd64ce5",
+        "66ed5e54df",
         "7bc181434d",
-        "a1e6c2e876",
+        "9e40d34d48",
         "602bf98ae1",
-        "7000a0408e",
+        "0124ab4217",
         "61a987e941",
         "9dc1246b3b",
         "b8fcdcd772",
         "8c37ac7daa",
         "3e10f1aefa",
         "047a11a6b5",
-        "6611a49173",
-        "8e099c84fb",
+        "62444fe3ff",
+        "59387db137",
         "ccc680a665",
-        "1d9bf35c8f",
+        "77d498b85b",
         "c287dd3898",
         "ac48bf796f",
-        "462779c706",
+        "2504b68b66",
         "aa90c05db9",
         "08dd907245",
         "c40575d296",
@@ -4810,19 +4815,21 @@
         "6f4a04f1fa",
         "68d091f1b1",
         "58fea4e1e0",
-        "2a75b2170d",
-        "cbfec70555",
-        "90d31d18ec",
+        "622bbc2861",
+        "bbbdd36351",
+        "2d65a35c38",
+        "e921e674bc",
+        "1895920359",
         "e82642a8a2",
-        "b8b6dfbe50",
-        "6aeda2f4e0",
+        "d727e8f71a",
+        "019bc471d9",
         "f6f6885232",
         "cebf6c60dc",
         "2d1d3b94f4",
         "1ab210a550",
         "a07f267492",
         "1f8ead8b41",
-        "dd3a39fe6a",
+        "642ebe96f0",
         "f9e42b4df2",
         "95d7c13334",
         "6935f2485e",
@@ -4850,14 +4857,14 @@
         "9bd4e3bedb",
         "c653fd59a6",
         "c24016ece6",
-        "98295e1f49",
-        "d818d6bffc",
-        "f2a72cdfa5",
-        "4267092391",
-        "3b72504bd9",
-        "a16e13c469",
+        "c391989476",
+        "d8d85f7dcc",
+        "9e932f36e6",
+        "b15ede7395",
+        "3a2797a675",
+        "c8aac3f56e",
         "c2939883b3",
-        "fa7375b23f",
+        "f91b4b3895",
         "25676b607e",
         "31a0fb9e49",
         "00c7f9fb3d",
@@ -4867,39 +4874,39 @@
         "f28114aebe",
         "139698c99f",
         "83513c4062",
-        "c03d2fc4b4",
+        "e180bddcfe",
         "74e64a372a",
-        "8fc92b24f0",
+        "1191308f57",
         "2ae1d28647",
         "aebd9e93fa",
         "63b20dac58",
         "82afb8865a",
-        "63a261d798",
+        "d008954fee",
         "81926b657f",
         "64af334582",
         "e3a6a05ccc",
-        "4876b72c47",
+        "670fd120c5",
         "ef2dca875a",
         "fe77532789",
         "44b716d2d9",
         "cb2418d307",
         "1e0c39e5b3",
-        "0bcab28aa5",
+        "704c8217e7",
         "63b3eb1b39",
-        "2cc0e6a173",
+        "4523a43acc",
         "49fee3ace9",
-        "909031a6f6",
-        "4b81361336",
+        "a0c093c1f3",
+        "76ef25eb28",
         "dd566f752c",
-        "d1362c8001",
+        "ca01891270",
         "d91152cbbb",
-        "0417014995",
-        "681562f505",
+        "df094bda45",
+        "1b47dc62bc",
         "1a7f0e90ae",
-        "a62c9cc481",
+        "99defd8cd1",
         "93194662c9",
-        "2f20bc873a",
-        "340ab462b9",
+        "05633c94a3",
+        "8606b11da0",
         "a97119d856",
         "e9feb856ed",
         "0ae7c4898a",
@@ -4925,72 +4932,72 @@
         "c23e2eb2dd",
         "8f5fe6a968",
         "048b5f7937",
-        "1176ac859a",
+        "df183f720c",
         "f4deb762a0",
-        "8279529c2a",
-        "454e4550b7",
-        "02a25478a2",
-        "4afdd4ffe4",
+        "5f30bdac05",
+        "87b6ed6e98",
+        "4cb3dbd1bc",
+        "aaed944bb4",
         "25d68cf32d",
-        "2d4fcf7417",
-        "cc112ab1da",
-        "99919f15a9",
-        "f47110df54",
-        "98e05cb741",
-        "0fce4c32af",
-        "badd88d3db",
+        "310e81c8d7",
+        "0663a83e89",
+        "dc47ef703d",
+        "c82fef05c6",
+        "376c26e84a",
+        "d52010e402",
+        "28c9b6beaf",
         "e0b0a4bdc7",
-        "77ffc69fe6",
+        "fe6c8f902b",
         "31d18a19fb",
         "6d07fa211d",
         "781ef5bb99",
         "ce7721a3ff",
-        "8c405fbd91",
-        "77503cee7b",
-        "d291647146",
-        "de29638fe3",
-        "3a113b8ffc",
-        "301c65cf89",
-        "84d18eb5da",
-        "ab0f3a4a92",
-        "99132c3692",
-        "607e8a9730",
-        "daa0461c80",
+        "d7cc4fa2ff",
+        "2cbbe75f27",
+        "4a8d074a2a",
+        "c8adbc05cd",
+        "5a12b8d99a",
+        "d2b033edec",
+        "8623331362",
+        "b983f8551b",
+        "8b25aef16b",
+        "9e666f6c34",
+        "7ecc368343",
         "612c697640",
-        "ff5ba22861",
-        "a75f939dc4",
-        "be0013618e",
-        "ac30e7a9ba",
-        "649fc6c65a",
-        "adc603875a",
-        "df19ccf44b",
-        "88102635f6",
-        "deecf0d69c",
-        "fb827eccc1",
-        "1a3feae437",
-        "463e60a443",
-        "d3f1d325cd",
-        "ecd8a9d64b",
-        "836e478393",
-        "61b306436c",
-        "a7c4acf767",
-        "53677ab134",
-        "8b7b7d44b0",
-        "b975e91c3e",
-        "e0d1d23cd4",
-        "6784a5bafd",
-        "3ee4e12378",
+        "1efd30f191",
+        "0dfd4daccf",
+        "1d57c1c251",
+        "da6327b24d",
+        "884dd7bd43",
+        "b09670e50a",
+        "55722d4586",
+        "4d79b30e9e",
+        "50b46625a6",
+        "3d4e86b41b",
+        "3c3abf8dd1",
+        "a69e2e17fa",
+        "8d0f5708e5",
+        "1f5d216ad9",
+        "ebf5ed57c4",
+        "42678ad284",
+        "8124dfb726",
+        "8ca4ced6e9",
+        "7851ca7a1c",
+        "0cd1cf6d05",
+        "b4b3bb1b4c",
+        "8c48665e4e",
+        "adb0bd29b1",
         "631d3b8e96",
-        "26a1e54fae",
-        "c690857db7",
-        "66eba16edf",
-        "5420e021dc",
-        "43cd904396",
-        "b36711bc18",
-        "ece775d308",
-        "fed5a33f81",
-        "9bf776e23a",
-        "bf06c07a6c",
+        "891086b0a5",
+        "df8c92b937",
+        "3b5ed2b777",
+        "bed01fa623",
+        "1c97c8be01",
+        "8f7459455f",
+        "4142e86e06",
+        "681d538ad0",
+        "f2199189f2",
+        "a3f32a5702",
         "3856be8dab",
         "5d2edbc940",
         "b4313081b1",
@@ -5001,7 +5008,7 @@
         "7420fff47d",
         "b0a3dd6002",
         "ef27c7a900",
-        "fe5ff9ff4a",
+        "14da7e3403",
         "cd97a540a9",
         "968952aeca",
         "fdf48e5fcb",
@@ -5019,15 +5026,15 @@
         "a93b5b392b",
         "cdad70a464"
       ],
-      "latva": "2026-11-19",
-      "ellenorizve": "2026-11-29"
+      "latva": "2026-11-30",
+      "ellenorizve": "2026-11-30"
     },
     "https://www.parlament.hu/irom43/01114/01114.pdf": {
       "v": 6,
       "hossz": 428,
       "tenyek": [],
       "latva": "2026-11-24",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     },
     "https://njt.jog.gov.hu/jogszabaly/1996-113-00-00": {
       "v": 6,
@@ -5203,7 +5210,7 @@
         "b2b2d523ac"
       ],
       "latva": "2026-11-24",
-      "ellenorizve": "2026-11-29"
+      "ellenorizve": "2026-11-30"
     }
   }
 }
