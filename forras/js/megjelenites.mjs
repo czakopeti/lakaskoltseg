@@ -910,10 +910,14 @@ export function erkezesForras(referrer, utm, sajatHost) {
   if (/facebook|instagram|messenger|fb\.com|\bfb\b/.test(s)) return 'facebook';
   return host || utm ? 'mas' : 'kozvetlen';
 }
+/** Robot-e a böngésző: önmagát robotnak valló (keresők, AI-robotok, mérőeszközök) vagy automatizált (webdriver). */
+const ROBOT_UA = /bot\b|bot\/|crawl|spider|slurp|headless|lighthouse|pagespeed|facebookexternalhit|preview|mediapartners|google-inspectiontool|ahrefs|semrush|yandex|petal|bytespider|gptbot|chatgpt-user|oai-searchbot|claude|perplexity|python|curl|wget|httpclient/i;
+export const robotE = (ua, webdriver) => !!webdriver || ROBOT_UA.test(ua || '');
 export function erkezes() {
   if (typeof location === 'undefined' || typeof document === 'undefined') return;
   const f = erkezesForras(document.referrer, new URLSearchParams(location.search).get('utm_source'), location.hostname);
-  if (f) meres(`erk_${f}`);
+  // A robotokat külön számoljuk, hogy ne keveredjenek az emberekkel
+  if (f) meres(typeof navigator !== 'undefined' && robotE(navigator.userAgent, navigator.webdriver) ? 'erk_robot' : `erk_${f}`);
 }
 
 /** A forrás fajtájának durva csoportja a kezdés és az eredmény összevetéséhez: ai, kereso, egyeb, vagy belso (az oldalon belülről jött). */
