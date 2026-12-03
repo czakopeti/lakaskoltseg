@@ -6,7 +6,7 @@
     "kelt": "2026-11-30"
   },
   "ellenorizve": "2026-12-03",
-  "megnevezes": "Teljes munkaidőben alkalmazásban állók nettó átlagkeresete munkavállalók lakcíme szerint (2026 I. Félév, előzetes adat)",
+  "megnevezes": "Teljes munkaidőben alkalmazásban állók nettó átlagkeresete munkavállalók lakcíme szerint (éves adat, 2026 esetében I. félév, előzetes adat)",
   "evek": [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
   "megye": {
     "Budapest": [324428, 355053, 383688, 445948, 502280, 561904, 615375, 680539],
