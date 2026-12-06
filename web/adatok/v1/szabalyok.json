@@ -1,7 +1,7 @@
 {
   "forras": "https://ingatlanmerleg.hu",
   "licenc": "CC BY 4.0",
-  "ellenorizve": "2026-12-01T05:18",
+  "ellenorizve": "2026-12-06T14:39",
   "leiras": "A szabályok, amelyekkel az oldal számol. Minden tételnél: gépi érték, olvasható szöveg, jogszabályhely, forrás a közzététel napjával, és az ellenőrzés szintje (elsodleges: a jogszabály vagy a NAV saját oldala alapján ellenőrizve; masodlagos: szaksajtó alapján, az elsődleges forrással még össze kell vetni).",
   "temak": [
     {
@@ -1337,7 +1337,7 @@
             "kelt": ""
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-05",
+          "ellenorizve": "2026-12-06",
           "megjegyzes": "A kamat minden évben változik, a KSH januári inflációs adata után. Az önálló frissítő hetente kiolvassa az Államkincstár oldaláról, és ha a szám hihető, magától átírja.",
           "automata": true
         },
