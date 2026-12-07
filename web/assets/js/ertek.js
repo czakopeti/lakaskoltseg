@@ -1,7 +1,7 @@
 // „Mennyit ér a lakásom?”: sávos becslés a KSH Ingatlanadattár utcai és települési átlagaiból.
 // Az adat ugyanaz, mint a lakásár-térképé (/adatok/lakasarak/), a számítás a szamitas.mjs lakasErtek függvénye.
-import { lakasErtek } from './szamitas.js?v=6b85d7f9';
-import { fmt, tized, meres } from './megjelenites.js?v=6b85d7f9';
+import { lakasErtek } from './szamitas.js?v=9f94ded0';
+import { fmt, tized, meres } from './megjelenites.js?v=9f94ded0';
 
 const doboz = document.querySelector('[data-ertek]');
 if (doboz) indit(doboz).catch((e) => {

@@ -947,7 +947,7 @@ function rovidEv(adat, b, ejszaka) {
   ];
   for (const m of modok) if (m.ado === undefined) m.ado = Math.round(m.jovedelem * kulcs / 100);
   const legjobb = modok.filter((m) => m.jar).reduce((a, m) => (m.ado < a.ado ? m : a));
-  return { ejszaka, brutto, afaKoteles, afa: Math.round(afa), bevetel: Math.round(bevetel), platform: Math.round(platform), foglalas, takaritas: Math.round(takaritas), tfh: Math.round(tfh), rezsi, koltseg: Math.round(koltseg), modok, legjobb, ado: legjobb.ado,
+  return { ejszaka, brutto, afaKoteles, afaHatar: v('afa_mentesseg').ft, afaSzazalek: v('afa_mertek').szazalek, afa: Math.round(afa), bevetel: Math.round(bevetel), platform: Math.round(platform), foglalas, takaritas: Math.round(takaritas), tfh: Math.round(tfh), rezsi, koltseg: Math.round(koltseg), modok, legjobb, ado: legjobb.ado,
     netto: Math.round(bevetel - koltseg - legjobb.ado) };
 }
 /**

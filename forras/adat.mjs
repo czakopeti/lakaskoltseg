@@ -26,7 +26,7 @@ export function megyeNev(x) {
 
 export function betoltAdat() {
   return megyeNev({
-    szabalyok: olvas('data/szabalyok.json'),
+    szabalyok: hatalyosit(olvas('data/szabalyok.json'), maBudapest()),
     inflacio: olvas('data/inflacio.json'),
     allapot: olvas('data/allapot.json'),
     valtozasok: olvas('data/valtozasok.json'),
@@ -40,6 +40,25 @@ export function betoltAdat() {
     lakber: existsSync(join(GYOKER, 'data/lakber.json')) ? olvas('data/lakber.json') : null,
     epKoltseg: existsSync(join(GYOKER, 'data/epitesi_koltseg.json')) ? olvas('data/epitesi_koltseg.json') : null,
   });
+}
+
+/**
+ * Előre ismert változás: egy szabálytétel `kesobb` listája azokat az értékeket tartja, amelyek egy későbbi napon lépnek hatályba
+ * ({ tol: 'ÉÉÉÉ-HH-NN', ertek, szoveg, ... }). Az építés napján már hatályos bejegyzések mezői felülírják a tételt, így az oldal
+ * a hatálybalépés napján magától átáll (decemberben és januárban naponta épül).
+ */
+export function hatalyosit(szabalyok, ma) {
+  for (const t of szabalyok.temak) for (const x of t.tetelek) {
+    if (!x.kesobb) continue;
+    const lista = [...x.kesobb].sort((a, b) => a.tol.localeCompare(b.tol));
+    const marad = [];
+    for (const { tol, ...mezok } of lista) {
+      if (tol <= ma) Object.assign(x, mezok, { hatalyos_tol: tol });
+      else marad.push({ tol, ...mezok });
+    }
+    if (marad.length) x.kesobb = marad; else delete x.kesobb;
+  }
+  return szabalyok;
 }
 
 /** A mai nap Budapesten, YYYY-MM-DD; az EPIT_DATUM környezeti változóval felülírható (teszthez). */

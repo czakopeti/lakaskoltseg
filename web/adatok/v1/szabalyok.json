@@ -1443,16 +1443,25 @@
           "ertek": {
             "ft": 20000000
           },
-          "szoveg": "2026-ban alanyi adómentességet választhatsz, ha az éves bevételed nem éri el a 20 millió forintot. Felette a szállásdíj áfát tartalmaz.",
+          "szoveg": "2026-ban alanyi adómentességet választhatsz, ha az éves bevételed nem éri el a 20 millió forintot. Felette a szállásdíj áfát tartalmaz. 2027-től a határ 22 millió forint. Ha most még áfát fizetsz, és 2027-re mentességet választanál, 2026. december 31-ig jelentsd be a NAV-nak.",
           "jogszabaly": "Áfa tv. 187–188. §",
           "forras": {
-            "nev": "NAV: Emelkedik az alanyi adómentesség értékhatára",
-            "url": "https://nav.gov.hu/print/ado/afa/Emelkedik_az_alanyi_adomentesseg_ertekhatara",
-            "kelt": "2025-11-28"
+            "nev": "NAV: 2027-től emelkedik az alanyi adómentesség értékhatára",
+            "url": "https://nav.gov.hu/ado/afa/2027-tol_emelkedik_az_alanyi_adomentesseg_ertekhatara",
+            "kelt": "2026-12-01"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-11-18",
-          "megjegyzes": "Az Airbnb és a Booking jutaléka után alanyi mentesség mellett is áfát kell bevallani, mert külföldi cég szolgáltatása. Ezt nem modellezzük."
+          "ellenorizve": "2026-12-07",
+          "megjegyzes": "Az Airbnb és a Booking jutaléka után alanyi mentesség mellett is áfát kell bevallani, mert külföldi cég szolgáltatása. Ezt nem modellezzük.",
+          "kesobb": [
+            {
+              "tol": "2027-01-01",
+              "ertek": {
+                "ft": 22000000
+              },
+              "szoveg": "2027-ben alanyi adómentességet választhatsz, ha az éves bevételed nem éri el a 22 millió forintot. Felette a szállásdíj áfát tartalmaz."
+            }
+          ]
         },
         {
           "kulcs": "afa_mertek",
@@ -1692,8 +1701,8 @@
     },
     {
       "tema": "rovid_tav",
-      "mi": "A Portfolio november 11-i cikke szerint a kormány 2027 márciusáig meghosszabbíthatja a budapesti rövid távú szálláshely-moratóriumot. Elfogadott rendeletet még nem találtunk, ezért továbbra is a 2026. december 31-i lejárattal számolunk. Az I. és a VIII. kerület novemberben új szabályokról döntött.",
-      "teendo": "A Magyar Közlönyben figyeljük a meghosszabbító rendeletet; ha megjelenik, átírjuk a lejárat dátumát és a szöveget. A kerületi rendeleteket kihirdetés után átvezetjük.",
+      "mi": "A kormány november 11-én törvényjavaslatot nyújtott be, amely a budapesti rövid távú szálláshely-moratóriumot 2027. március 31-ig hosszabbítaná (Pénzcentrum, Portfolio, HVG). A moratórium a Kertv. 11/H. §-ában van. December 7-ig nem találtunk nyomát, hogy a törvényt kihirdették volna, ezért továbbra is a 2026. december 31-i lejárattal számolunk. Az I. és a VIII. kerület novemberben új szabályokról döntött.",
+      "teendo": "A Magyar Közlönyben és a Kertv. hatályos szövegében figyeljük a módosítást; ha kihirdetik, átírjuk a lejárat dátumát és a szöveget. A kerületi rendeleteket kihirdetés után átvezetjük.",
       "rogzitve": "2026-11-30"
     }
   ]

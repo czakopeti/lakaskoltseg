@@ -802,7 +802,7 @@ export function rovidtavPanel(adat, r) {
   h += `<div class="ket-modszer"><div class="modszer hoz${rov ? ' nyero' : ''}"><p class="m-cim">Rövid távon</p><p class="m-nagy">${fmt(R.netto)}<small> Ft</small></p><p class="m-al">évente, adó után; havonta ${ftx(R.netto / 12)}</p></div><div class="modszer hoz${rov ? '' : ' nyero'}"><p class="m-cim">Hosszú távon</p><p class="m-nagy">${fmt(H.netto)}<small> Ft</small></p><p class="m-al">évente, adó után; havonta ${ftx(H.netto / 12)}</p></div></div>`;
   h += '<p class="panel-cim">Rövid távon</p><ul class="tetelek">';
   h += tetel(`Szállásdíj: ${fmt(r.ejAr)} Ft × ${tized(r.ejszaka, 1)} éj × 12`, ftx(R.brutto), { forras: 'sajat' });
-  if (R.afaKoteles) h += tetel('Áfa, 5%', `−${ftx(R.afa)}`, { cls: 'levonas', forras: 'hivatalos', forrasUrl: fu('afa_mentesseg'), al: 'az éves bevétel eléri az alanyi mentesség 20 millió forintos határát' });
+  if (R.afaKoteles) h += tetel(`Áfa, ${tized(R.afaSzazalek, 0)}%`, `−${ftx(R.afa)}`, { cls: 'levonas', forras: 'hivatalos', forrasUrl: fu('afa_mentesseg'), al: `az éves bevétel eléri az alanyi mentesség ${fmt(R.afaHatar / 1e6)} millió forintos határát` });
   h += tetel(`Platform jutaléka, ${tized(r.platform, 1)}%`, `−${ftx(R.platform)}`, { cls: 'levonas', forras: r.platformSajat ? 'sajat' : 'becsles', forrasUrl: fu('platform') });
   if (R.takaritas) h += tetel(`Takarítás, ${fmt(R.foglalas)} foglalás`, `−${ftx(R.takaritas)}`, { cls: 'levonas', forras: 'sajat', al: `átlagosan ${tized(r.tartozkodas, 1)} éjszakás foglalásokkal` });
   h += tetel('Turizmusfejlesztési hozzájárulás, 4%', `−${ftx(R.tfh)}`, { cls: 'levonas', forras: 'hivatalos', forrasUrl: fu('tfh') });

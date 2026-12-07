@@ -2,6 +2,13 @@
   "leiras": "Változásnapló: minden szám, amely az oldalon megváltozott, a változás napjával, a régi és az új értékkel és a forrással. A gepi bejegyzéseket az önálló frissítő (frissito/automata.mjs) írta, a többit kézzel vagy a heti felülvizsgálat vette fel. A legfrissebb elöl.",
   "bejegyzesek": [
     {
+      "datum": "2026-12-07",
+      "mi": "Az alanyi áfamentesség értékhatára 2027. január 1-jétől (rövid távú kiadás, Ft)",
+      "regi": 20000000,
+      "uj": 22000000,
+      "forras": "https://nav.gov.hu/ado/afa/2027-tol_emelkedik_az_alanyi_adomentesseg_ertekhatara"
+    },
+    {
       "datum": "2026-11-28",
       "mi": "Megjelentek az Ingatlanadattár 2025. évi adatai (Budapest, ezer Ft/m²)",
       "regi": 981,

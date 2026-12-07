@@ -45,3 +45,14 @@ test('törlesztő: 30 millió forint 25 évre a Wekerle Plusz két kamatával (a
 test('összeg betűvel (szerződéshez)', () => {
   assert.equal(S.betuvel(45500000), 'negyvenötmillió-ötszázezer');
 });
+
+test('előre ismert változás: a kesobb lista a hatálybalépés napján átáll (alanyi áfamentesség, NAV 2026. december 1.)', async () => {
+  const { hatalyosit, olvas } = await import('../forras/adat.mjs');
+  const mentesseg = (ma) => S.szabaly({ szabalyok: hatalyosit(olvas('data/szabalyok.json'), ma) }, 'rovid_tav.afa_mentesseg');
+  assert.equal(mentesseg('2026-12-31').ertek.ft, 20000000);
+  assert.ok(mentesseg('2026-12-31').kesobb.length);
+  const uj = mentesseg('2027-01-01');
+  assert.equal(uj.ertek.ft, 22000000);
+  assert.match(uj.szoveg, /^2027-ben/);
+  assert.equal(uj.kesobb, undefined);
+});
