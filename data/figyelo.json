@@ -116,16 +116,17 @@
     },
     "https://tudastar.ingatlan.com/hirek/valtozott-2026-ban-a-lakasvasarlas-illeteke-trukkos-hataridok-a-cseret-potlo-vetelnel/": {
       "v": 6,
-      "hossz": 5570,
+      "hossz": 5606,
       "tenyek": [
         "52d7c786e7",
         "5225660377",
         "442bc8ecba",
         "50c1be10f5",
+        "12933a66f3",
         "967b4fa349",
         "b972654ba9"
       ],
-      "latva": "2026-11-19",
+      "latva": "2026-12-09",
       "ellenorizve": "2026-12-09",
       "utolsoGond": "az oldal szövege túl rövid",
       "utolsoGondNap": "2026-11-29"
@@ -295,7 +296,11 @@
         "cc50fe1993"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2026-12-09"
+      "ellenorizve": "2026-12-09",
+      "gond": "nincs",
+      "gondOta": "2026-12-09",
+      "utolsoGond": "nincs",
+      "utolsoGondNap": "2026-12-09"
     },
     "https://nav.gov.hu/Elethelyzetek-adozasa/vagyonugyek/Lakaskiadas": {
       "v": 6,
@@ -588,7 +593,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7011,
+      "hossz": 7019,
       "tenyek": [
         "0b0fa43d1e",
         "6a7464d6f0",
@@ -599,11 +604,11 @@
         "741a544a37",
         "52284d8fb8",
         "702783bbc7",
-        "0389f38936",
+        "e53c5abe90",
         "2d480b0723",
         "61fa50719f"
       ],
-      "latva": "2026-12-08",
+      "latva": "2026-12-09",
       "ellenorizve": "2026-12-09"
     },
     "https://berkalkulator.com/blog/2026/orokosodesi-illetek-2026-teljes-utmutato": {
@@ -644,7 +649,7 @@
     },
     "https://jogaszvilag.hu/szakma/vagyoni-erteku-jogok-haszonelvezeti-jog-es-illetek/": {
       "v": 6,
-      "hossz": 21526,
+      "hossz": 21842,
       "tenyek": [
         "eaa2afb7b6",
         "a1355780c3",
@@ -775,7 +780,7 @@
     },
     "https://tudastar.ingatlan.com/tippek/foldhivatali-dijak-valtozasa-2024/": {
       "v": 6,
-      "hossz": 5833,
+      "hossz": 5823,
       "tenyek": [
         "dfdcf26d10",
         "2850d4b075",
@@ -924,7 +929,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 12696,
+      "hossz": 11611,
       "tenyek": [
         "fbbc5b9544",
         "663820edec",
@@ -944,6 +949,7 @@
         "0bf9928c16",
         "0997d0a45f"
       ],
+      "hiany": "663820edec,cadbd97375",
       "latva": "2026-12-09",
       "ellenorizve": "2026-12-09",
       "utolsoGond": "a korábbi 15 ténymondatból 15 eltűnt (átszervezett vagy hibás oldal)",
@@ -1001,7 +1007,7 @@
     },
     "https://www.penzcentrum.hu/otthon/20260519/vegleges-tiltas-lep-eletbe-a-fovaros-sziveben-rengeteg-ingatlantulajdonos-bukja-el-emiatt-a-biztos-bevetelt-1198922/amp": {
       "v": 6,
-      "hossz": 3806,
+      "hossz": 3774,
       "tenyek": [
         "2d9ffbf48e",
         "603b0bfc49",
