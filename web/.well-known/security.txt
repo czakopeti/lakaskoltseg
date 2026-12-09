@@ -1,4 +1,4 @@
 Contact: mailto:info@ingatlanmerleg.hu
-Expires: 2027-12-08T00:00:00Z
+Expires: 2027-12-09T00:00:00Z
 Preferred-Languages: hu, en
 Canonical: https://ingatlanmerleg.hu/.well-known/security.txt
