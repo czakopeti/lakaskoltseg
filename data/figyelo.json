@@ -328,9 +328,9 @@
       ],
       "latva": "2026-11-20",
       "ellenorizve": "2026-12-12",
-      "gond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
-      "gondOta": "2026-12-10",
-      "utolsoGond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
+      "gond": "a korábbi 6 ténymondatból 6 eltűnt (átszervezett vagy hibás oldal)",
+      "gondOta": "2026-12-12",
+      "utolsoGond": "a korábbi 6 ténymondatból 6 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-12"
     },
     "https://njt.jog.gov.hu/jogszabaly/2026-298-20-22": {
@@ -475,8 +475,6 @@
       ],
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-12",
-      "gond": "letoltes",
-      "gondOta": "2026-12-12",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -591,14 +589,12 @@
       ],
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-12",
-      "gond": "letoltes",
-      "gondOta": "2026-12-12",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7081,
+      "hossz": 6970,
       "tenyek": [
         "0b0fa43d1e",
         "6a7464d6f0",
@@ -610,17 +606,15 @@
         "52284d8fb8",
         "702783bbc7",
         "dada2a8aee",
-        "273af1cfea",
         "2d480b0723",
         "61fa50719f"
       ],
-      "hiany": "273af1cfea",
-      "latva": "2026-12-11",
+      "latva": "2026-12-12",
       "ellenorizve": "2026-12-12"
     },
     "https://berkalkulator.com/blog/2026/orokosodesi-illetek-2026-teljes-utmutato": {
       "v": 6,
-      "hossz": 11187,
+      "hossz": 11209,
       "tenyek": [
         "f285ba1330",
         "9419622637",
@@ -956,8 +950,10 @@
       ],
       "latva": "2026-12-11",
       "ellenorizve": "2026-12-12",
-      "utolsoGond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
-      "utolsoGondNap": "2026-12-10"
+      "utolsoGond": "a korábbi 15 ténymondatból 15 eltűnt (átszervezett vagy hibás oldal)",
+      "utolsoGondNap": "2026-12-12",
+      "gond": "a korábbi 15 ténymondatból 15 eltűnt (átszervezett vagy hibás oldal)",
+      "gondOta": "2026-12-12"
     },
     "https://www.economx.hu/ingatlan/2026/07/20/ingatlankozvetites-jutalekok-korkep/": {
       "v": 6,
@@ -1022,6 +1018,7 @@
         "5eb3d21bde",
         "abf1f60388"
       ],
+      "hiany": "1b64a823be,5eb3d21bde",
       "latva": "2026-12-12",
       "ellenorizve": "2026-12-12"
     },
@@ -1036,7 +1033,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-12",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-11"
+      "utolsoGondNap": "2026-12-12",
+      "gond": "letoltes",
+      "gondOta": "2026-12-12"
     },
     "https://adozona.hu/illetek/Uj_epitesu_lakas_vasarlasa_az_illetekmentes_9VA9X1": {
       "v": 6,
@@ -1050,7 +1049,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-12",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-11"
+      "utolsoGondNap": "2026-12-12",
+      "gond": "letoltes",
+      "gondOta": "2026-12-12"
     },
     "https://adozona.hu/szja_ekho_kulonado/Ingatlan_eladasabol_szarmazo_jovedelem_es_a_637TLR": {
       "v": 6,
@@ -1079,7 +1080,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-12",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-11"
+      "utolsoGondNap": "2026-12-12",
+      "gond": "letoltes",
+      "gondOta": "2026-12-12"
     },
     "https://tudastar.money.hu/fogalom/hitelezhetosegi-limit/": {
       "gond": "letoltes",
@@ -1115,7 +1118,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-12",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-11"
+      "utolsoGondNap": "2026-12-12",
+      "gond": "letoltes",
+      "gondOta": "2026-12-12"
     },
     "https://adozona.hu/szja_ekho_kulonado/szallashelyszolgaltatas_AFA_idegenforgalmi__44U47U": {
       "v": 6,
@@ -1131,7 +1136,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-12",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-11"
+      "utolsoGondNap": "2026-12-12",
+      "gond": "letoltes",
+      "gondOta": "2026-12-12"
     },
     "https://tudatosadozo.hu/airbnb-adozas-2026-igy-adozz-maganszemelykent-okosan/": {
       "gond": "letoltes",
@@ -2200,8 +2207,6 @@
       ],
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-12",
-      "gond": "letoltes",
-      "gondOta": "2026-12-12",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -4541,8 +4546,6 @@
       ],
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-12",
-      "gond": "letoltes",
-      "gondOta": "2026-12-12",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -5039,8 +5042,6 @@
       ],
       "latva": "2026-11-30",
       "ellenorizve": "2026-12-12",
-      "gond": "letoltes",
-      "gondOta": "2026-12-12",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -5050,8 +5051,6 @@
       "tenyek": [],
       "latva": "2026-11-24",
       "ellenorizve": "2026-12-12",
-      "gond": "letoltes",
-      "gondOta": "2026-12-12",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
