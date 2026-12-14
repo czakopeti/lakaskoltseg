@@ -89,7 +89,7 @@
     },
     "https://biztosdontes.hu/cikkek/illetekmentesseg": {
       "v": 6,
-      "hossz": 11425,
+      "hossz": 11449,
       "tenyek": [
         "90f5292209",
         "f3c1011aec",
@@ -122,12 +122,10 @@
         "5225660377",
         "442bc8ecba",
         "50c1be10f5",
-        "e0c3f72a17",
         "967b4fa349",
         "b972654ba9"
       ],
-      "hiany": "e0c3f72a17",
-      "latva": "2026-12-11",
+      "latva": "2026-12-14",
       "ellenorizve": "2026-12-14",
       "utolsoGond": "az oldal szövege túl rövid",
       "utolsoGondNap": "2026-12-13"
@@ -640,7 +638,7 @@
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
-      "hossz": 9608,
+      "hossz": 9632,
       "tenyek": [
         "82d942f1e0",
         "37b0525bb6",
@@ -833,7 +831,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 11344,
+      "hossz": 11120,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
@@ -852,6 +850,7 @@
         "0bf9928c16",
         "0997d0a45f"
       ],
+      "hiany": "c4b30a92dd",
       "latva": "2026-12-14",
       "ellenorizve": "2026-12-14",
       "utolsoGond": "a korábbi 15 ténymondatból 15 eltűnt (átszervezett vagy hibás oldal)",
@@ -5489,11 +5488,16 @@
       "ellenorizve": "2026-12-14"
     },
     "https://telex.hu/g7/elet/2026/12/08/budapest-airbnb-piac-szigoritasi-hullam": {
-      "gond": "letoltes",
-      "gondOta": "2026-12-14",
+      "v": 6,
+      "hossz": 3678,
+      "tenyek": [
+        "6c35774c45",
+        "728cd31423"
+      ],
+      "latva": "2026-12-14",
+      "ellenorizve": "2026-12-14",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-14",
-      "ellenorizve": "2026-12-14"
+      "utolsoGondNap": "2026-12-14"
     }
   }
 }
