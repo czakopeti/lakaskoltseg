@@ -1,7 +1,7 @@
 // „Mennyit ér a lakásom?”: sávos becslés a KSH Ingatlanadattár utcai és települési átlagaiból.
 // Az adat ugyanaz, mint a lakásár-térképé (/adatok/lakasarak/), a számítás a szamitas.mjs lakasErtek függvénye.
-import { lakasErtek } from './szamitas.js?v=9f94ded0';
-import { fmt, tized, meres } from './megjelenites.js?v=9f94ded0';
+import { lakasErtek } from './szamitas.js?v=62a4ddfb';
+import { fmt, tized, meres } from './megjelenites.js?v=62a4ddfb';
 
 const doboz = document.querySelector('[data-ertek]');
 if (doboz) indit(doboz).catch((e) => {
@@ -88,13 +88,17 @@ async function indit(el) {
     return [...kezd, ...benne].slice(0, 8);
   }
 
+  // Csak azt számoljuk kezdésnek, ha a látogató maga írt vagy kattintott. A településoldalakról a becslő kitöltött
+  // településsel nyílik (?t=), és ezt a JavaScriptet futtató robotok is megnyitják: ez magában még nem használat.
+  let kezzel = false;
+  const m = (e) => { if (kezzel) meres(e); };
   let kod = null, utcak = [];
   async function telepValt() {
     const uj = keres(iTelep.value);
     if (uj && norm(iTelep.value) !== norm(A.egysegek[uj].n)) iTelep.value = A.egysegek[uj].n;
     if (uj === kod) return;
     kod = uj; utcak = [];
-    if (kod) meres('telep_ok');
+    if (kod) m('telep_ok');
     iUtca.value = ''; lUtca.innerHTML = '';
     iUtca.disabled = !kod;
     iUtca.placeholder = kod ? 'pl. Kossuth Lajos utca' : 'előbb a települést add meg';
@@ -124,7 +128,7 @@ async function indit(el) {
   const tesz = (h) => { if (h !== utolsoHtml) { ki.innerHTML = h; utolsoHtml = h; } };
   function szamol(kerdez = false) {
     const m2 = Number(String(iM2.value).replace(',', '.'));
-    if (iTelep.value || iM2.value) meres('indit');
+    if (iTelep.value || iM2.value) m('indit');
     if (!kod) {
       if (csakBudapest(iTelep.value)) { tesz(kerValaszto()); mutat(); return; }
       if (iTelep.value) {
@@ -150,15 +154,15 @@ async function indit(el) {
           // Több település egy irányítószámon: válasszon; ahol nincs adat, ott a szomszédok
           const jok = irsz.filter((k) => A.egysegek[k] && !TL.nincs[k]);
           if (jok.length === 1) { iTelep.value = A.egysegek[jok[0]].n; telepValt().then(() => szamol(kerdez)); return; }
-          if (!jok.length && irsz[0]) { tesz(szomszedValaszto(irsz[0])); meres('elakad_adat'); }
+          if (!jok.length && irsz[0]) { tesz(szomszedValaszto(irsz[0])); m('elakad_adat'); }
           else tesz(valaszto(`A ${esc(v)} irányítószámhoz ${jok.length > 1 ? 'több település tartozik' : 'ez a település tartozik'}:`, jok.map((k) => [A.egysegek[k].n, esc(A.egysegek[k].n)])));
         } else if (kevesKod) {
           tesz(szomszedValaszto(kevesKod));
-          meres('elakad_adat');
+          m('elakad_adat');
         } else {
           const j = javaslatok(iTelep.value);
           tesz(j.length ? valaszto('Erre gondoltál?', j.map((n) => [n, esc(n)])) : '<p class="elsz-ures">Ezt a települést nem találjuk. Ellenőrizd a nevét, vagy írd be az irányítószámot.</p>');
-          if (!j.length && TL) meres('elakad_nev');
+          if (!j.length && TL) m('elakad_nev');
         }
         mutat();
       } else tesz('<p class="elsz-ures">Kezdd a településsel vagy a budapesti kerülettel (például „Debrecen” vagy „XI. kerület”).</p>');
@@ -175,14 +179,14 @@ async function indit(el) {
     if (!e) {
       // Régebben volt adat, az utóbbi három évben nem: a legközelebbi települések
       tesz(TL?.nincs[kod] ? szomszedValaszto(kod) : '<p class="elsz-ures">Ehhez a településhez az elmúlt három évből nincs elég adat a becsléshez.</p>');
-      meres('elakad_adat');
+      m('elakad_adat');
       tlBetolt().then((d) => { if (d?.nincs[kod]) { tesz(szomszedValaszto(kod)); mutat(); } });
       return;
     }
     if (un === false) e.megjegyzes.unshift('Ezt az utcát nem találjuk a listában, ezért a település átlagával számoltunk.');
     e.utcaNev = un;
     tesz(kimenet(e, A, telepUt, kod));
-    meres('kesz');
+    m('kesz');
     const q = new URLSearchParams({ t: kod, ...(un ? { u: un } : {}), tipus: iTipus.value, m2: String(m2) });
     history.replaceState(null, '', `?${q}`);
   }
@@ -217,6 +221,9 @@ async function indit(el) {
     }
   });
 
+  const kezi = (ev) => { if (ev.isTrusted) kezzel = true; };
+  for (const t of ['input', 'change', 'submit']) form.addEventListener(t, kezi, true);
+  ki.addEventListener('click', kezi, true);
   iTelep.addEventListener('change', async () => { await telepValt(); szamol(); });
   iTelep.addEventListener('input', async () => { if (nevek.has(norm(iTelep.value))) { await telepValt(); szamol(); } });
   for (const i of [iUtca, iTipus, iM2]) { i.addEventListener('input', szamol); i.addEventListener('change', szamol); }

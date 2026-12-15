@@ -989,6 +989,8 @@ export function forrasCsoport(f) {
 }
 export function meres(esemeny) {
   if (typeof location === 'undefined' || elkuldve.has(esemeny) || location.protocol !== 'https:') return;
+  // A robotoktól csak az érkezést számoljuk; ha kitöltenek vagy kattintanak valamit, az nem emberi használat
+  if (esemeny !== 'erk_robot' && typeof navigator !== 'undefined' && robotE(navigator.userAgent, navigator.webdriver)) return;
   elkuldve.add(esemeny);
   const kuld = (e) => { try { fetch('/api/meres', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ut: location.pathname, esemeny: e }) }).catch(() => {}); } catch { /* */ } };
   kuld(esemeny);
