@@ -487,7 +487,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7259,
+      "hossz": 7168,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -498,8 +498,8 @@
         "52284d8fb8",
         "702783bbc7",
         "dada2a8aee",
-        "19e9a6343a",
-        "10f46c557b",
+        "381b6a7201",
+        "0dd2c263bd",
         "61fa50719f"
       ],
       "latva": "2026-12-17",
@@ -601,7 +601,9 @@
       "latva": "2026-11-20",
       "ellenorizve": "2026-12-17",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-11-30"
+      "utolsoGondNap": "2026-12-17",
+      "gond": "letoltes",
+      "gondOta": "2026-12-17"
     },
     "https://ingatlan5.hu/haszonelvezeti-jog-erteke-es-annak-pontos-kiszamitasa": {
       "v": 6,
@@ -621,7 +623,7 @@
     },
     "https://e-ingatlanugyvedek.hu/blog/haszonelvezeti-jog-torlese-illetek-ado": {
       "v": 6,
-      "hossz": 12369,
+      "hossz": 12377,
       "tenyek": [
         "da6618599e",
         "704c628341",
@@ -674,7 +676,7 @@
     },
     "https://tudastar.ingatlan.com/tippek/foldhivatali-dijak-valtozasa-2024/": {
       "v": 6,
-      "hossz": 5829,
+      "hossz": 5744,
       "tenyek": [
         "dfdcf26d10",
         "2850d4b075",
@@ -736,7 +738,7 @@
     },
     "https://e-ingatlanugyvedek.hu/az-adasveteli-szerzodeshez-kapcsolodo-koltsegek": {
       "v": 6,
-      "hossz": 19737,
+      "hossz": 19785,
       "tenyek": [
         "da6618599e",
         "9b2a06d46f",
@@ -832,7 +834,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 11033,
+      "hossz": 11744,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
@@ -848,11 +850,9 @@
         "dde97dee25",
         "637063211b",
         "0bf9928c16",
-        "0997d0a45f",
-        "63e298fc03"
+        "0997d0a45f"
       ],
-      "hiany": "63e298fc03",
-      "latva": "2026-12-16",
+      "latva": "2026-12-17",
       "ellenorizve": "2026-12-17",
       "utolsoGond": "a korábbi 16 ténymondatból 16 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-16"
@@ -5498,9 +5498,7 @@
       "latva": "2026-12-14",
       "ellenorizve": "2026-12-17",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-17",
-      "gond": "letoltes",
-      "gondOta": "2026-12-16"
+      "utolsoGondNap": "2026-12-17"
     }
   }
 }
