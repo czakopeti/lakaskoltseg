@@ -172,10 +172,10 @@
     },
     "https://bank360.hu/ingatlan-eladas-adozas": {
       "v": 6,
-      "hossz": 16195,
+      "hossz": 16317,
       "tenyek": [
+        "dfa66b6b00",
         "5ee0453207",
-        "c84daeebc7",
         "0b99005f94",
         "581e15cda7",
         "95e8e12545",
@@ -188,7 +188,7 @@
         "ede86171a1",
         "f6b86c677a"
       ],
-      "latva": "2026-12-16",
+      "latva": "2026-12-18",
       "ellenorizve": "2026-12-18"
     },
     "https://nav.gov.hu/Elethelyzetek-adozasa/vagyonugyek/Lakaskiadas": {
@@ -449,8 +449,6 @@
       "tenyek": [],
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-18",
-      "gond": "letoltes",
-      "gondOta": "2026-12-18",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-18"
     },
@@ -491,7 +489,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 6951,
+      "hossz": 6930,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -502,7 +500,7 @@
         "52284d8fb8",
         "702783bbc7",
         "dada2a8aee",
-        "3b739c403a",
+        "9cdb899b4f",
         "61fa50719f"
       ],
       "latva": "2026-12-18",
@@ -642,7 +640,7 @@
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
-      "hossz": 9632,
+      "hossz": 9608,
       "tenyek": [
         "82d942f1e0",
         "37b0525bb6",
@@ -677,7 +675,7 @@
     },
     "https://tudastar.ingatlan.com/tippek/foldhivatali-dijak-valtozasa-2024/": {
       "v": 6,
-      "hossz": 5744,
+      "hossz": 5760,
       "tenyek": [
         "dfdcf26d10",
         "2850d4b075",
@@ -835,7 +833,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 10593,
+      "hossz": 10905,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
@@ -851,9 +849,11 @@
         "dde97dee25",
         "637063211b",
         "0bf9928c16",
-        "0997d0a45f"
+        "0997d0a45f",
+        "d0621b9c3c",
+        "e51acc6060"
       ],
-      "latva": "2026-12-17",
+      "latva": "2026-12-18",
       "ellenorizve": "2026-12-18",
       "utolsoGond": "a korábbi 16 ténymondatból 16 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-16"
@@ -5499,7 +5499,9 @@
       "latva": "2026-12-14",
       "ellenorizve": "2026-12-18",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-17"
+      "utolsoGondNap": "2026-12-18",
+      "gond": "letoltes",
+      "gondOta": "2026-12-18"
     }
   }
 }
