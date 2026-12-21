@@ -867,14 +867,14 @@ export function lakastakarekOldal(k) {
     oldalCim: 'Wekerle Plusz lakástakarék kalkulátor 2027: mennyi állami támogatás jár?',
     leiras: `Wekerle Plusz lakástakarék: ${t.elso_szazalek}%, majd ${t.kesobb_szazalek}% állami támogatás, évente legfeljebb ${M.fmt(t.elso_max_ft)}, illetve ${M.fmt(t.kesobb_max_ft)} Ft, legalább ${ka.min_szazalek}% kamat. Mennyi lesz a végén, és megéri-e állampapír helyett.`,
     cim: 'Mennyi állami támogatást kapsz a Wekerle Plusz lakástakarékra?',
-    valasz: `Az első öt évben a befizetéseid ${t.elso_szazalek}%-át, évente legfeljebb ${M.fmt(t.elso_max_ft)} forintot, a hatodik évtől ${t.kesobb_szazalek}%-át, legfeljebb ${M.fmt(t.kesobb_max_ft)} forintot adja hozzá az állam, ha legalább öt évig gyűjtesz, és lakáscélra költöd. Havi 100 000 forinttal 10 év alatt kb. ${mill(p.osszesen)} millió forint gyűlik össze, ebből ${mill(p.tamogatas)} millió az állami támogatás. Ez még törvényjavaslat (T/1114.), 2027. január 1-jétől indulna.`,
+    valasz: `Az első öt évben a befizetéseid ${t.elso_szazalek}%-át, évente legfeljebb ${M.fmt(t.elso_max_ft)} forintot, a hatodik évtől ${t.kesobb_szazalek}%-át, legfeljebb ${M.fmt(t.kesobb_max_ft)} forintot adja hozzá az állam, ha legalább öt évig gyűjtesz, és lakáscélra költöd. Havi 100 000 forinttal 10 év alatt kb. ${mill(p.osszesen)} millió forint gyűlik össze, ebből ${mill(p.tamogatas)} millió az állami támogatás. Az Országgyűlés 2026. december 16-án elfogadta (T/1114.), 2027. január 1-jétől indul.`,
     urlapCim: 'A megtakarításod', urlapAl: 'Legalább 5, legfeljebb 10 év',
     urlap: `
 <fieldset>${reszCim('', 'Befizetés')}
 ${sor('', szamMezo({ id: 'havi', cim: 'Havonta ennyit raknál félre', me: 'Ft', placeholder: 'pl. 50 000', min: 0, szeles: true, sugo: `A teljes támogatáshoz havi ${M.fmt(Math.round(ka.max_evi_betet_ft / 12))} Ft kell, efölött nem jár több.` }))}
 ${sor('', szamMezo({ id: 'evek', cim: 'Ennyi évig gyűjtenél', me: 'év', placeholder: 'pl. 10', min: 5, sugo: 'Öt év előtt elveszted a támogatást.' }))}
 </fieldset>`,
-    cikk: `<p class="megjegyzes figyelem"><strong>Törvényjavaslat.</strong> A szabályok a T/1114. számú törvényjavaslatból vannak, amelyet a kormány 2026. november 17-én nyújtott be. Az Országgyűlés még nem fogadta el, a vitában változhat. A jogszabálytárat figyeljük, és ha a végleges szöveg más, átírjuk a számokat.</p>
+    cikk: `<p class="megjegyzes figyelem"><strong>Elfogadva, kihirdetésre vár.</strong> A szabályok a T/1114. számú törvényjavaslatból vannak, amelyet az Országgyűlés 2026. december 16-án elfogadott. A képviselők néhány ponton módosították, a támogatás, a kamat és a befizetési korlát számai a szaksajtó szerint maradtak. A jogszabálytárat figyeljük, és ha a kihirdetett szöveg más, átírjuk a számokat.</p>
 <h2>Mire költheted a pénzt?</h2>
 <p>${esc(sz('celok').szoveg)}</p>
 <p>A régi lakástakarékokhoz képest ez szűkebb. Fürdőszoba- vagy konyhafelújításra, burkolásra, festésre nem használhatod, ahogy telekvásárlásra és a lakáshitel előtörlesztésére sem.</p>
@@ -1327,7 +1327,7 @@ ${oldalfej(L, { morzsa: [['Lakáshitel', HITEL_UT], 'Lakástámogatások'], cim,
 </ul>
 <p><a href="${L.l(ILLETEK_UT)}">Az illetékkalkulátor</a> kiválasztja, melyik a legkedvezőbb neked.</p>
 <h2>Gyűjtés az önerőre: Wekerle Plusz lakástakarék</h2>
-<p>2027-től újra állami támogatás jár a lakástakarékra: az első öt évben a befizetések ${S.szabaly(adat, 'lakastakarek.tamogatas').ertek.elso_szazalek}%-a, utána ${S.szabaly(adat, 'lakastakarek.tamogatas').ertek.kesobb_szazalek}%-a. Ez még törvényjavaslat. <a href="${L.l(LTP_UT)}">A lakástakarék-kalkulátor</a> kiszámolja, mennyi gyűlik össze.</p>
+<p>2027-től újra állami támogatás jár a lakástakarékra: az első öt évben a befizetések ${S.szabaly(adat, 'lakastakarek.tamogatas').ertek.elso_szazalek}%-a, utána ${S.szabaly(adat, 'lakastakarek.tamogatas').ertek.kesobb_szazalek}%-a. Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan. <a href="${L.l(LTP_UT)}">A lakástakarék-kalkulátor</a> kiszámolja, mennyi gyűlik össze.</p>
 <p class="halk">A falusi CSOK-kal és a babaváró kölcsönnel ezen az oldalon még nem számolunk.</p>
 ${gyikHtml(kerdesek)}
 ${utmutatoForrasok(adat, ['wekerle_plusz.kamat', 'csok_plusz.osszeg', 'illetek.altalanos_mertek', 'illetek.csok_plusz', 'illetek.elso_lakas_35'])}

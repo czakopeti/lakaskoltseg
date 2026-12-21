@@ -628,7 +628,7 @@ export function lakastakarekPanel(adat, r) {
     ['Állampapírban', `ugyanezek a befizetések évi ${tized(r.pmap.szazalek, 1)}%-kal: ${F(r.pmap.osszesen)}`, ''],
   ]);
   h = jelekkel(h);
-  h += megjegyzes('A szabályok a T/1114. számú törvényjavaslatból vannak, az Országgyűlés még nem fogadta el, 2027. január 1-jétől indulna. A pénztárak díjait (szerződéskötési díj, számlavezetés) még nem ismerjük, ezek csökkentik az összeget. Ha 5 év előtt veszed fel a pénzt, vagy nem lakáscélra költöd, a támogatás és a 3%-os kamat elvész.', 'halk');
+  h += megjegyzes('A szabályokat az Országgyűlés 2026. december 16-án fogadta el (T/1114.), a kihirdetés még hátravan. 2027. január 1-jétől indul. A pénztárak díjait (szerződéskötési díj, számlavezetés) még nem ismerjük, ezek csökkentik az összeget. Ha 5 év előtt veszed fel a pénzt, vagy nem lakáscélra költöd, a támogatás és a 3%-os kamat elvész.', 'halk');
   return h;
 }
 

@@ -324,7 +324,7 @@
             "kelt": ""
           },
           "szint": "masodlagos",
-          "ellenorizve": "2026-11-23",
+          "ellenorizve": "2026-12-21",
           "megjegyzes": "Az ajándékra vonatkozó rész a money.hu ingatlanadó-kalkulátorának leírásából."
         },
         {
@@ -398,7 +398,7 @@
             "kelt": "2022-08-21"
           },
           "szint": "masodlagos",
-          "ellenorizve": "2026-11-23",
+          "ellenorizve": "2026-12-21",
           "megjegyzes": "A NAV lakáskiadási oldala csak az szja-t említi."
         },
         {
@@ -1148,7 +1148,7 @@
             "kelt": ""
           },
           "szint": "masodlagos",
-          "ellenorizve": "2026-11-18",
+          "ellenorizve": "2026-12-21",
           "megjegyzes": "Az atelakasod.hu szerint ha a tulajdonjogot és a jelzálogot egy eljárásban kérik, csak 20 000 forint. Mi a kettőt külön számoljuk, hogy ne legyen kevesebb a vártnál. Sok bank átvállalja a jelzálog és a tulajdoni lap díját."
         },
         {
@@ -1521,8 +1521,8 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-11-24",
-          "megjegyzes": "Törvényjavaslat, még nincs elfogadva. Az Országgyűlés 2026. november 17-én kapta meg; 2027. január 1-jén lépne hatályba (64. § (4) bekezdés). A parlamenti vitában változhat."
+          "ellenorizve": "2026-12-21",
+          "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés). Gyermekvédelmi gondoskodásban élő gyerek javára kötött szerződésnél az első öt évben évente legfeljebb 180 000 forint támogatás jár (képviselői módosítás)."
         },
         {
           "kulcs": "kamat",
@@ -1540,8 +1540,8 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-11-24",
-          "megjegyzes": "Törvényjavaslat, még nincs elfogadva. Az Országgyűlés 2026. november 17-én kapta meg; 2027. január 1-jén lépne hatályba (64. § (4) bekezdés). A parlamenti vitában változhat."
+          "ellenorizve": "2026-12-21",
+          "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
           "kulcs": "ido",
@@ -1557,8 +1557,8 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-11-24",
-          "megjegyzes": "Törvényjavaslat, még nincs elfogadva. Az Országgyűlés 2026. november 17-én kapta meg; 2027. január 1-jén lépne hatályba (64. § (4) bekezdés). A parlamenti vitában változhat."
+          "ellenorizve": "2026-12-21",
+          "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
           "kulcs": "celok",
@@ -1572,8 +1572,8 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-11-24",
-          "megjegyzes": "Törvényjavaslat, még nincs elfogadva. Az Országgyűlés 2026. november 17-én kapta meg; 2027. január 1-jén lépne hatályba (64. § (4) bekezdés). A parlamenti vitában változhat."
+          "ellenorizve": "2026-12-21",
+          "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
           "kulcs": "szerzodo",
@@ -1587,8 +1587,8 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-11-24",
-          "megjegyzes": "Törvényjavaslat, még nincs elfogadva. Az Országgyűlés 2026. november 17-én kapta meg; 2027. január 1-jén lépne hatályba (64. § (4) bekezdés). A parlamenti vitában változhat."
+          "ellenorizve": "2026-12-21",
+          "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
           "kulcs": "tartam",
@@ -1605,8 +1605,8 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-11-24",
-          "megjegyzes": "Törvényjavaslat, még nincs elfogadva. Az Országgyűlés 2026. november 17-én kapta meg; 2027. január 1-jén lépne hatályba (64. § (4) bekezdés). A parlamenti vitában változhat.",
+          "ellenorizve": "2026-12-21",
+          "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés).",
           "becsles": true
         }
       ]
@@ -1645,13 +1645,13 @@
     },
     {
       "tema": "lakastakarek",
-      "mi": "A Wekerle Plusz lakástakarék szabályai a T/1114. számú törvényjavaslatból vannak, amelyet még nem fogadtak el.",
+      "mi": "A Wekerle Plusz lakástakarék szabályai a T/1114. számú törvényjavaslatból vannak. Az Országgyűlés 2026. december 16-án elfogadta (BiztosDöntés), december 21-ig a Magyar Közlönyben nem találtuk. A fő számok a BiztosDöntés szerint nem változtak.",
       "teendo": "A lakástakarékpénztári törvény hatályos szövegét figyeljük a Nemzeti Jogszabálytárban; amint a módosítás megjelenik, átírjuk a számokat, ha kell, és levesszük a javaslat jelölést.",
       "rogzitve": "2026-11-24"
     },
     {
       "tema": "rovid_tav",
-      "mi": "A kormány november 11-én törvényjavaslatot nyújtott be, amely a budapesti rövid távú szálláshely-moratóriumot 2027. március 31-ig hosszabbítaná (Pénzcentrum, Portfolio, HVG). A moratórium a Kertv. 11/H. §-ában van. December 14-ig nem találtunk nyomát, hogy a törvényt elfogadták vagy kihirdették volna, ezért továbbra is a 2026. december 31-i lejárattal számolunk. Az I., a VII. és a VIII. kerület új szabályait december 14-én átvezettük.",
+      "mi": "A kormány november 11-én törvényjavaslatot nyújtott be, amely a budapesti rövid távú szálláshely-moratóriumot 2027. március 31-ig hosszabbítaná (Pénzcentrum, Portfolio, HVG). A moratórium a Kertv. 11/H. §-ában van. A Portfolio december 16-i cikke szerint az Országgyűlés elfogadta, a törvény a köztársasági elnök aláírására és a kihirdetésre vár. December 21-ig a kihirdetésnek nem találtuk nyomát, ezért az oldal még a 2026. december 31-i lejárattal számol. Az I., a VII. és a VIII. kerület új szabályait december 14-én átvezettük.",
       "teendo": "A Magyar Közlönyben és a Kertv. hatályos szövegében figyeljük a módosítást; ha kihirdetik, átírjuk a lejárat dátumát és a szöveget. A XIII. és a IX. kerület tervezetét elfogadás után átvezetjük.",
       "rogzitve": "2026-11-30"
     }
