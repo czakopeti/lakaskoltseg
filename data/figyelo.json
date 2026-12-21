@@ -122,12 +122,10 @@
         "5225660377",
         "442bc8ecba",
         "50c1be10f5",
-        "eda843cd03",
         "967b4fa349",
         "b972654ba9"
       ],
-      "hiany": "eda843cd03",
-      "latva": "2026-12-16",
+      "latva": "2026-12-21",
       "ellenorizve": "2026-12-21",
       "utolsoGond": "az oldal szövege túl rövid",
       "utolsoGondNap": "2026-12-16"
@@ -641,7 +639,7 @@
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
-      "hossz": 9632,
+      "hossz": 9608,
       "tenyek": [
         "82d942f1e0",
         "37b0525bb6",
@@ -837,7 +835,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 10812,
+      "hossz": 10916,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
