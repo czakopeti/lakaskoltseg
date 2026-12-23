@@ -116,7 +116,7 @@
     },
     "https://tudastar.ingatlan.com/hirek/valtozott-2026-ban-a-lakasvasarlas-illeteke-trukkos-hataridok-a-cseret-potlo-vetelnel/": {
       "v": 6,
-      "hossz": 5635,
+      "hossz": 5661,
       "tenyek": [
         "52d7c786e7",
         "5225660377",
@@ -128,9 +128,7 @@
       "latva": "2026-12-21",
       "ellenorizve": "2026-12-23",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-23",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-12-22"
+      "utolsoGondNap": "2026-12-23"
     },
     "https://www.kh.hu/cikkek/allami-tamogatasok": {
       "v": 6,
@@ -486,13 +484,11 @@
       "latva": "2026-12-14",
       "ellenorizve": "2026-12-23",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-23",
-      "gond": "letoltes",
-      "gondOta": "2026-12-23"
+      "utolsoGondNap": "2026-12-23"
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 6853,
+      "hossz": 6765,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -502,16 +498,14 @@
         "741a544a37",
         "52284d8fb8",
         "702783bbc7",
-        "10fa034127",
         "61fa50719f"
       ],
-      "hiany": "10fa034127",
-      "latva": "2026-12-22",
+      "latva": "2026-12-23",
       "ellenorizve": "2026-12-23"
     },
     "https://berkalkulator.com/blog/2026/orokosodesi-illetek-2026-teljes-utmutato": {
       "v": 6,
-      "hossz": 11199,
+      "hossz": 11194,
       "tenyek": [
         "f285ba1330",
         "9419622637",
@@ -704,9 +698,7 @@
       "latva": "2026-12-20",
       "ellenorizve": "2026-12-23",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-23",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-12-22"
+      "utolsoGondNap": "2026-12-23"
     },
     "https://privatbankar.hu/cikkek/ingatlan/lakas-koltsegek-324176.html": {
       "v": 6,
@@ -804,9 +796,7 @@
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-23",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-23",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-12-22"
+      "utolsoGondNap": "2026-12-23"
     },
     "https://www.allamkincstar.gov.hu/lakossagi-ugyfelek/allampapir_forgalmazas/Forgalmazott-allampapirok/dematerializalt-allampapirok/PMAP": {
       "v": 6,
@@ -843,9 +833,10 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 11313,
+      "hossz": 11462,
       "tenyek": [
         "fbbc5b9544",
+        "c064879f04",
         "ef6e9f5dff",
         "84c085639a",
         "6242438253",
@@ -859,9 +850,10 @@
         "dde97dee25",
         "637063211b",
         "0bf9928c16",
-        "0997d0a45f"
+        "0997d0a45f",
+        "1c368dc343"
       ],
-      "latva": "2026-12-22",
+      "latva": "2026-12-23",
       "ellenorizve": "2026-12-23",
       "utolsoGond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-21"
@@ -4946,9 +4938,7 @@
       "latva": "2026-11-24",
       "ellenorizve": "2026-12-23",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-23",
-      "gond": "letoltes",
-      "gondOta": "2026-12-23"
+      "utolsoGondNap": "2026-12-23"
     },
     "https://njt.jog.gov.hu/jogszabaly/1996-113-00-00": {
       "v": 6,
