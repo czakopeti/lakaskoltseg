@@ -89,7 +89,7 @@
     },
     "https://biztosdontes.hu/cikkek/illetekmentesseg": {
       "v": 6,
-      "hossz": 11410,
+      "hossz": 11425,
       "tenyek": [
         "90f5292209",
         "f3c1011aec",
@@ -488,7 +488,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 6801,
+      "hossz": 6813,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -498,11 +498,9 @@
         "741a544a37",
         "52284d8fb8",
         "702783bbc7",
-        "0af5d56a1c",
         "61fa50719f"
       ],
-      "hiany": "0af5d56a1c",
-      "latva": "2026-12-24",
+      "latva": "2026-12-25",
       "ellenorizve": "2026-12-25"
     },
     "https://berkalkulator.com/blog/2026/orokosodesi-illetek-2026-teljes-utmutato": {
@@ -835,16 +833,14 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 10804,
+      "hossz": 11513,
       "tenyek": [
         "fbbc5b9544",
-        "8845e921ea",
         "ef6e9f5dff",
         "84c085639a",
         "6242438253",
         "a11c2b905e",
         "ff930fa394",
-        "49b338c1e0",
         "3602e8e2c0",
         "6938684b30",
         "281f1195db",
@@ -855,8 +851,7 @@
         "0bf9928c16",
         "0997d0a45f"
       ],
-      "hiany": "49b338c1e0,8845e921ea",
-      "latva": "2026-12-24",
+      "latva": "2026-12-25",
       "ellenorizve": "2026-12-25",
       "utolsoGond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-21"
