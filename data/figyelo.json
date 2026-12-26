@@ -488,7 +488,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 6982,
+      "hossz": 7039,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -637,7 +637,7 @@
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
-      "hossz": 9608,
+      "hossz": 9632,
       "tenyek": [
         "82d942f1e0",
         "37b0525bb6",
@@ -833,11 +833,10 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 11192,
+      "hossz": 11169,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
-        "eaaff5a116",
         "84c085639a",
         "6242438253",
         "a11c2b905e",
@@ -851,7 +850,7 @@
         "637063211b",
         "0bf9928c16",
         "0997d0a45f",
-        "052c92e5e3"
+        "3dd5f07d02"
       ],
       "latva": "2026-12-26",
       "ellenorizve": "2026-12-26",
@@ -5499,7 +5498,9 @@
       "latva": "2026-12-14",
       "ellenorizve": "2026-12-26",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-20"
+      "utolsoGondNap": "2026-12-26",
+      "gond": "letoltes",
+      "gondOta": "2026-12-26"
     }
   }
 }
