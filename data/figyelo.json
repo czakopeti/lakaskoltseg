@@ -488,17 +488,18 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7202,
+      "hossz": 7108,
       "tenyek": [
+        "184d33cda3",
         "6a7464d6f0",
         "c746a6a46a",
         "f5983ec751",
         "728257c08a",
-        "20c4755746",
         "605451f42d",
         "741a544a37",
         "52284d8fb8",
         "702783bbc7",
+        "673eed4c5f",
         "61fa50719f"
       ],
       "latva": "2026-12-27",
@@ -834,7 +835,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 10356,
+      "hossz": 10846,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
@@ -851,10 +852,9 @@
         "637063211b",
         "0bf9928c16",
         "0997d0a45f",
-        "3dd5f07d02"
+        "150379e80e"
       ],
-      "hiany": "3dd5f07d02",
-      "latva": "2026-12-26",
+      "latva": "2026-12-27",
       "ellenorizve": "2026-12-27",
       "utolsoGond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-21"
@@ -5492,7 +5492,7 @@
     },
     "https://telex.hu/g7/elet/2026/12/08/budapest-airbnb-piac-szigoritasi-hullam": {
       "v": 6,
-      "hossz": 3675,
+      "hossz": 3676,
       "tenyek": [
         "6c35774c45",
         "728cd31423"
