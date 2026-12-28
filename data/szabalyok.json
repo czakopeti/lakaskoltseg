@@ -1484,18 +1484,18 @@
           "kulcs": "budapest",
           "nev": "Budapest: moratórium és kerületi tilalmak",
           "ertek": {
-            "moratorium_ig": "2026-12-31"
+            "moratorium_ig": "2027-03-31"
           },
-          "szoveg": "Budapesten 2026 végéig nem vehető nyilvántartásba új rövid távú szálláshely. A VI. kerületben 2026. január 1-jétől tilos a rövid távú kiadás. A VII. kerületben a működő szálláshelyeknek 2027. június 30-ig kell beszerezniük a társasház hozzájárulását. A VIII. kerület 2027. január 1-jétől korlátozza a szálláshelyek számát, a meglévőket nem szünteti meg. Az I. kerületben a Várnegyedben 2028. január 1-jétől tilos a rövid távú kiadás, a kerület többi társasházában ettől kezdve a társasház hozzájárulása kell.",
-          "jogszabaly": "Kertv. és kerületi rendeletek",
+          "szoveg": "Budapesten 2027. március 31-ig nem vehető nyilvántartásba új rövid távú szálláshely. A VI. kerületben 2026. január 1-jétől tilos a rövid távú kiadás. A VII. kerületben a működő szálláshelyeknek 2027. június 30-ig kell beszerezniük a társasház hozzájárulását. A VIII. kerület 2027. január 1-jétől korlátozza a szálláshelyek számát, a meglévőket nem szünteti meg. Az I. kerületben a Várnegyedben 2028. január 1-jétől tilos a rövid távú kiadás, a kerület többi társasházában ettől kezdve a társasház hozzájárulása kell.",
+          "jogszabaly": "Kertv. 11/H. § (2026. december 23-án kihirdetett módosítás) és kerületi rendeletek",
           "forras": {
-            "nev": "G7: Egymás után szigorítják a rövid távú lakáskiadás feltételeit a budapesti kerületek",
-            "url": "https://telex.hu/g7/elet/2026/12/08/budapest-airbnb-piac-szigoritasi-hullam",
-            "kelt": "2026-12-08"
+            "nev": "Portfolio: Baka András aláírta, nagy változások jönnek Magyarországon",
+            "url": "https://www.portfolio.hu/gazdasag/20261223/baka-andras-alairta-nagy-valtozasok-jonnek-magyarorszagon-885519",
+            "kelt": "2026-12-23"
           },
           "szint": "masodlagos",
-          "ellenorizve": "2026-12-14",
-          "megjegyzes": "Az I. kerületi szabály a 37/2026. (XI. 19.) önkormányzati rendeletből (Nemzeti Jogszabálytár, hatályos 2027. január 1-jétől). A VII. kerületi határidő-hosszabbítás az MTI 2026. december 9-i híréből (alon.hu); az újonnan épült társasházakra nem vonatkozik. A kerületi szabályok sűrűn változnak: kezdés előtt mindig kérdezd meg az önkormányzatot."
+          "ellenorizve": "2026-12-28",
+          "megjegyzes": "A moratórium meghosszabbítását a 2026. december 23-i Magyar Közlönyben hirdették ki, a Világgazdaság aznapi cikke is így írja. A kerületi szabályok forrása a G7 2026. december 8-i cikke. Az I. kerületi szabály a 37/2026. (XI. 19.) önkormányzati rendeletből (Nemzeti Jogszabálytár, hatályos 2027. január 1-jétől). A VII. kerületi határidő-hosszabbítás az MTI 2026. december 9-i híréből (alon.hu); az újonnan épült társasházakra nem vonatkozik. A kerületi szabályok sűrűn változnak: kezdés előtt mindig kérdezd meg az önkormányzatot."
         }
       ]
     },
@@ -1627,8 +1627,8 @@
     },
     {
       "tema": "rovid_tav",
-      "mi": "A budapesti moratórium 2026. december 31-én lejár. Hogy 2027-től melyik kerületben mi lesz a szabály, még nem tudni.",
-      "teendo": "Január elején a kerületi rendeleteket egyenként átnézzük.",
+      "mi": "A budapesti moratórium 2027. március 31-én lejár. Hogy utána melyik kerületben mi lesz a szabály, még nem tudni.",
+      "teendo": "Március elején a kerületi rendeleteket egyenként átnézzük. A XIII. és a IX. kerület tervezetét elfogadás után átvezetjük.",
       "rogzitve": "2026-11-18"
     },
     {
@@ -1648,12 +1648,6 @@
       "mi": "A Wekerle Plusz lakástakarék szabályai a T/1114. számú törvényjavaslatból vannak. Az Országgyűlés 2026. december 16-án elfogadta (BiztosDöntés), december 21-ig a Magyar Közlönyben nem találtuk. A fő számok a BiztosDöntés szerint nem változtak.",
       "teendo": "A lakástakarékpénztári törvény hatályos szövegét figyeljük a Nemzeti Jogszabálytárban; amint a módosítás megjelenik, átírjuk a számokat, ha kell, és levesszük a javaslat jelölést.",
       "rogzitve": "2026-11-24"
-    },
-    {
-      "tema": "rovid_tav",
-      "mi": "A kormány november 11-én törvényjavaslatot nyújtott be, amely a budapesti rövid távú szálláshely-moratóriumot 2027. március 31-ig hosszabbítaná (Pénzcentrum, Portfolio, HVG). A moratórium a Kertv. 11/H. §-ában van. A Portfolio december 16-i cikke szerint az Országgyűlés elfogadta, a törvény a köztársasági elnök aláírására és a kihirdetésre vár. December 21-ig a kihirdetésnek nem találtuk nyomát, ezért az oldal még a 2026. december 31-i lejárattal számol. Az I., a VII. és a VIII. kerület új szabályait december 14-én átvezettük.",
-      "teendo": "A Magyar Közlönyben és a Kertv. hatályos szövegében figyeljük a módosítást; ha kihirdetik, átírjuk a lejárat dátumát és a szöveget. A XIII. és a IX. kerület tervezetét elfogadás után átvezetjük.",
-      "rogzitve": "2026-11-30"
     }
   ]
 }
