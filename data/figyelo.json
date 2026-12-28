@@ -85,9 +85,7 @@
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-28",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-28",
-      "gond": "letoltes",
-      "gondOta": "2026-12-28"
+      "utolsoGondNap": "2026-12-28"
     },
     "https://biztosdontes.hu/cikkek/illetekmentesseg": {
       "v": 6,
@@ -130,7 +128,9 @@
       "latva": "2026-12-21",
       "ellenorizve": "2026-12-28",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-23"
+      "utolsoGondNap": "2026-12-28",
+      "gond": "az oldal szövege túl rövid",
+      "gondOta": "2026-12-28"
     },
     "https://www.kh.hu/cikkek/allami-tamogatasok": {
       "v": 6,
@@ -640,7 +640,7 @@
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
-      "hossz": 9608,
+      "hossz": 9632,
       "tenyek": [
         "82d942f1e0",
         "37b0525bb6",
@@ -701,7 +701,9 @@
       "latva": "2026-12-20",
       "ellenorizve": "2026-12-28",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-23"
+      "utolsoGondNap": "2026-12-28",
+      "gond": "az oldal szövege túl rövid",
+      "gondOta": "2026-12-28"
     },
     "https://privatbankar.hu/cikkek/ingatlan/lakas-koltsegek-324176.html": {
       "v": 6,
@@ -799,7 +801,9 @@
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-28",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-23"
+      "utolsoGondNap": "2026-12-28",
+      "gond": "az oldal szövege túl rövid",
+      "gondOta": "2026-12-28"
     },
     "https://www.allamkincstar.gov.hu/lakossagi-ugyfelek/allampapir_forgalmazas/Forgalmazott-allampapirok/dematerializalt-allampapirok/PMAP": {
       "v": 6,
