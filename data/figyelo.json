@@ -168,8 +168,6 @@
       ],
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-29",
-      "gond": "a korábbi 31 ténymondatból 31 eltűnt (átszervezett vagy hibás oldal)",
-      "gondOta": "2026-12-29",
       "utolsoGond": "a korábbi 31 ténymondatból 31 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-29"
     },
@@ -375,7 +373,7 @@
     },
     "https://www.kh.hu/hitel/lakashitel/wekerle-plusz": {
       "v": 6,
-      "hossz": 29637,
+      "hossz": 28066,
       "tenyek": [
         "89603e2d91",
         "a5445ccec0",
@@ -397,8 +395,6 @@
       ],
       "latva": "2026-12-01",
       "ellenorizve": "2026-12-29",
-      "gond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
-      "gondOta": "2026-12-29",
       "utolsoGond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
       "utolsoGondNap": "2026-12-29"
     },
@@ -496,7 +492,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7046,
+      "hossz": 6987,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -646,7 +642,7 @@
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
-      "hossz": 9608,
+      "hossz": 9593,
       "tenyek": [
         "82d942f1e0",
         "37b0525bb6",
@@ -842,11 +838,10 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 11148,
+      "hossz": 11433,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
-        "c2c809ef0c",
         "84c085639a",
         "6242438253",
         "a11c2b905e",
@@ -861,7 +856,6 @@
         "0bf9928c16",
         "0997d0a45f"
       ],
-      "hiany": "c2c809ef0c",
       "latva": "2026-12-29",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "a korábbi 16 ténymondatból 16 eltűnt (átszervezett vagy hibás oldal)",
