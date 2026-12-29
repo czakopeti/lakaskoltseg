@@ -128,9 +128,7 @@
       "latva": "2026-12-21",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-29",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-12-28"
+      "utolsoGondNap": "2026-12-29"
     },
     "https://www.kh.hu/cikkek/allami-tamogatasok": {
       "v": 6,
@@ -177,9 +175,8 @@
     },
     "https://bank360.hu/ingatlan-eladas-adozas": {
       "v": 6,
-      "hossz": 15441,
+      "hossz": 15527,
       "tenyek": [
-        "934b7731fb",
         "5ee0453207",
         "0b99005f94",
         "581e15cda7",
@@ -188,12 +185,13 @@
         "e7bc3f440a",
         "61382377cc",
         "b51aba9f2e",
+        "71744f18b0",
         "90f0fbcb68",
         "93cb579853",
         "ede86171a1",
         "f6b86c677a"
       ],
-      "latva": "2026-12-23",
+      "latva": "2026-12-29",
       "ellenorizve": "2026-12-29"
     },
     "https://nav.gov.hu/Elethelyzetek-adozasa/vagyonugyek/Lakaskiadas": {
@@ -498,7 +496,7 @@
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7218,
+      "hossz": 7046,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -508,11 +506,10 @@
         "741a544a37",
         "52284d8fb8",
         "702783bbc7",
-        "586b746e03",
+        "24d33fd7c2",
         "61fa50719f"
       ],
-      "hiany": "586b746e03",
-      "latva": "2026-12-28",
+      "latva": "2026-12-29",
       "ellenorizve": "2026-12-29"
     },
     "https://berkalkulator.com/blog/2026/orokosodesi-illetek-2026-teljes-utmutato": {
@@ -601,7 +598,7 @@
     },
     "https://ugyved.ingatlan.hu/2025/10/17/haszonelvezeti-jog-alapitasanak-illetekvonzata/": {
       "v": 6,
-      "hossz": 2966,
+      "hossz": 3098,
       "tenyek": [
         "cee3dc02dd",
         "92f6190dfa",
@@ -611,9 +608,7 @@
       "latva": "2026-11-20",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-29",
-      "gond": "letoltes",
-      "gondOta": "2026-12-29"
+      "utolsoGondNap": "2026-12-29"
     },
     "https://ingatlan5.hu/haszonelvezeti-jog-erteke-es-annak-pontos-kiszamitasa": {
       "v": 6,
@@ -633,7 +628,7 @@
     },
     "https://e-ingatlanugyvedek.hu/blog/haszonelvezeti-jog-torlese-illetek-ado": {
       "v": 6,
-      "hossz": 12377,
+      "hossz": 12390,
       "tenyek": [
         "da6618599e",
         "704c628341",
@@ -712,9 +707,7 @@
       "latva": "2026-12-20",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-29",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-12-28"
+      "utolsoGondNap": "2026-12-29"
     },
     "https://privatbankar.hu/cikkek/ingatlan/lakas-koltsegek-324176.html": {
       "v": 6,
@@ -753,7 +746,7 @@
     },
     "https://e-ingatlanugyvedek.hu/az-adasveteli-szerzodeshez-kapcsolodo-koltsegek": {
       "v": 6,
-      "hossz": 19785,
+      "hossz": 19752,
       "tenyek": [
         "da6618599e",
         "9b2a06d46f",
@@ -812,9 +805,7 @@
       "latva": "2026-11-19",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2026-12-29",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2026-12-28"
+      "utolsoGondNap": "2026-12-29"
     },
     "https://www.allamkincstar.gov.hu/lakossagi-ugyfelek/allampapir_forgalmazas/Forgalmazott-allampapirok/dematerializalt-allampapirok/PMAP": {
       "v": 6,
@@ -851,7 +842,7 @@
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
-      "hossz": 11336,
+      "hossz": 11148,
       "tenyek": [
         "fbbc5b9544",
         "ef6e9f5dff",
@@ -870,6 +861,7 @@
         "0bf9928c16",
         "0997d0a45f"
       ],
+      "hiany": "c2c809ef0c",
       "latva": "2026-12-29",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "a korábbi 16 ténymondatból 16 eltűnt (átszervezett vagy hibás oldal)",
@@ -936,7 +928,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-28"
+      "utolsoGondNap": "2026-12-29",
+      "gond": "letoltes",
+      "gondOta": "2026-12-29"
     },
     "https://adozona.hu/illetek/Uj_epitesu_lakas_vasarlasa_az_illetekmentes_9VA9X1": {
       "v": 6,
@@ -950,7 +944,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-28"
+      "utolsoGondNap": "2026-12-29",
+      "gond": "letoltes",
+      "gondOta": "2026-12-29"
     },
     "https://adozona.hu/szja_ekho_kulonado/Ingatlan_eladasabol_szarmazo_jovedelem_es_a_637TLR": {
       "v": 6,
@@ -979,7 +975,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-28"
+      "utolsoGondNap": "2026-12-29",
+      "gond": "letoltes",
+      "gondOta": "2026-12-29"
     },
     "https://tudastar.money.hu/fogalom/hitelezhetosegi-limit/": {
       "gond": "letoltes",
@@ -999,9 +997,9 @@
       ],
       "latva": "2026-11-20",
       "ellenorizve": "2026-12-29",
-      "utolsoGond": "az oldal szövege túl rövid",
+      "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-29",
-      "gond": "az oldal szövege túl rövid",
+      "gond": "letoltes",
       "gondOta": "2026-12-29"
     },
     "https://adozona.hu/afa/Maganszallashelyszolgaltatas_teteles_atalan_RE2ZGI": {
@@ -1015,7 +1013,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-28"
+      "utolsoGondNap": "2026-12-29",
+      "gond": "letoltes",
+      "gondOta": "2026-12-29"
     },
     "https://adozona.hu/szja_ekho_kulonado/szallashelyszolgaltatas_AFA_idegenforgalmi__44U47U": {
       "v": 6,
@@ -1031,7 +1031,9 @@
       "latva": "2026-11-29",
       "ellenorizve": "2026-12-29",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2026-12-28"
+      "utolsoGondNap": "2026-12-29",
+      "gond": "letoltes",
+      "gondOta": "2026-12-29"
     },
     "https://tudatosadozo.hu/airbnb-adozas-2026-igy-adozz-maganszemelykent-okosan/": {
       "gond": "letoltes",
@@ -5498,7 +5500,7 @@
     },
     "https://www.portfolio.hu/gazdasag/20261223/baka-andras-alairta-nagy-valtozasok-jonnek-magyarorszagon-885519": {
       "v": 6,
-      "hossz": 5528,
+      "hossz": 5536,
       "tenyek": [
         "ea6a69ba02",
         "2bc1196f28",
