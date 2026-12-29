@@ -1501,7 +1501,7 @@
     },
     {
       "id": "lakastakarek",
-      "cim": "Wekerle Plusz lakástakarék (törvényjavaslat)",
+      "cim": "Wekerle Plusz lakástakarék (elfogadott törvény, 2027. január 1-jétől)",
       "tetelek": [
         {
           "kulcs": "tamogatas",
@@ -1521,7 +1521,7 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-21",
+          "ellenorizve": "2026-12-29",
           "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés). Gyermekvédelmi gondoskodásban élő gyerek javára kötött szerződésnél az első öt évben évente legfeljebb 180 000 forint támogatás jár (képviselői módosítás)."
         },
         {
@@ -1540,7 +1540,7 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-21",
+          "ellenorizve": "2026-12-29",
           "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
@@ -1557,7 +1557,7 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-21",
+          "ellenorizve": "2026-12-29",
           "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
@@ -1572,7 +1572,7 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-21",
+          "ellenorizve": "2026-12-29",
           "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
@@ -1587,7 +1587,7 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-21",
+          "ellenorizve": "2026-12-29",
           "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés)."
         },
         {
@@ -1605,7 +1605,7 @@
             "kelt": "2026-11-17"
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-21",
+          "ellenorizve": "2026-12-29",
           "megjegyzes": "Az Országgyűlés 2026. december 16-án elfogadta, a kihirdetés még hátravan (BiztosDöntés, 2026. december 16.). A képviselők néhány ponton módosították a javaslatot, a BiztosDöntés szerint a támogatás, a kamat és a befizetési korlát számai nem változtak. 2027. január 1-jén lép hatályba (64. § (4) bekezdés).",
           "becsles": true
         }
