@@ -1337,7 +1337,7 @@
             "kelt": ""
           },
           "szint": "elsodleges",
-          "ellenorizve": "2026-12-31",
+          "ellenorizve": "2027-01-01",
           "megjegyzes": "A kamat minden évben változik, a KSH januári inflációs adata után. Az önálló frissítő hetente kiolvassa az Államkincstár oldaláról, és ha a szám hihető, magától átírja.",
           "automata": true
         },
@@ -1441,9 +1441,9 @@
           "kulcs": "afa_mentesseg",
           "nev": "Alanyi áfamentesség",
           "ertek": {
-            "ft": 20000000
+            "ft": 22000000
           },
-          "szoveg": "2026-ban alanyi adómentességet választhatsz, ha az éves bevételed nem éri el a 20 millió forintot. Felette a szállásdíj áfát tartalmaz. 2027-től a határ 22 millió forint. Ha most még áfát fizetsz, és 2027-re mentességet választanál, 2026. december 31-ig jelentsd be a NAV-nak.",
+          "szoveg": "2027-ben alanyi adómentességet választhatsz, ha az éves bevételed nem éri el a 22 millió forintot. Felette a szállásdíj áfát tartalmaz.",
           "jogszabaly": "Áfa tv. 187–188. §",
           "forras": {
             "nev": "NAV: 2027-től emelkedik az alanyi adómentesség értékhatára",
@@ -1453,15 +1453,7 @@
           "szint": "elsodleges",
           "ellenorizve": "2026-12-07",
           "megjegyzes": "Az Airbnb és a Booking jutaléka után alanyi mentesség mellett is áfát kell bevallani, mert külföldi cég szolgáltatása. Ezt nem modellezzük.",
-          "kesobb": [
-            {
-              "tol": "2027-01-01",
-              "ertek": {
-                "ft": 22000000
-              },
-              "szoveg": "2027-ben alanyi adómentességet választhatsz, ha az éves bevételed nem éri el a 22 millió forintot. Felette a szállásdíj áfát tartalmaz."
-            }
-          ]
+          "hatalyos_tol": "2027-01-01"
         },
         {
           "kulcs": "afa_mertek",
