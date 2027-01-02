@@ -83,13 +83,13 @@
         "28caa01fda"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-28"
     },
     "https://biztosdontes.hu/cikkek/illetekmentesseg": {
       "v": 6,
-      "hossz": 11425,
+      "hossz": 11449,
       "tenyek": [
         "90f5292209",
         "f3c1011aec",
@@ -112,7 +112,7 @@
         "80cb6b0121"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://tudastar.ingatlan.com/hirek/valtozott-2026-ban-a-lakasvasarlas-illeteke-trukkos-hataridok-a-cseret-potlo-vetelnel/": {
       "v": 6,
@@ -126,11 +126,9 @@
         "b972654ba9"
       ],
       "latva": "2026-12-21",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2027-01-01",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2027-01-01"
+      "utolsoGondNap": "2027-01-01"
     },
     "https://www.kh.hu/cikkek/allami-tamogatasok": {
       "v": 6,
@@ -169,9 +167,9 @@
         "0545046710"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01",
+      "utolsoGondNap": "2027-01-02",
       "gond": "letoltes",
       "gondOta": "2026-12-30"
     },
@@ -194,7 +192,7 @@
         "f6b86c677a"
       ],
       "latva": "2027-01-01",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://nav.gov.hu/Elethelyzetek-adozasa/vagyonugyek/Lakaskiadas": {
       "v": 6,
@@ -208,7 +206,7 @@
         "adcb1b3a3c"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-11-24"
     },
@@ -224,11 +222,11 @@
         "5326b79513"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2027-01-01",
-      "gond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
-      "gondOta": "2027-01-01",
-      "utolsoGond": "a korábbi 6 ténymondatból 4 eltűnt (átszervezett vagy hibás oldal)",
-      "utolsoGondNap": "2027-01-01"
+      "ellenorizve": "2027-01-02",
+      "gond": "a korábbi 6 ténymondatból 6 eltűnt (átszervezett vagy hibás oldal)",
+      "gondOta": "2027-01-02",
+      "utolsoGond": "a korábbi 6 ténymondatból 6 eltűnt (átszervezett vagy hibás oldal)",
+      "utolsoGondNap": "2027-01-02"
     },
     "https://njt.jog.gov.hu/jogszabaly/2026-298-20-22": {
       "v": 6,
@@ -371,7 +369,7 @@
         "e6b20de313"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -398,9 +396,9 @@
         "b27dc3adf4"
       ],
       "latva": "2026-12-01",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01",
+      "utolsoGondNap": "2027-01-02",
       "gond": "letoltes",
       "gondOta": "2026-12-30"
     },
@@ -450,14 +448,14 @@
         "75887e6296"
       ],
       "latva": "2026-12-21",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://fundamenta.hu/documents/tajekoztato-a-tulzott-eladosodottsag-kockazatairol/": {
       "v": 6,
       "hossz": 28829,
       "tenyek": [],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-18"
     },
@@ -492,13 +490,13 @@
         "5f1dac6b16"
       ],
       "latva": "2026-12-14",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-23"
     },
     "https://hovege.hu/ugyes-bajos/2026/09/06/ennyi-az-ajandekozasi-illetek-merteke-2026-ban-mutatjuk-min-mulik-mennyit-kell-fizetned/": {
       "v": 6,
-      "hossz": 7257,
+      "hossz": 7105,
       "tenyek": [
         "6a7464d6f0",
         "c746a6a46a",
@@ -512,7 +510,7 @@
         "61fa50719f"
       ],
       "latva": "2027-01-01",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://berkalkulator.com/blog/2026/orokosodesi-illetek-2026-teljes-utmutato": {
       "v": 6,
@@ -548,7 +546,7 @@
         "974a10c799"
       ],
       "latva": "2026-12-07",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://jogaszvilag.hu/szakma/vagyoni-erteku-jogok-haszonelvezeti-jog-es-illetek/": {
       "v": 6,
@@ -596,7 +594,7 @@
         "09f20e4dec"
       ],
       "latva": "2026-12-09",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://ugyved.ingatlan.hu/2025/10/17/haszonelvezeti-jog-alapitasanak-illetekvonzata/": {
       "v": 6,
@@ -608,11 +606,9 @@
         "2aad8e95b1"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01",
-      "gond": "letoltes",
-      "gondOta": "2027-01-01"
+      "utolsoGondNap": "2027-01-01"
     },
     "https://ingatlan5.hu/haszonelvezeti-jog-erteke-es-annak-pontos-kiszamitasa": {
       "v": 6,
@@ -628,7 +624,7 @@
         "b071304449"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://e-ingatlanugyvedek.hu/blog/haszonelvezeti-jog-torlese-illetek-ado": {
       "v": 6,
@@ -646,11 +642,11 @@
         "09062a4269"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://biztosdontes.hu/cikkek/mnb-hitelek-koltsegeinek-csokkentese": {
       "v": 6,
-      "hossz": 9608,
+      "hossz": 9632,
       "tenyek": [
         "82d942f1e0",
         "37b0525bb6",
@@ -681,7 +677,7 @@
         "03b041b248"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://tudastar.ingatlan.com/tippek/foldhivatali-dijak-valtozasa-2024/": {
       "v": 6,
@@ -709,11 +705,9 @@
         "47ca9cd467"
       ],
       "latva": "2026-12-20",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2027-01-01",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2027-01-01"
+      "utolsoGondNap": "2027-01-01"
     },
     "https://privatbankar.hu/cikkek/ingatlan/lakas-koltsegek-324176.html": {
       "v": 6,
@@ -731,7 +725,7 @@
         "490abaa447"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://www.economx.hu/gazdasag/lakashitel-kamatok-jelzalog-bankok.810266.html": {
       "v": 6,
@@ -748,7 +742,7 @@
         "d01175fa5b"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://e-ingatlanugyvedek.hu/az-adasveteli-szerzodeshez-kapcsolodo-koltsegek": {
       "v": 6,
@@ -783,7 +777,7 @@
         "c496d820e4"
       ],
       "latva": "2026-12-14",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://tudastar.money.hu/ismerteto/mennyi-ido-alatt-kuldi-a-nav-a-vagyonszerzesi-illeteket-es-hogyan-kell-megfizetni/": {
       "v": 6,
@@ -809,11 +803,9 @@
         "a563302fa6"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2027-01-01",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2027-01-01"
+      "utolsoGondNap": "2027-01-01"
     },
     "https://www.allamkincstar.gov.hu/lakossagi-ugyfelek/allampapir_forgalmazas/Forgalmazott-allampapirok/dematerializalt-allampapirok/PMAP": {
       "v": 6,
@@ -828,7 +820,7 @@
         "67d05b97d3"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://bankmonitor.hu/cikk/az-orszag-fele-osregi-lakasokban-el-hogyan-ujitsd-fel-a-lakasod": {
       "v": 6,
@@ -846,7 +838,7 @@
         "998ce59f4c"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://infostart.hu/gazdasag/2026/01/13/megjott-a-friss-inflacios-adat": {
       "v": 6,
@@ -871,9 +863,11 @@
         "35e0b94d66"
       ],
       "latva": "2027-01-01",
-      "ellenorizve": "2027-01-01",
-      "utolsoGond": "a korábbi 16 ténymondatból 16 eltűnt (átszervezett vagy hibás oldal)",
-      "utolsoGondNap": "2027-01-01"
+      "ellenorizve": "2027-01-02",
+      "utolsoGond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
+      "utolsoGondNap": "2027-01-02",
+      "gond": "a korábbi 17 ténymondatból 17 eltűnt (átszervezett vagy hibás oldal)",
+      "gondOta": "2027-01-02"
     },
     "https://www.economx.hu/ingatlan/2026/07/20/ingatlankozvetites-jutalekok-korkep/": {
       "v": 6,
@@ -899,7 +893,7 @@
         "a8ee4c18f8"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://nav.gov.hu/ado/vendegejszakak-szama": {
       "v": 6,
@@ -911,7 +905,7 @@
         "5ed8fecaa6"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://nav.gov.hu/sajtoszoba/hirek/kozeleg-a-hatarido-de-segit-a-nav": {
       "v": 6,
@@ -923,7 +917,7 @@
         "6d4e893bde"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://adozona.hu/illetek/Otthon_Start_ingatlan_illetek_kedvezmeny_WU0M65": {
       "v": 6,
@@ -934,9 +928,11 @@
         "1b128042bc"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02",
+      "gond": "letoltes",
+      "gondOta": "2027-01-02"
     },
     "https://adozona.hu/illetek/Uj_epitesu_lakas_vasarlasa_az_illetekmentes_9VA9X1": {
       "v": 6,
@@ -948,9 +944,11 @@
         "640fc9a0fe"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02",
+      "gond": "letoltes",
+      "gondOta": "2027-01-02"
     },
     "https://adozona.hu/szja_ekho_kulonado/Ingatlan_eladasabol_szarmazo_jovedelem_es_a_637TLR": {
       "v": 6,
@@ -977,16 +975,18 @@
         "5c00a46f50"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02",
+      "gond": "letoltes",
+      "gondOta": "2027-01-02"
     },
     "https://tudastar.money.hu/fogalom/hitelezhetosegi-limit/": {
       "gond": "letoltes",
       "gondOta": "2026-11-18",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02"
     },
     "https://tudastar.money.hu/hir/20260522/mit-hozhat-a-kozjegyzoi-rendszer-atalakitasa-a-hitelfelvevoknek/": {
       "v": 6,
@@ -998,11 +998,11 @@
         "d8eb4fe7ed"
       ],
       "latva": "2026-11-20",
-      "ellenorizve": "2027-01-01",
-      "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2027-01-01",
-      "gond": "az oldal szövege túl rövid",
-      "gondOta": "2027-01-01"
+      "ellenorizve": "2027-01-02",
+      "utolsoGond": "letoltes",
+      "utolsoGondNap": "2027-01-02",
+      "gond": "letoltes",
+      "gondOta": "2027-01-02"
     },
     "https://adozona.hu/afa/Maganszallashelyszolgaltatas_teteles_atalan_RE2ZGI": {
       "v": 6,
@@ -1013,9 +1013,11 @@
         "3d81a4ece5"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02",
+      "gond": "letoltes",
+      "gondOta": "2027-01-02"
     },
     "https://adozona.hu/szja_ekho_kulonado/szallashelyszolgaltatas_AFA_idegenforgalmi__44U47U": {
       "v": 6,
@@ -1029,23 +1031,25 @@
         "de8007079f"
       ],
       "latva": "2026-11-29",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02",
+      "gond": "letoltes",
+      "gondOta": "2027-01-02"
     },
     "https://tudatosadozo.hu/airbnb-adozas-2026-igy-adozz-maganszemelykent-okosan/": {
       "gond": "letoltes",
       "gondOta": "2026-11-18",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02"
     },
     "https://www.airbnb.com/help/article/1857": {
       "gond": "az oldal szövege túl rövid",
       "gondOta": "2026-11-18",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "az oldal szövege túl rövid",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02"
     },
     "https://njt.jog.gov.hu/jogszabaly/1990-93-00-00": {
       "v": 6,
@@ -2099,7 +2103,7 @@
         "5460014dae"
       ],
       "latva": "2027-01-01",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -2240,7 +2244,7 @@
         "63a31892c2"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://njt.jog.gov.hu/jogszabaly/2007-127-00-00": {
       "v": 6,
@@ -3501,11 +3505,11 @@
         "8251145992"
       ],
       "latva": "2026-12-01",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "gond": "a korábbi 1253 ténymondatból 967 eltűnt (átszervezett vagy hibás oldal)",
       "gondOta": "2027-01-01",
       "utolsoGond": "a korábbi 1253 ténymondatból 967 eltűnt (átszervezett vagy hibás oldal)",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02"
     },
     "https://njt.jog.gov.hu/jogszabaly/1990-100-00-00": {
       "v": 6,
@@ -4091,7 +4095,7 @@
         "06faab3e37"
       ],
       "latva": "2027-01-01",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://njt.jog.gov.hu/jogszabaly/2018-52-00-00": {
       "v": 6,
@@ -4370,7 +4374,7 @@
         "965324c382"
       ],
       "latva": "2027-01-01",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://njt.jog.gov.hu/jogszabaly/2007-33-20-53": {
       "v": 6,
@@ -4451,7 +4455,7 @@
         "2e29c80473"
       ],
       "latva": "2026-11-19",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -4947,7 +4951,7 @@
         "cdad70a464"
       ],
       "latva": "2026-11-30",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
       "utolsoGondNap": "2026-12-12"
     },
@@ -4956,11 +4960,9 @@
       "hossz": 428,
       "tenyek": [],
       "latva": "2026-11-24",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "utolsoGond": "letoltes",
-      "utolsoGondNap": "2027-01-01",
-      "gond": "letoltes",
-      "gondOta": "2027-01-01"
+      "utolsoGondNap": "2027-01-01"
     },
     "https://njt.jog.gov.hu/jogszabaly/1996-113-00-00": {
       "v": 6,
@@ -5136,11 +5138,11 @@
         "b2b2d523ac"
       ],
       "latva": "2026-11-24",
-      "ellenorizve": "2027-01-01",
+      "ellenorizve": "2027-01-02",
       "gond": "a korábbi 168 ténymondatból 120 eltűnt (átszervezett vagy hibás oldal)",
       "gondOta": "2027-01-01",
       "utolsoGond": "a korábbi 168 ténymondatból 120 eltűnt (átszervezett vagy hibás oldal)",
-      "utolsoGondNap": "2027-01-01"
+      "utolsoGondNap": "2027-01-02"
     },
     "https://nav.gov.hu/ado/afa/2027-tol_emelkedik_az_alanyi_adomentesseg_ertekhatara": {
       "v": 6,
@@ -5153,7 +5155,7 @@
         "19acde1e11"
       ],
       "latva": "2026-12-07",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://net.jogtar.hu/jogszabaly?docid=99500117.tv": {
       "v": 6,
@@ -5548,11 +5550,11 @@
         "b138f667dd"
       ],
       "latva": "2027-01-01",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     },
     "https://www.portfolio.hu/gazdasag/20261223/baka-andras-alairta-nagy-valtozasok-jonnek-magyarorszagon-885519": {
       "v": 6,
-      "hossz": 5522,
+      "hossz": 5548,
       "tenyek": [
         "ea6a69ba02",
         "2bc1196f28",
@@ -5560,7 +5562,7 @@
         "3aed5288a3"
       ],
       "latva": "2026-12-28",
-      "ellenorizve": "2027-01-01"
+      "ellenorizve": "2027-01-02"
     }
   }
 }
